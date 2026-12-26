@@ -288,6 +288,7 @@ while time.time() < end:
     time.sleep(0.7)
 second = song()
 open("captures/audio.txt", "w").write(seen)
+open("captures/fondu-log.txt", "w").write(adb("logcat", "-d", "-s", "Zoomplay:V"))
 note(first is not None and second != first, f"fondu : passage à la chanson suivante ({first} -> {second})")
 note(overlap >= 2, f"fondu : les deux chansons se superposent ({overlap} lecteurs actifs)")
 note(playing() or paused(), "la lecture continue après le fondu")
@@ -295,21 +296,34 @@ alive("audio")
 pause()
 
 # ---- vidéo ----
+button = [(1170, 540)]  # position du bouton lecture/pause, relue quand l'écran est au repos
+
+
 def toggle():
-    sh("input keyevent 85")
+    """Appuie sur le bouton lecture/pause du lecteur vidéo (affiche d'abord les commandes si besoin)."""
+    sh("input tap 500 300")
+    time.sleep(0.7)
+    sh(f"input tap {button[0][0]} {button[0][1]}")
     time.sleep(1.5)
 
 
 open_app(1)
 tap("voyage")
-time.sleep(4)
-sh("input keyevent 85")
-time.sleep(1)
+time.sleep(1.5)
+size = sh("wm size").split()[-1].split("x")
+button[0] = (max(map(int, size)) // 2, min(map(int, size)) // 2)
+# les commandes sont encore affichées : pause
+sh(f"input tap {button[0][0]} {button[0][1]}")
+time.sleep(2)
+x = find("Lecture ou pause", "content-desc")
+if x:
+    button[0] = x[0]
+note(x is not None, "vidéo mise en pause")
 
 
 def controls():
     if not find(rid("vMore"), "resource-id"):
-        sh("input tap 300 500")
+        sh("input tap 500 300")
         time.sleep(1.5)
 
 
@@ -383,14 +397,15 @@ time.sleep(2)
 controls()
 tap(rid("vMore"), key="resource-id")
 tap("Répéter")
-for _ in range(3):
-    swipe(.25, .75)
+controls()
+swipe(.75, .05)
+swipe(.3, .8)
 before = vtime()
 toggle()
 time.sleep(30)
 toggle()
 after = vtime()
-note(0 <= after < 38 and after != before, f"vidéo répétée : elle reprend au début ({before} s -> {after} s après 30 s)")
+note(0 <= after < before, f"vidéo répétée : elle reprend au début ({before} s -> {after} s après 30 s)")
 shot("23-repetition", 0.3)
 controls()
 tap(rid("vMore"), key="resource-id")

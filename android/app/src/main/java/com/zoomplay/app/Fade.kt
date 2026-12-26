@@ -3,6 +3,7 @@ package com.zoomplay.app
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.Player
@@ -46,7 +47,11 @@ class Crossfader(private val ctx: Context, private val player: ExoPlayer, privat
                 if (!playWhenReady) stop()
             }
             override fun onPositionDiscontinuity(old: Player.PositionInfo, new: Player.PositionInfo, reason: Int) {
-                if (!switching && reason != Player.DISCONTINUITY_REASON_AUTO_TRANSITION) stop()
+                // (les ajustements internes du lecteur après un saut ne comptent pas)
+                if (!switching && (reason == Player.DISCONTINUITY_REASON_SEEK || reason == Player.DISCONTINUITY_REASON_REMOVE)) {
+                    if (fadingSince > 0) Log.i("Zoomplay", "fondu interrompu (saut $reason)")
+                    stop()
+                }
             }
         })
     }
@@ -57,7 +62,10 @@ class Crossfader(private val ctx: Context, private val player: ExoPlayer, privat
             val p = ((now - fadingSince).toFloat() / fadeMs).coerceIn(0f, 1f)
             tail?.volume = cos(p * Math.PI / 2).toFloat()
             player.volume = sin(p * Math.PI / 2).toFloat()
-            if (p >= 1f) stop()
+            if (p >= 1f) {
+                Log.i("Zoomplay", "fondu : terminé, titre sortant à ${tail?.currentPosition} ms")
+                stop()
+            }
             return
         }
         val ms = store.fadeSec * 1000L
@@ -83,6 +91,7 @@ class Crossfader(private val ctx: Context, private val player: ExoPlayer, privat
             t.playbackParameters = player.playbackParameters
             t.volume = 1f
             t.play()
+            Log.i("Zoomplay", "fondu : début ($left ms)")
             fadeMs = left.coerceAtLeast(500)
             fadingSince = now
             player.volume = 0f
