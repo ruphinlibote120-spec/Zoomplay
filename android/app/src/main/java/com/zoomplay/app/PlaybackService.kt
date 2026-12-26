@@ -42,6 +42,7 @@ class PlaybackService : MediaSessionService() {
     private val handler = Handler(Looper.getMainLooper())
     private var sleepRunnable: Runnable? = null
     private var countedId = -1L
+    private var fader: Crossfader? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -68,6 +69,13 @@ class PlaybackService : MediaSessionService() {
                 updateWidget()
             }
             override fun onMediaMetadataChanged(mediaMetadata: androidx.media3.common.MediaMetadata) { updateWidget() }
+            override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                // « à la fin du titre » : la pause est faite, le minuteur est terminé
+                if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) endOfTrackDone()
+            }
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED && player.pauseAtEndOfMediaItems) endOfTrackDone()
+            }
             override fun onShuffleModeEnabledChanged(shuffleModeEnabled: Boolean) { savePos() }
             override fun onRepeatModeChanged(repeatMode: Int) { savePos() }
             override fun onPlaybackParametersChanged(playbackParameters: androidx.media3.common.PlaybackParameters) { savePos() }
@@ -92,6 +100,8 @@ class PlaybackService : MediaSessionService() {
         provider.setSmallIcon(R.drawable.ic_notif)
         setMediaNotificationProvider(provider)
         attachFx(player.audioSessionId)
+        fader = Crossfader(this, player, store)
+        store.sleepAt = 0L
         restore()
     }
 
@@ -195,6 +205,7 @@ class PlaybackService : MediaSessionService() {
         store.prefs.edit().putBoolean("wPlaying", false).apply()
         ZoomWidget.updateAll(this)
         saveQueue()
+        fader?.release()
         handler.removeCallbacksAndMessages(null)
         releaseFx()
         session?.release()
@@ -252,9 +263,16 @@ class PlaybackService : MediaSessionService() {
         } catch (ex: Exception) {}
     }
 
+    private fun endOfTrackDone() {
+        player.pauseAtEndOfMediaItems = false
+        store.sleepAt = 0L
+    }
+
+    /** [min] minutes ; 0 = désactivé ; -1 = à la fin du titre en cours. */
     private fun setSleep(min: Int) {
         sleepRunnable?.let { handler.removeCallbacks(it) }
         sleepRunnable = null
+        player.pauseAtEndOfMediaItems = min < 0
         if (min > 0) {
             val r = Runnable {
                 player.pause()
@@ -264,7 +282,7 @@ class PlaybackService : MediaSessionService() {
             handler.postDelayed(r, min * 60_000L)
             store.sleepAt = System.currentTimeMillis() + min * 60_000L
         } else {
-            store.sleepAt = 0L
+            store.sleepAt = if (min < 0) -1L else 0L
         }
     }
 

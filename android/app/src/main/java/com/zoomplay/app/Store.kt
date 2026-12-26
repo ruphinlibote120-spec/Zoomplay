@@ -147,6 +147,11 @@ class Store(ctx: Context) {
         get() = prefs.getInt("sortMode", 0)
         set(v) { prefs.edit().putInt("sortMode", v).apply() }
 
+    /** Durée du fondu entre deux chansons, en secondes (0 = sans fondu). */
+    var fadeSec: Int
+        get() = prefs.getInt("fadeSec", 0)
+        set(v) { prefs.edit().putInt("fadeSec", v).apply() }
+
     var sleepAt: Long
         get() = prefs.getLong("sleepAt", 0L)
         set(v) { prefs.edit().putLong("sleepAt", v).apply() }

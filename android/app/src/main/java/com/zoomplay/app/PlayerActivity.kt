@@ -47,6 +47,15 @@ class PlayerActivity : AppCompatActivity() {
         viz.start()
     }
 
+    private var lyricsFor = -1L
+    private val lyrics = LyricsDialog(this, { controller }) { id ->
+        lyricsFor = id
+        lyricsPicker.launch(arrayOf("*/*"))
+    }
+    private val lyricsPicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { u ->
+        if (u != null && lyricsFor >= 0) lyrics.imported(lyricsFor, u)
+    }
+
     private val speeds = floatArrayOf(0.75f, 1f, 1.25f, 1.5f, 2f)
     private var currentId = -1L
 
@@ -71,6 +80,7 @@ class PlayerActivity : AppCompatActivity() {
         val zt = Themes.current(store)
         setTheme(zt.styleRes)
         super.onCreate(savedInstanceState)
+        lyricsFor = savedInstanceState?.getLong("lyricsFor", -1L) ?: -1L
         setContentView(R.layout.activity_player)
         val top = tc(R.attr.zPlayerTop)
         val bottom = tc(R.attr.zBg)
@@ -121,7 +131,7 @@ class PlayerActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.btnAddPl).setOnClickListener { pickPlaylist() }
         findViewById<View>(R.id.btnEq).setOnClickListener { EqDialog.show(this, controller) }
-        findViewById<View>(R.id.btnQueue).setOnClickListener { queueDialog() }
+        findViewById<View>(R.id.btnQueue).setOnClickListener { controller?.let { QueueDialog.show(this, it) } }
         findViewById<View>(R.id.btnMore).setOnClickListener { moreMenu(it) }
         findViewById<View>(R.id.btnSpeed).setOnClickListener { speedDialog() }
 
@@ -137,6 +147,11 @@ class PlayerActivity : AppCompatActivity() {
                 dragging = false
             }
         })
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putLong("lyricsFor", lyricsFor)
     }
 
     override fun onStart() {
@@ -224,10 +239,21 @@ class PlayerActivity : AppCompatActivity() {
         val sp = c?.playbackParameters?.speed ?: 1f
         val left = store.sleepAt - System.currentTimeMillis()
         val m = PopupMenu(this, anchor)
-        m.menu.add(0, 1, 0, "Vitesse de lecture (" + (if (sp == sp.toInt().toFloat()) sp.toInt().toString() else sp.toString()) + "×)")
-        m.menu.add(0, 2, 1, if (store.sleepAt > 0 && left > 0) "Minuteur de sommeil (" + fmtTime(left) + ")" else "Minuteur de sommeil")
+        m.menu.add(0, 3, 0, "Paroles")
+        m.menu.add(0, 1, 1, "Vitesse de lecture (" + (if (sp == sp.toInt().toFloat()) sp.toInt().toString() else sp.toString()) + "×)")
+        m.menu.add(0, 2, 2, when {
+            store.sleepAt < 0 -> "Minuteur de sommeil (fin du titre)"
+            store.sleepAt > 0 && left > 0 -> "Minuteur de sommeil (" + fmtTime(left) + ")"
+            else -> "Minuteur de sommeil"
+        })
+        m.menu.add(0, 4, 3, "Fondu entre les chansons (" + Crossfader.label(store.fadeSec) + ")")
         m.setOnMenuItemClickListener {
-            if (it.itemId == 1) speedDialog() else sleepDialog()
+            when (it.itemId) {
+                1 -> speedDialog()
+                2 -> sleepDialog()
+                3 -> lyrics.show()
+                else -> Crossfader.dialog(this, store)
+            }
             true
         }
         m.show()
@@ -247,16 +273,42 @@ class PlayerActivity : AppCompatActivity() {
     }
 
     private fun sleepDialog() {
-        val labels = arrayOf("Désactivé", "10 minutes", "20 minutes", "30 minutes", "45 minutes", "60 minutes")
-        val mins = intArrayOf(0, 10, 20, 30, 45, 60)
+        val labels = arrayOf("Désactivé", "À la fin du titre", "10 minutes", "20 minutes", "30 minutes", "45 minutes",
+            "60 minutes", "90 minutes", "2 heures", "Autre durée…")
+        val mins = intArrayOf(0, -1, 10, 20, 30, 45, 60, 90, 120)
         MaterialAlertDialogBuilder(this, R.style.ZoomDialog)
             .setTitle("Minuteur de sommeil")
-            .setItems(labels) { _, i ->
-                val b = Bundle()
-                b.putInt("min", mins[i])
-                controller?.sendCustomCommand(SessionCommand(PlaybackService.CMD_SLEEP, Bundle.EMPTY), b)
-                if (mins[i] > 0) Toast.makeText(this, "Pause dans " + mins[i] + " min", Toast.LENGTH_SHORT).show()
+            .setItems(labels) { _, i -> if (i < mins.size) sleep(mins[i]) else customSleep() }
+            .show()
+    }
+
+    private fun sleep(min: Int) {
+        val b = Bundle()
+        b.putInt("min", min)
+        controller?.sendCustomCommand(SessionCommand(PlaybackService.CMD_SLEEP, Bundle.EMPTY), b)
+        val msg = if (min < 0) "Pause à la fin du titre" else if (min > 0) "Pause dans $min min" else return
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun customSleep() {
+        val et = android.widget.EditText(this)
+        et.hint = "Minutes (1 à 720)"
+        et.inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        et.setTextColor(tc(R.attr.zText))
+        et.setHintTextColor(tc(R.attr.zMuted))
+        val pad = dp(20f).toInt()
+        val box = android.widget.FrameLayout(this)
+        box.setPadding(pad, pad / 2, pad, 0)
+        box.addView(et)
+        MaterialAlertDialogBuilder(this, R.style.ZoomDialog)
+            .setTitle("Minuteur de sommeil")
+            .setView(box)
+            .setPositiveButton("Lancer") { _, _ ->
+                val v = et.text.toString().toIntOrNull()
+                if (v != null && v in 1..720) sleep(v)
+                else Toast.makeText(this, "Choisissez entre 1 et 720 minutes", Toast.LENGTH_SHORT).show()
             }
+            .setNegativeButton("Annuler", null)
             .show()
     }
 
@@ -299,25 +351,6 @@ class PlayerActivity : AppCompatActivity() {
                     Toast.makeText(this, "Ajouté à " + p.name, Toast.LENGTH_SHORT).show()
                 }
             }
-            .show()
-    }
-
-    private fun queueDialog() {
-        val c = controller ?: return
-        val n = c.mediaItemCount
-        if (n == 0) return
-        val names = Array(n) { i ->
-            val md = c.getMediaItemAt(i).mediaMetadata
-            (if (i == c.currentMediaItemIndex) "▶ " else "") + (md.title ?: "Titre") +
-                (md.artist?.let { " — $it" } ?: "")
-        }
-        MaterialAlertDialogBuilder(this, R.style.ZoomDialog)
-            .setTitle("File d'attente ($n)")
-            .setItems(names) { _, i ->
-                c.seekToDefaultPosition(i)
-                c.play()
-            }
-            .setNegativeButton("Fermer", null)
             .show()
     }
 }
