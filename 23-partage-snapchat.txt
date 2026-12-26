@@ -1,0 +1,6 @@
+text="Télécharger avec Zoomplay"
+text="Média Snapchat"
+text="Snapchat"
+text="Le site a refusé ou a changé. Mettez le moteur à jour et réessayez.&#10;&#10;ERROR: [SnapchatSpotlight] W7_EDlXWTBiXAEEniNoMPwAAYYWtidGhudGZpAX1TKn0JAX1TKnXJAAAAAA: Unable to download webpage: HTTP Error 403: Forbidden (caused by &lt;HTTPEr"
+text="Mettre à jour et réessayer"
+text="Pour votre usage personnel."

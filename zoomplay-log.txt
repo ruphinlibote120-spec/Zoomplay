@@ -1,0 +1,48 @@
+--------- beginning of main
+12-26 12:59:37.617  5308  7294 W Zoomplay: analyse https://www.youtube.com/watch?v=jNQXAC9IVRw
+12-26 12:59:37.617  5308  7294 W Zoomplay: com.yausername.youtubedl_android.YoutubeDLException: WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+12-26 12:59:37.617  5308  7294 W Zoomplay: ERROR: [youtube] jNQXAC9IVRw: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+12-26 12:59:37.617  5308  7294 W Zoomplay: 
+12-26 12:59:37.617  5308  7294 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.executeImpl(YoutubeDL.kt:253)
+12-26 12:59:37.617  5308  7294 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.execute(YoutubeDL.kt:162)
+12-26 12:59:37.617  5308  7294 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.getInfo(YoutubeDL.kt:111)
+12-26 12:59:37.617  5308  7294 W Zoomplay: 	at com.zoomplay.app.Engine.info(Engine.kt:74)
+12-26 12:59:37.617  5308  7294 W Zoomplay: 	at com.zoomplay.app.ShareActivity.analyse$lambda$10(ShareActivity.kt:77)
+12-26 12:59:37.617  5308  7294 W Zoomplay: 	at com.zoomplay.app.ShareActivity.$r8$lambda$rxVMRYlu343feNRR39MOdLYRqhA(Unknown Source:0)
+12-26 12:59:37.617  5308  7294 W Zoomplay: 	at com.zoomplay.app.ShareActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+12-26 12:59:37.617  5308  7294 W Zoomplay: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 12:59:48.980  5308  7414 W Zoomplay: analyse https://www.tiktok.com/@leenabhushan/video/6748451240264420610
+12-26 12:59:48.980  5308  7414 W Zoomplay: com.yausername.youtubedl_android.YoutubeDLException: WARNING: [TikTok] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies
+12-26 12:59:48.980  5308  7414 W Zoomplay: ERROR: [TikTok] 6748451240264420610: Your IP address is blocked from accessing this post
+12-26 12:59:48.980  5308  7414 W Zoomplay: 
+12-26 12:59:48.980  5308  7414 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.executeImpl(YoutubeDL.kt:253)
+12-26 12:59:48.980  5308  7414 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.execute(YoutubeDL.kt:162)
+12-26 12:59:48.980  5308  7414 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.getInfo(YoutubeDL.kt:111)
+12-26 12:59:48.980  5308  7414 W Zoomplay: 	at com.zoomplay.app.Engine.info(Engine.kt:74)
+12-26 12:59:48.980  5308  7414 W Zoomplay: 	at com.zoomplay.app.ShareActivity.analyse$lambda$10(ShareActivity.kt:77)
+12-26 12:59:48.980  5308  7414 W Zoomplay: 	at com.zoomplay.app.ShareActivity.$r8$lambda$rxVMRYlu343feNRR39MOdLYRqhA(Unknown Source:0)
+12-26 12:59:48.980  5308  7414 W Zoomplay: 	at com.zoomplay.app.ShareActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+12-26 12:59:48.980  5308  7414 W Zoomplay: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 12:59:59.503  5308  7473 W Zoomplay: analyse https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYYWtidGhudGZpAX1TKn0JAX1TKnXJAAAAAA
+12-26 12:59:59.503  5308  7473 W Zoomplay: com.yausername.youtubedl_android.YoutubeDLException: ERROR: [SnapchatSpotlight] W7_EDlXWTBiXAEEniNoMPwAAYYWtidGhudGZpAX1TKn0JAX1TKnXJAAAAAA: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+12-26 12:59:59.503  5308  7473 W Zoomplay: 
+12-26 12:59:59.503  5308  7473 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.executeImpl(YoutubeDL.kt:253)
+12-26 12:59:59.503  5308  7473 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.execute(YoutubeDL.kt:162)
+12-26 12:59:59.503  5308  7473 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.getInfo(YoutubeDL.kt:111)
+12-26 12:59:59.503  5308  7473 W Zoomplay: 	at com.zoomplay.app.Engine.info(Engine.kt:74)
+12-26 12:59:59.503  5308  7473 W Zoomplay: 	at com.zoomplay.app.ShareActivity.analyse$lambda$10(ShareActivity.kt:77)
+12-26 12:59:59.503  5308  7473 W Zoomplay: 	at com.zoomplay.app.ShareActivity.$r8$lambda$rxVMRYlu343feNRR39MOdLYRqhA(Unknown Source:0)
+12-26 12:59:59.503  5308  7473 W Zoomplay: 	at com.zoomplay.app.ShareActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+12-26 12:59:59.503  5308  7473 W Zoomplay: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 13:00:10.194  5308  7542 W Zoomplay: analyse https://www.facebook.com/radiokicksfm/videos/3676516585958356/
+12-26 13:00:10.194  5308  7542 W Zoomplay: com.yausername.youtubedl_android.YoutubeDLException: WARNING: [facebook] The extractor is attempting impersonation, but none of these impersonate targets are available: chrome-99. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies
+12-26 13:00:10.194  5308  7542 W Zoomplay: ERROR: [facebook] 3676516585958356: No video found. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+12-26 13:00:10.194  5308  7542 W Zoomplay: 
+12-26 13:00:10.194  5308  7542 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.executeImpl(YoutubeDL.kt:253)
+12-26 13:00:10.194  5308  7542 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.execute(YoutubeDL.kt:162)
+12-26 13:00:10.194  5308  7542 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.getInfo(YoutubeDL.kt:111)
+12-26 13:00:10.194  5308  7542 W Zoomplay: 	at com.zoomplay.app.Engine.info(Engine.kt:74)
+12-26 13:00:10.194  5308  7542 W Zoomplay: 	at com.zoomplay.app.ShareActivity.analyse$lambda$10(ShareActivity.kt:77)
+12-26 13:00:10.194  5308  7542 W Zoomplay: 	at com.zoomplay.app.ShareActivity.$r8$lambda$rxVMRYlu343feNRR39MOdLYRqhA(Unknown Source:0)
+12-26 13:00:10.194  5308  7542 W Zoomplay: 	at com.zoomplay.app.ShareActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+12-26 13:00:10.194  5308  7542 W Zoomplay: 	at java.lang.Thread.run(Thread.java:1012)

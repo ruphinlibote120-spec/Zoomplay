@@ -1,0 +1,6 @@
+text="Télécharger avec Zoomplay"
+text="Média YouTube"
+text="YouTube"
+text="YouTube demande une connexion (contrôle anti-robot). Réessayez plus tard ou avec une autre connexion.&#10;&#10;ERROR: [youtube] jNQXAC9IVRw: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authenticat"
+text="Mettre à jour et réessayer"
+text="Pour votre usage personnel."

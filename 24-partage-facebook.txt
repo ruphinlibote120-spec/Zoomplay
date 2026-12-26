@@ -1,0 +1,6 @@
+text="Télécharger avec Zoomplay"
+text="Média Facebook"
+text="Facebook"
+text="Contenu privé ou réservé aux membres : il ne peut pas être téléchargé.&#10;&#10;ERROR: [facebook] 3676516585958356: No video found. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-f"
+text="Mettre à jour et réessayer"
+text="Pour votre usage personnel."

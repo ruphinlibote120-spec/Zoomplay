@@ -1,0 +1,7 @@
+text="Télécharger avec Zoomplay"
+text="icon-512.png"
+text="raw.githubusercontent.com"
+text="Choisissez la qualité"
+text="Photo&#10;Image de la page"
+text="Télécharger"
+text="Pour votre usage personnel."
