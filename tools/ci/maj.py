@@ -299,12 +299,22 @@ pause()
 button = [(1170, 540)]  # position du bouton lecture/pause, relue quand l'écran est au repos
 
 
-def toggle():
-    """Appuie sur le bouton lecture/pause du lecteur vidéo (affiche d'abord les commandes si besoin)."""
-    sh("input tap 500 300")
-    time.sleep(0.7)
+def press():
     sh(f"input tap {button[0][0]} {button[0][1]}")
     time.sleep(1.5)
+
+
+def toggle():
+    """Vidéo en lecture, commandes masquées : les afficher puis appuyer sur pause."""
+    sh("input tap 500 300")
+    time.sleep(0.7)
+    press()
+
+
+def resume():
+    """Vidéo en pause : afficher les commandes si besoin puis appuyer sur lecture."""
+    controls()
+    press()
 
 
 open_app(1)
@@ -401,7 +411,7 @@ controls()
 swipe(.75, .05)
 swipe(.3, .8)
 before = vtime()
-toggle()
+resume()
 time.sleep(30)
 toggle()
 after = vtime()
@@ -411,7 +421,7 @@ controls()
 tap(rid("vMore"), key="resource-id")
 tap("En quittant")
 tap("Continuer le son")
-toggle()
+resume()
 time.sleep(2)
 sh("input keyevent 3")
 time.sleep(6)
