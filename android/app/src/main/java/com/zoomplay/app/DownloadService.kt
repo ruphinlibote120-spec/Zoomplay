@@ -128,6 +128,7 @@ class DownloadService : Service() {
             job.progress = 100
             nm.notify(DONE_NOTIF, notification("Téléchargé : " + job.title, 100, false))
         } catch (e: Exception) {
+            android.util.Log.w("Zoomplay", "téléchargement ${job.url}", e)
             job.status = Job.FAILED
             job.message = if (cancelled.contains(id)) "Annulé" else Engine.explain(e)
         } finally {

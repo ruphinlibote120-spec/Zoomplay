@@ -133,6 +133,15 @@ class VideoPlayerActivity : AppCompatActivity() {
 
     private val durations = HashMap<Long, Long>()
 
+    /** Déjà ouvert (ou en petite fenêtre) : on passe à la nouvelle vidéo demandée. */
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        VideoLibrary.savePosition(this, currentId(), player.currentPosition, player.duration)
+        setIntent(intent)
+        oriented = false
+        load()
+    }
+
     private fun load() {
         val ids = intent.getLongArrayExtra("ids")
         val items = ArrayList<MediaItem>()

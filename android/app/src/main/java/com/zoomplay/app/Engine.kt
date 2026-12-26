@@ -58,6 +58,7 @@ object Engine {
             p.edit().putLong("checked", System.currentTimeMillis()).apply()
             if (st == YoutubeDL.UpdateStatus.DONE) "Moteur mis à jour" else "Le moteur est déjà à jour"
         } catch (e: Exception) {
+            android.util.Log.w("Zoomplay", "mise à jour du moteur", e)
             "Mise à jour impossible pour le moment, vérifiez la connexion"
         }
     }
@@ -106,6 +107,12 @@ object Engine {
         val m = msg.lowercase()
         return listOf("private video", "private account", "login required", "log in", "members-only", "members only",
             "drm", "video unavailable", "has been removed", "unsupported url").any { m.contains(it) }
+    }
+
+    /** La ligne d'erreur du moteur, pour pouvoir nous la signaler. */
+    fun detail(e: Throwable): String {
+        val lines = (e.message ?: e.javaClass.simpleName).lines().filter { it.isNotBlank() }
+        return (lines.lastOrNull { it.startsWith("ERROR") } ?: lines.lastOrNull() ?: "").take(160)
     }
 
     fun explain(e: Throwable): String {

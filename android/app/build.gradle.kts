@@ -32,7 +32,11 @@ android {
     }
 
     packaging {
-        jniLibs { useLegacyPackaging = true }
+        jniLibs {
+            useLegacyPackaging = true
+            // l'APK « tous téléphones » ne doit pas embarquer les bibliothèques des PC
+            if (!project.hasProperty("emu")) excludes += listOf("lib/x86/**", "lib/x86_64/**")
+        }
     }
 
     signingConfigs {

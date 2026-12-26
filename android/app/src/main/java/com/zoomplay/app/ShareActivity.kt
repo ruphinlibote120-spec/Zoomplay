@@ -22,7 +22,7 @@ class ShareActivity : AppCompatActivity() {
     private class Option(val label: String, val sub: String, val kind: Int, val height: Int = 0, val direct: String = "")
 
     private var url = ""
-    private var title = "Média"
+    private var mediaName = "Média"
     private var options: List<Option> = emptyList()
 
     private val permission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { go() }
@@ -77,6 +77,7 @@ class ShareActivity : AppCompatActivity() {
                 info = Engine.info(applicationContext, asked)
             } catch (e: Throwable) {
                 error = e
+                android.util.Log.w("Zoomplay", "analyse $asked", e)
             }
             var list = info?.let { fromInfo(it) } ?: emptyList()
             var name = info?.title ?: "Média $site"
@@ -96,13 +97,13 @@ class ShareActivity : AppCompatActivity() {
             runOnUiThread {
                 if (isDestroyed || asked != url) return@runOnUiThread
                 findViewById<View>(R.id.sWait).visibility = View.GONE
-                title = name
+                mediaName = name
                 text(R.id.sTitle, name)
                 text(R.id.sSub, site)
                 if (picture != null) findViewById<ImageView>(R.id.sThumb).setImageBitmap(picture)
                 options = list
                 if (list.isEmpty()) {
-                    text(R.id.sStatus, error?.let { Engine.explain(it) } ?: "Rien à télécharger sur cette page.")
+                    text(R.id.sStatus, error?.let { Engine.explain(it) + "\n\n" + Engine.detail(it) } ?: "Rien à télécharger sur cette page.")
                     val b = findViewById<TextView>(R.id.sGo)
                     b.text = "Mettre à jour et réessayer"
                     b.visibility = View.VISIBLE
@@ -197,7 +198,7 @@ class ShareActivity : AppCompatActivity() {
         val g = findViewById<RadioGroup>(R.id.sOptions)
         val n = g.findViewById<View>(g.checkedRadioButtonId)?.tag as? Int ?: return
         val o = options.getOrNull(n) ?: return
-        DownloadService.start(this, Job(System.currentTimeMillis().toString(), url, title, o.kind, o.height, o.direct))
+        DownloadService.start(this, Job(System.currentTimeMillis().toString(), url, mediaName, o.kind, o.height, o.direct))
         Toast.makeText(this, "Téléchargement lancé", Toast.LENGTH_SHORT).show()
         finish()
     }
