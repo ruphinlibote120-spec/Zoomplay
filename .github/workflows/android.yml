@@ -1,13 +1,18 @@
 name: Build Zoomplay APK
 
+# main : compile, signe avec la nouvelle clé, essaie la mise à jour sur émulateur, puis publie.
+# v2-interface et ci/** : mêmes essais avec une clé jetable, sans publication.
 on:
   push:
-    branches: [main, v2-interface]
-    paths: ['android/**', 'tools/ci/**', '.github/workflows/android.yml']
+    branches: [main, v2-interface, 'ci/**']
+    paths: ['android/**', 'tools/ci/**', '.github/workflows/android.yml', '.github/essai-mise-a-jour.sh']
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: apk-${{ github.ref }}
 
 jobs:
   build:
@@ -45,12 +50,141 @@ jobs:
       - name: Prepare APK
         run: |
           d=android/app/build/outputs/apk/release
-          cp $d/app-universal-release.apk Zoomplay.apk
-          cp $d/app-arm64-v8a-release.apk Zoomplay-leger.apk
-          ls -l *.apk
+          mkdir -p sortie
+          cp $d/app-universal-release.apk sortie/Zoomplay.apk
+          cp $d/app-arm64-v8a-release.apk sortie/Zoomplay-leger.apk
+
+      - name: Build APK for the update test
+        working-directory: android
+        run: |
+          gradle --no-daemon --stacktrace -Pemu -Pvc=${{ github.run_number }} assembleRelease
+          cp app/build/outputs/apk/release/app-x86_64-release.apk ../sortie/Zoomplay-essai.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-compile
+          path: sortie/*.apk
+          if-no-files-found: error
+          retention-days: 3
+
+  # Ce travail seul peut obtenir la clé : il n'exécute ni Gradle ni action de tiers.
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk-compile
+          path: compile
+
+      - name: Signer avec la nouvelle clé (rotation)
+        env:
+          CLE_URL: https://yzrfgvvncxnzdomcgrcs.supabase.co/functions/v1/zoomplay-cle-signature
+        run: |
+          set -euo pipefail
+          umask 077
+          dir="$RUNNER_TEMP/cle"; mkdir -p "$dir" sortie
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          creer() {
+            export NEWPASS=$(openssl rand -hex 24)
+            echo "::add-mask::$NEWPASS"
+            keytool -genkeypair -keystore "$dir/new.p12" -storetype PKCS12 -alias zoomplay2 -keyalg RSA -keysize 4096 \
+              -validity 12000 -dname "CN=Zoomplay" -storepass:env NEWPASS -keypass:env NEWPASS
+          }
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            jeton=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=zoomplay-signature" | jq -r .value)
+            echo "::add-mask::$jeton"
+            statut=$(curl -sS -o "$dir/rep.json" -w '%{http_code}' -H "Authorization: Bearer $jeton" "$CLE_URL")
+            if [ "$statut" = "404" ] && grep -q "Aucune cl" "$dir/rep.json"; then
+              creer
+              base64 -w0 "$dir/new.p12" > "$dir/new.b64"
+              jq -n --rawfile k "$dir/new.b64" '{keystore:$k, mot_de_passe:env.NEWPASS}' > "$dir/envoi.json"
+              statut=$(curl -sS -o "$dir/rep.json" -w '%{http_code}' -H "Authorization: Bearer $jeton" \
+                -H "Content-Type: application/json" --data-binary @"$dir/envoi.json" "$CLE_URL")
+            fi
+            # Sans la clé, on arrête : publier avec l'ancienne casserait les mises à jour.
+            [ "$statut" = "200" ] || { echo "::error::Clé indisponible (HTTP $statut)"; exit 1; }
+            export NEWPASS=$(jq -r .mot_de_passe "$dir/rep.json")
+            echo "::add-mask::$NEWPASS"
+            jq -r .keystore "$dir/rep.json" | base64 -d > "$dir/new.p12"
+          else
+            creer
+          fi
+          g=android/app/build.gradle.kts
+          export OLDSTORE=$(sed -n 's/.*storePassword *= *"\(.*\)".*/\1/p' $g)
+          export OLDKEY=$(sed -n 's/.*keyPassword *= *"\(.*\)".*/\1/p' $g)
+          alias=$(sed -n 's/.*keyAlias *= *"\(.*\)".*/\1/p' $g)
+          ancien=(--ks android/zoomplay.keystore --ks-key-alias "$alias" --ks-pass env:OLDSTORE --key-pass env:OLDKEY)
+          nouveau=(--ks "$dir/new.p12" --ks-key-alias zoomplay2 --ks-pass env:NEWPASS --key-pass env:NEWPASS)
+          "$APKSIGNER" rotate --out "$dir/lignee" --old-signer "${ancien[@]}" --new-signer "${nouveau[@]}"
+          for f in Zoomplay Zoomplay-leger Zoomplay-essai; do
+            "$APKSIGNER" sign "${ancien[@]}" --next-signer "${nouveau[@]}" --lineage "$dir/lignee" \
+              --rotation-min-sdk-version 28 --out "sortie/$f.apk" "compile/$f.apk"
+            "$APKSIGNER" verify --print-certs --min-sdk-version 28 "sortie/$f.apk" | grep -i "SHA-256" > "$dir/apres"
+            "$APKSIGNER" verify --print-certs --min-sdk-version 26 --max-sdk-version 27 "sortie/$f.apk" | grep -i "SHA-256" > "$dir/avant"
+            ! cmp -s "$dir/apres" "$dir/avant" || { echo "::error::La nouvelle clé n'est pas appliquée à $f"; exit 1; }
+            echo "$f, Android 9 et plus :"; cat "$dir/apres"
+          done
+          cp compile/Zoomplay-essai.apk sortie/ancienne-cle.apk
+          rm -rf "$dir"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-signe
+          path: sortie/*.apk
+          if-no-files-found: error
+          retention-days: 3
+
+  # Installe la version 1.21 (ancienne clé) puis la nouvelle par-dessus, sans désinstaller.
+  essai-maj:
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 28, 34]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk-signe
+
+      - name: Télécharger la version 1.21
+        run: curl -sSfL -o ancienne.apk "https://github.com/${{ github.repository }}/releases/download/v1.21/Zoomplay.apk"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          disk-size: 4096M
+          script: bash .github/essai-mise-a-jour.sh
+
+  publier:
+    needs: essai-maj
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk-signe
 
       - uses: softprops/action-gh-release@v2
-        if: github.ref == 'refs/heads/main'
         with:
           tag_name: v1.${{ github.run_number }}
           name: Zoomplay 1.${{ github.run_number }}
@@ -58,11 +192,14 @@ jobs:
             Zoomplay.apk
             Zoomplay-leger.apk
           make_latest: true
+          target_commitish: ${{ github.sha }}
 
   # Essai sur un téléphone virtuel : captures d'écran poussées sur la branche ci-essai
   essai:
-    if: github.ref != 'refs/heads/main'
+    if: github.ref == 'refs/heads/v2-interface'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
