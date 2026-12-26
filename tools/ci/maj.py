@@ -198,8 +198,8 @@ def paused():
 
 
 def song():
-    m = re.search(r"metadata:.*?description=([^,\n]+)", session())
-    return m.group(1) if m else None
+    found = [x for x in re.findall(r"metadata:.*?description=([^,\n]+)", session()) if x != "null"]
+    return found[0] if found else None
 
 
 pause()
@@ -273,6 +273,7 @@ tap(rid("btnMore"), key="resource-id")
 tap("Fondu entre")
 tap("^6 secondes$")
 uid = re.search(r"(?:userId|appId|uid)=(\d+)", sh(f"dumpsys package {P}")).group(1)
+tap("^Répéter$", key="content-desc")  # toute la file : il y a toujours une chanson suivante
 play()
 sh("input keyevent 87")
 time.sleep(2)
@@ -294,6 +295,11 @@ alive("audio")
 pause()
 
 # ---- vidéo ----
+def toggle():
+    sh("input keyevent 85")
+    time.sleep(1.5)
+
+
 open_app(1)
 tap("voyage")
 time.sleep(4)
@@ -364,8 +370,7 @@ if f:
     sh(f"input tap {f[0][0]} {f[0][1]}")
     time.sleep(3)
     shot("21-avec-sous-titres", 0)
-    pause()
-    sh("input keyevent 85") if playing() else None
+    toggle()  # la vidéo a repris : pause
     controls()
     tap(rid("vSubs"), key="resource-id")
     note(find("Fichier ajouté") is not None, "fichier de sous-titres .srt ajouté")
@@ -375,16 +380,15 @@ else:
     note(False, "choix du fichier .srt impossible à automatiser")
     sh("input keyevent 4")
 time.sleep(2)
-pause()
 controls()
 tap(rid("vMore"), key="resource-id")
 tap("Répéter")
 for _ in range(3):
     swipe(.25, .75)
 before = vtime()
-play()
+toggle()
 time.sleep(30)
-pause()
+toggle()
 after = vtime()
 note(0 <= after < 38 and after != before, f"vidéo répétée : elle reprend au début ({before} s -> {after} s après 30 s)")
 shot("23-repetition", 0.3)
@@ -392,7 +396,7 @@ controls()
 tap(rid("vMore"), key="resource-id")
 tap("En quittant")
 tap("Continuer le son")
-play()
+toggle()
 time.sleep(2)
 sh("input keyevent 3")
 time.sleep(6)
