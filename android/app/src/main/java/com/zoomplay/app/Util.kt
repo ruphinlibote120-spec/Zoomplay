@@ -34,6 +34,9 @@ fun Context.tc(attr: Int): Int {
 
 fun Context.dp(v: Float): Float = v * resources.displayMetrics.density
 
+/** Ne réécrit le texte que s'il change (sinon l'écran n'est jamais au repos pour les lecteurs d'écran). */
+fun TextView.setIfChanged(s: String) { if (text.toString() != s) text = s }
+
 fun fmtTime(ms: Long): String {
     val s = (ms / 1000).coerceAtLeast(0)
     return "${s / 60}:${(s % 60).toString().padStart(2, '0')}"

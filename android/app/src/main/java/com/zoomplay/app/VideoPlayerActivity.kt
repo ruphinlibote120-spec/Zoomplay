@@ -91,7 +91,7 @@ class VideoPlayerActivity : AppCompatActivity() {
             val d = player.duration
             if (d > 0 && !dragging) {
                 seek.progress = (player.currentPosition * 1000 / d).toInt()
-                time.text = fmtTime(player.currentPosition) + " / " + fmtTime(d)
+                time.setIfChanged(fmtTime(player.currentPosition) + " / " + fmtTime(d))
             }
             ui.postDelayed(this, 500)
         }

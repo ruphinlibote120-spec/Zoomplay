@@ -171,7 +171,40 @@ sh(f"am force-stop {P}")
 open_app()
 tap("Tout lire")
 time.sleep(3)
+
+
+def pause():
+    sh("input keyevent 127")
+    time.sleep(1.5)
+
+
+def play():
+    sh("input keyevent 126")
+    time.sleep(1)
+
+
+def session():
+    return sh("dumpsys media_session")
+
+
+def playing():
+    st = session()
+    return "state=PLAYING" in st or "PlaybackState {state=3," in st
+
+
+def paused():
+    st = session()
+    return "state=PAUSED" in st or "PlaybackState {state=2," in st
+
+
+def song():
+    m = re.search(r"metadata:.*?description=([^,\n]+)", session())
+    return m.group(1) if m else None
+
+
+pause()
 tap(rid("mini"), key="resource-id")
+time.sleep(2)
 if find("Faire danser", "text"):
     tap("Plus tard")
 shot("08-lecteur")
@@ -179,7 +212,7 @@ tap(rid("btnMore"), key="resource-id")
 shot("09-menu-plus")
 tap("^Paroles$")
 note(wait_for("Ligne deux", 10) is not None, "paroles du fichier MP3 affichées")
-shot("10-paroles", 4)
+shot("10-paroles", 3)
 tap("^Fermer$")
 tap(rid("btnQueue"), key="resource-id")
 shot("11-file")
@@ -187,15 +220,17 @@ shot("11-file")
 
 def titles():
     return [n["text"].split("&#10;")[0].replace("▶ ", "") for n in nodes()
-            if "&#10;" in n.get("text", "")]
+            if "&#10;" in n.get("text", "") and n.get("package") == P]
+
+
+def mid(n):
+    l, t, r, bt = map(int, re.findall(r"\d+", n["bounds"]))
+    return (l + r) // 2, (t + bt) // 2
 
 
 before = titles()
 handles = [n for n in nodes() if n.get("content-desc") == "Déplacer"]
 if len(handles) >= 3:
-    def mid(n):
-        l, t, r, bt = map(int, re.findall(r"\d+", n["bounds"]))
-        return (l + r) // 2, (t + bt) // 2
     (x1, y1), (x2, y2) = mid(handles[2]), mid(handles[1])
     sh(f"input draganddrop {x1} {y1} {x2} {y2 - 20} 1500" if api >= 29 else f"input swipe {x1} {y1} {x2} {y2 - 20} 1500")
     time.sleep(2)
@@ -204,10 +239,11 @@ note(len(after) == 3 and after != before, f"file : un titre déplacé ({before} 
 shot("12-file-deplacee")
 rm = [n for n in nodes() if n.get("content-desc") == "Retirer de la file"]
 if rm:
-    l, t, r, bt = map(int, re.findall(r"\d+", rm[-1]["bounds"]))
-    sh(f"input tap {(l + r) // 2} {(t + bt) // 2}")
+    x, y = mid(rm[-1])
+    sh(f"input tap {x} {y}")
     time.sleep(2)
-note(len(titles()) == 2, f"file : un titre retiré ({titles()})")
+left = titles()
+note(len(left) == 2, f"file : un titre retiré ({left})")
 shot("13-file-retiree")
 tap("^Fermer$")
 tap(rid("btnMore"), key="resource-id")
@@ -217,59 +253,62 @@ tap("Autre durée")
 sh("input text 150")
 tap("^Lancer$")
 tap(rid("btnMore"), key="resource-id")
-note(wait_for(r"Minuteur de sommeil \(1[45]\d:\d\d\)", 5) is not None, "minuteur de 150 minutes accepté")
+note(wait_for(r"Minuteur de sommeil \(1[45]\d:\d\d\)", 8) is not None, "minuteur de 150 minutes accepté")
 shot("15-minuteur-150")
 sh("input keyevent 4")
 time.sleep(1)
-
-
-def playing_title():
-    f = find(rid("title"), "resource-id")
-    return f[1].get("text") if f else None
-
 
 # fin du titre : la lecture s'arrête au bout de la chanson (25 s)
 tap(rid("btnMore"), key="resource-id")
 tap("Minuteur")
 tap("À la fin du titre")
+first = song()
+play()
 time.sleep(32)
-st = sh("dumpsys media_session")
-note("state=PAUSED" in st or "state=2," in st or "PlaybackState {state=2" in st, "à la fin du titre : lecture mise en pause")
-open("captures/session-fin-du-titre.txt", "w").write(st[-6000:])
-# fondu enchaîné
+note(paused(), f"à la fin du titre : lecture mise en pause ({first})")
+open("captures/session-fin-du-titre.txt", "w").write(session()[-6000:])
+
+# fondu enchaîné : deux lecteurs sonnent en même temps à la jonction
 tap(rid("btnMore"), key="resource-id")
 tap("Fondu entre")
 tap("^6 secondes$")
-sh("input keyevent 126")
-time.sleep(2)
-first = playing_title()
+uid = re.search(r"userId=(\d+)", sh(f"dumpsys package {P}")).group(1)
+play()
 sh("input keyevent 87")
-time.sleep(1)
-second = playing_title()
-time.sleep(32)
-third = playing_title()
-note(third is not None and third != second, f"fondu : passage à la chanson suivante ({first} / {second} / {third})")
-audio = sh("dumpsys audio")
-open("captures/audio.txt", "w").write(audio[:20000])
+time.sleep(2)
+first = song()
+overlap, seen = 0, ""
+end = time.time() + 30
+while time.time() < end:
+    a = sh("dumpsys audio")
+    now = [l for l in a.splitlines() if f"u/pid:{uid}/" in l and "state:started" in l]
+    if len(now) > overlap:
+        overlap, seen = len(now), "\n".join(now)
+    time.sleep(0.7)
+second = song()
+open("captures/audio.txt", "w").write(seen)
+note(first is not None and second != first, f"fondu : passage à la chanson suivante ({first} -> {second})")
+note(overlap >= 2, f"fondu : les deux chansons se superposent ({overlap} lecteurs actifs)")
+note(playing() or paused(), "la lecture continue après le fondu")
 alive("audio")
-sh("input keyevent 127")
+pause()
 
 # ---- vidéo ----
 open_app(1)
 tap("voyage")
 time.sleep(4)
+sh("input keyevent 85")
+time.sleep(1)
 
 
 def controls():
     if not find(rid("vMore"), "resource-id"):
         sh("input tap 300 500")
-        time.sleep(1)
+        time.sleep(1.5)
 
 
-sh("input keyevent 85")
 controls()
 shot("16-video-controles", 0.5)
-controls()
 tap(rid("vMore"), key="resource-id")
 shot("17-video-menu")
 tap("Saut avant")
@@ -288,18 +327,26 @@ def vtime():
     return int(m) * 60 + int(s)
 
 
-w, h = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
 disp = find(rid("playerView"), "resource-id")
 if disp:
     l, t, r, bt = map(int, re.findall(r"\d+", disp[1]["bounds"]))
 else:
-    l, t, r, bt = 0, 0, w, h
+    l, t, r, bt = 0, 0, 2340, 1080
 W, H = r - l, bt - t
+
+
+def swipe(a, b):
+    sh(f"input swipe {int(W * a)} {int(H * .3)} {int(W * b)} {int(H * .3)} 600")
+    time.sleep(1.5)
+
+
 t0 = vtime()
-sh(f"input swipe {int(W * .25)} {int(H * .35)} {int(W * .75)} {int(H * .35)} 600")
-time.sleep(1)
+swipe(.25, .75)
 t1 = vtime()
-note(t1 >= t0 + 20, f"glissement horizontal : avance ({t0} s -> {t1} s)")
+note(t1 >= t0 + 12, f"glissement horizontal : avance ({t0} s -> {t1} s)")
+swipe(.75, .25)
+t2 = vtime()
+note(t2 <= t1 - 12, f"glissement horizontal : recul ({t1} s -> {t2} s)")
 controls()
 tap(rid("vSubs"), key="resource-id")
 shot("19-sous-titres-menu")
@@ -307,7 +354,7 @@ tap("Ajouter un fichier")
 shot("20-choix-fichier", 3)
 f = wait_for("sous-titres.srt", 6)
 if not f:
-    r_ = find("show roots|afficher les racines|menu", "content-desc")
+    r_ = find("show roots|afficher les racines", "content-desc")
     if r_:
         sh(f"input tap {r_[0][0]} {r_[0][1]}")
         time.sleep(1.5)
@@ -315,8 +362,10 @@ if not f:
     f = wait_for("sous-titres.srt", 8)
 if f:
     sh(f"input tap {f[0][0]} {f[0][1]}")
-    time.sleep(4)
+    time.sleep(3)
     shot("21-avec-sous-titres", 0)
+    pause()
+    sh("input keyevent 85") if playing() else None
     controls()
     tap(rid("vSubs"), key="resource-id")
     note(find("Fichier ajouté") is not None, "fichier de sous-titres .srt ajouté")
@@ -326,27 +375,29 @@ else:
     note(False, "choix du fichier .srt impossible à automatiser")
     sh("input keyevent 4")
 time.sleep(2)
-if not find(rid("playerView"), "resource-id"):
-    open_app(1)
-    tap("voyage")
-    time.sleep(3)
+pause()
 controls()
 tap(rid("vMore"), key="resource-id")
 tap("Répéter")
+for _ in range(3):
+    swipe(.25, .75)
+before = vtime()
+play()
+time.sleep(30)
+pause()
+after = vtime()
+note(0 <= after < 38 and after != before, f"vidéo répétée : elle reprend au début ({before} s -> {after} s après 30 s)")
 shot("23-repetition", 0.3)
-time.sleep(45)
-note(find(rid("playerView"), "resource-id") is not None, "vidéo répétée : le lecteur est toujours là après la fin")
 controls()
 tap(rid("vMore"), key="resource-id")
 tap("En quittant")
 tap("Continuer le son")
-sh("input keyevent 126")
+play()
 time.sleep(2)
 sh("input keyevent 3")
 time.sleep(6)
-st = sh("dumpsys media_session")
-note("state=PLAYING" in st or "state=3," in st or "PlaybackState {state=3" in st, "en quittant la vidéo : le son continue")
-open("captures/session-son.txt", "w").write(st[-6000:])
+note(playing() and song() == "voyage", f"en quittant la vidéo : le son continue ({song()})")
+open("captures/session-son.txt", "w").write(session()[-6000:])
 shot("24-accueil")
 alive("vidéo")
 

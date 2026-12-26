@@ -68,8 +68,8 @@ class PlayerActivity : AppCompatActivity() {
             val c = controller
             if (c != null && !dragging && c.duration > 0) {
                 seek.progress = (c.currentPosition * 1000 / c.duration).toInt().coerceIn(0, 1000)
-                tCur.text = fmtTime(c.currentPosition)
-                tDur.text = fmtTime(c.duration)
+                tCur.setIfChanged(fmtTime(c.currentPosition))
+                tDur.setIfChanged(fmtTime(c.duration))
             }
             ui.postDelayed(this, 500)
         }
