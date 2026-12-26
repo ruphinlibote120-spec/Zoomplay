@@ -15,6 +15,26 @@ android {
         versionName = "1.${(findProperty("vc") as String?) ?: "0"}"
     }
 
+    // le moteur de téléchargement est lourd : un APK pour tous les téléphones, et un léger pour les récents
+    // (-Pemu : version d'essai pour l'émulateur de la compilation)
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            if (project.hasProperty("emu")) {
+                include("x86_64")
+                isUniversalApk = false
+            } else {
+                include("arm64-v8a", "armeabi-v7a")
+                isUniversalApk = true
+            }
+        }
+    }
+
+    packaging {
+        jniLibs { useLegacyPackaging = true }
+    }
+
     signingConfigs {
         create("zoomplay") {
             storeFile = file("../zoomplay.keystore")
@@ -52,4 +72,7 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:1.4.1")
     implementation("androidx.media3:media3-session:1.4.1")
     implementation("com.google.guava:guava:33.2.1-android")
+    implementation("androidx.media3:media3-ui:1.4.1")
+    implementation("io.github.junkfood02.youtubedl-android:library:0.18.1")
+    implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1")
 }

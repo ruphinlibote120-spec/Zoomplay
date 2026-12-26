@@ -5,205 +5,67 @@
     android:background="?attr/zBg"
     android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingTop="12dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="4dp">
-
-        <ImageView
-            android:layout_width="34dp"
-            android:layout_height="34dp"
-            android:contentDescription="Zoomplay"
-            android:src="@drawable/logo" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_weight="1"
-            android:text="Zoomplay"
-            android:textColor="?attr/zText"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <ImageButton
-            android:id="@+id/btnSettings"
-            android:layout_width="40dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Paramètres"
-            android:src="@drawable/ic_settings"
-            android:tint="?attr/zText" />
-
-        <ImageButton
-            android:id="@+id/btnSearch"
-            android:layout_width="40dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Rechercher"
-            android:src="@drawable/ic_search"
-            android:tint="?attr/zText" />
-
-        <ImageButton
-            android:id="@+id/btnRefresh"
-            android:layout_width="40dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Actualiser la bibliothèque"
-            android:src="@drawable/ic_refresh"
-            android:tint="?attr/zText" />
-
-        <ImageButton
-            android:id="@+id/btnMic"
-            android:layout_width="40dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Micro permanent"
-            android:src="@drawable/ic_mic"
-            android:tint="?attr/zMuted" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+    <LinearLayout android:id="@+id/pageMusic" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="visible">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp" android:gravity="center_vertical" android:paddingStart="18dp" android:paddingEnd="10dp" android:paddingTop="6dp">
+            <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginEnd="12dp" android:contentDescription="Zoomplay" android:src="@drawable/logo" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Zoomplay" android:textColor="?attr/zText" android:textSize="24sp" android:textStyle="bold" />
+            <LinearLayout android:id="@+id/btnMic" android:layout_width="wrap_content" android:layout_height="44dp" android:background="@drawable/bg_pill" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="16dp">
+                <ImageView android:id="@+id/micIcon" android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" android:src="@drawable/ic_mic" />
+                <TextView android:id="@+id/micText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textColor="?attr/zText" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+        <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="2dp" android:autofillHints="none" android:background="@drawable/bg_search" android:drawableStart="@drawable/ic_search" android:drawableTint="?attr/zMuted" android:drawablePadding="10dp" android:hint="Titre, artiste, album" android:imeOptions="actionSearch" android:importantForAutofill="no" android:inputType="text" android:maxLines="1" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="?attr/zText" android:textColorHint="?attr/zMuted" android:textSize="15sp" />
+        <LinearLayout android:id="@+id/chips" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="4dp" android:paddingStart="10dp" android:paddingEnd="10dp" />
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/zLine" />
+        <LinearLayout android:id="@+id/actions" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="12dp" android:paddingTop="10dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/btnPlay" android:layout_width="wrap_content" android:layout_height="48dp" android:background="@drawable/bg_cta" android:clickable="true" android:focusable="true" android:drawableStart="@drawable/ic_play" android:drawableTint="?attr/zAccentInk" android:drawablePadding="6dp" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="20dp" android:text="Tout lire" android:textColor="?attr/zAccentInk" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:id="@+id/btnShuffle" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="8dp" android:background="@drawable/bg_pill" android:clickable="true" android:focusable="true" android:drawableStart="@drawable/ic_shuffle" android:drawableTint="?attr/zText" android:drawablePadding="6dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="16dp" android:text="Aléatoire" android:textColor="?attr/zText" android:textSize="14sp" android:textStyle="bold" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnExtra" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Nouvelle playlist" android:visibility="gone" />
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <TextView android:id="@+id/btnSort" android:layout_width="wrap_content" android:layout_height="48dp" android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingStart="8dp" android:paddingEnd="6dp" android:textColor="?attr/zMuted" android:textSize="13sp" />
+        </LinearLayout>
+        <TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingBottom="2dp" android:textColor="?attr/zMuted" android:textSize="12sp" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingStart="8dp" android:paddingEnd="4dp" />
+            <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="32dp" android:textColor="?attr/zMuted" android:textSize="15sp" android:visibility="gone" />
+        </FrameLayout>
     </LinearLayout>
-
-    <EditText
-        android:id="@+id/search"
-        android:layout_width="match_parent"
-        android:layout_height="46dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="16dp"
-        android:autofillHints="none"
-        android:background="@drawable/bg_search"
-        android:hint="Titre, artiste, album"
-        android:imeOptions="actionSearch"
-        android:importantForAutofill="no"
-        android:inputType="text"
-        android:maxLines="1"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:textColor="?attr/zText"
-        android:textColorHint="?attr/zMuted"
-        android:textSize="15sp"
-        android:visibility="gone" />
-
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:scrollbars="none">
-
-        <LinearLayout
-            android:id="@+id/chips"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp" />
-    </HorizontalScrollView>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="12dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="6dp">
-
-        <ImageButton
-            android:id="@+id/btnSort"
-            android:layout_width="40dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Trier"
-            android:src="@drawable/ic_sort"
-            android:tint="?attr/zText" />
-
-        <ImageButton
-            android:id="@+id/btnFix"
-            android:layout_width="40dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Corriger les titres"
-            android:src="@drawable/ic_edit"
-            android:tint="?attr/zText" />
-
-        <ImageButton
-            android:id="@+id/btnDup"
-            android:layout_width="40dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Chercher les doublons"
-            android:src="@drawable/ic_copy"
-            android:tint="?attr/zText" />
-
-        <TextView
-            android:id="@+id/count"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="?attr/zMuted"
-            android:textSize="14sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnExtra"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="6dp"
-            android:text="Nouvelle playlist"
-            android:visibility="gone" />
-
-        <ImageButton
-            android:id="@+id/btnShuffle"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Lecture aléatoire"
-            android:src="@drawable/ic_shuffle"
-            android:tint="?attr/zAccent" />
-
-        <ImageButton
-            android:id="@+id/btnPlay"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_play"
-            android:contentDescription="Tout lire"
-            android:src="@drawable/ic_play"
-            android:tint="?attr/zAccentInk" />
+    <LinearLayout android:id="@+id/pageVideos" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp" android:gravity="center_vertical" android:paddingStart="18dp" android:paddingEnd="10dp" android:paddingTop="6dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Vidéos" android:textColor="?attr/zText" android:textSize="24sp" android:textStyle="bold" />
+            <ImageButton android:id="@+id/vSort" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Trier les vidéos" android:src="@drawable/ic_sort" android:tint="?attr/zText" />
+        </LinearLayout>
+        <EditText android:id="@+id/vSearch" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="2dp" android:autofillHints="none" android:background="@drawable/bg_search" android:drawableStart="@drawable/ic_search" android:drawableTint="?attr/zMuted" android:drawablePadding="10dp" android:hint="Chercher une vidéo" android:imeOptions="actionSearch" android:importantForAutofill="no" android:inputType="text" android:maxLines="1" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="?attr/zText" android:textColorHint="?attr/zMuted" android:textSize="15sp" />
+        <LinearLayout android:id="@+id/vTabs" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="4dp" android:paddingStart="10dp" android:paddingEnd="10dp" />
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/zLine" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/vList" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="6dp" android:paddingBottom="8dp" />
+            <TextView android:id="@+id/vEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="32dp" android:textColor="?attr/zMuted" android:textSize="15sp" android:visibility="gone" />
+        </FrameLayout>
     </LinearLayout>
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/list"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingStart="8dp"
-            android:paddingEnd="4dp" />
-
-        <TextView
-            android:id="@+id/empty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:padding="32dp"
-            android:textColor="?attr/zMuted"
-            android:textSize="15sp"
-            android:visibility="gone" />
+    <LinearLayout android:id="@+id/pageDownloads" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp" android:gravity="center_vertical" android:paddingStart="18dp" android:paddingEnd="10dp" android:paddingTop="6dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Télécharger" android:textColor="?attr/zText" android:textSize="24sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16dp" android:paddingEnd="16dp" android:gravity="center_vertical">
+            <EditText android:id="@+id/dLink" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:autofillHints="none" android:background="@drawable/bg_search" android:hint="Lien d’une vidéo ou d’une photo" android:imeOptions="actionGo" android:importantForAutofill="no" android:inputType="textUri" android:maxLines="1" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="?attr/zText" android:textColorHint="?attr/zMuted" android:textSize="14sp" />
+            <TextView android:id="@+id/dPaste" android:layout_width="wrap_content" android:layout_height="52dp" android:layout_marginStart="8dp" android:background="@drawable/bg_cta" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingStart="20dp" android:paddingEnd="20dp" android:text="Coller" android:textColor="?attr/zAccentInk" android:textSize="14sp" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="8dp" android:text="Ou depuis YouTube, TikTok, Facebook… : Partager, puis Zoomplay." android:textColor="?attr/zMuted" android:textSize="12sp" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/dList" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingStart="16dp" android:paddingEnd="12dp" android:paddingTop="8dp" android:paddingBottom="8dp" />
+            <TextView android:id="@+id/dEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="32dp" android:text="Aucun téléchargement pour l’instant." android:textColor="?attr/zMuted" android:textSize="15sp" />
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/pageSettings" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp" android:gravity="center_vertical" android:paddingStart="18dp" android:paddingEnd="10dp" android:paddingTop="6dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Réglages" android:textColor="?attr/zText" android:textSize="24sp" android:textStyle="bold" />
+        </LinearLayout>
+        <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <LinearLayout android:id="@+id/settingsBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="16dp" />
+        </ScrollView>
+    </LinearLayout>
     </FrameLayout>
 
     <LinearLayout
@@ -289,4 +151,6 @@
             android:progressBackgroundTint="?attr/zLine"
             android:progressTint="?attr/zAccent" />
     </LinearLayout>
+
+    <LinearLayout android:id="@+id/nav" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/zSurface" />
 </LinearLayout>

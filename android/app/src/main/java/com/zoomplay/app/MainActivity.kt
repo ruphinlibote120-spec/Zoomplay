@@ -56,6 +56,10 @@ import com.google.common.util.concurrent.ListenableFuture
 
 class MainActivity : AppCompatActivity() {
 
+    companion object {
+        const val EXTRA_PAGE = "page"
+    }
+
     private lateinit var store: Store
     private val ui = Handler(Looper.getMainLooper())
 
@@ -71,11 +75,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var empty: TextView
     private lateinit var search: EditText
     private lateinit var chips: LinearLayout
-    private lateinit var btnPlay: ImageButton
-    private lateinit var btnShuffle: ImageButton
+    private lateinit var btnPlay: View
+    private lateinit var btnShuffle: View
+    private lateinit var btnSort: TextView
     private lateinit var btnExtra: MaterialButton
     private lateinit var count: TextView
-    private lateinit var btnMic: ImageButton
+    private lateinit var btnMic: View
+
+    private var page = 0
+    private val navItems = ArrayList<Pair<ImageView, TextView>>()
+    private lateinit var videos: VideosPage
+    private lateinit var downloads: DownloadsPage
     private lateinit var mini: View
     private lateinit var miniCover: ImageView
     private lateinit var miniTitle: TextView
@@ -85,7 +95,9 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var trackAdapter: TrackAdapter
     private lateinit var entryAdapter: EntryAdapter
-    private val chipNames = listOf("Chansons", "Playlists", "Favoris", "Artistes", "Albums", "Stats", "Dossiers")
+    private val chipNames = listOf("Titres", "Playlists", "Favoris", "Artistes", "Albums", "Stats", "Dossiers")
+    /** Onglets visibles : Favoris et statistiques sont rangés dans Playlists. */
+    private val visibleTabs = intArrayOf(0, 1, 3, 4, 6)
 
     private var audioGranted = false
 
@@ -178,6 +190,7 @@ class MainActivity : AppCompatActivity() {
         chips = findViewById(R.id.chips)
         btnPlay = findViewById(R.id.btnPlay)
         btnShuffle = findViewById(R.id.btnShuffle)
+        btnSort = findViewById(R.id.btnSort)
         btnExtra = findViewById(R.id.btnExtra)
         count = findViewById(R.id.count)
         btnMic = findViewById(R.id.btnMic)
@@ -200,23 +213,14 @@ class MainActivity : AppCompatActivity() {
         )
         list.layoutManager = LinearLayoutManager(this)
 
-        chipNames.forEachIndexed { i, name ->
-            val tv = TextView(this)
-            tv.text = name
-            tv.textSize = 15f
-            tv.setPadding(dp(18f).toInt(), dp(10f).toInt(), dp(18f).toInt(), dp(10f).toInt())
-            val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-            lp.marginEnd = dp(8f).toInt()
-            tv.layoutParams = lp
+        visibleTabs.forEach { i ->
+            val tv = tabView(this, chipNames[i])
+            tv.tag = i
             tv.setOnClickListener { tab = i; group = null; refresh() }
             chips.addView(tv)
         }
 
-        findViewById<View>(R.id.btnSearch).setOnClickListener { toggleSearch() }
-        findViewById<View>(R.id.btnSettings).setOnClickListener { settingsDialog() }
-        findViewById<View>(R.id.btnSort).setOnClickListener { sortDialog() }
-        findViewById<View>(R.id.btnDup).setOnClickListener { findDuplicates() }
-        findViewById<View>(R.id.btnFix).setOnClickListener { findBadTitles() }
+        btnSort.setOnClickListener { sortDialog() }
 
         search.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
@@ -230,10 +234,6 @@ class MainActivity : AppCompatActivity() {
         }
         btnExtra.setOnClickListener {
             if (group != null) { group = null; refresh() } else askNewPlaylist(null)
-        }
-        findViewById<ImageButton>(R.id.btnRefresh).setOnClickListener {
-            Toast.makeText(this, "Bibliothèque actualisée", Toast.LENGTH_SHORT).show()
-            if (hasAudioPermission()) scan() else requestPerms()
         }
         btnMic.setOnClickListener { toggleMic() }
         empty.setOnClickListener { if (!hasAudioPermission()) requestPerms() }
@@ -249,15 +249,22 @@ class MainActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (group != null) { group = null; refresh() }
+                if (page == 1 && videos.back()) return
+                if (page != 0) showPage(0)
+                else if (group != null) { group = null; refresh() }
                 else { isEnabled = false; onBackPressedDispatcher.onBackPressed(); isEnabled = true }
             }
         })
+
+        videos = VideosPage(this, findViewById(R.id.pageVideos), store)
+        downloads = DownloadsPage(this, findViewById(R.id.pageDownloads))
+        buildNav()
 
         audioGranted = hasAudioPermission()
         if (audioGranted) scan() else requestPerms()
         refresh()
         updateMicUi()
+        showPage(savedInstanceState?.getInt("page") ?: intent.getIntExtra(EXTRA_PAGE, 0))
         if (savedInstanceState == null) handleViewIntent(intent)
     }
 
@@ -281,6 +288,12 @@ class MainActivity : AppCompatActivity() {
         } catch (e: Exception) {
         }
         ui.post(ticker)
+        downloads.start()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("page", page)
     }
 
     override fun onResume() {
@@ -290,9 +303,12 @@ class MainActivity : AppCompatActivity() {
             scan()
         }
         if (store.micOn && hasMicPermission()) startVoice() else updateMicUi()
+        if (page == 1) videos.refresh()
+        if (page == 3) buildSettings()
     }
 
     override fun onStop() {
+        downloads.stop()
         ui.removeCallbacks(ticker)
         ui.removeCallbacks(rescan)
         try { contentResolver.unregisterContentObserver(observer) } catch (e: Exception) {}
@@ -301,6 +317,64 @@ class MainActivity : AppCompatActivity() {
         future = null
         controller = null
         super.onStop()
+    }
+
+    // ---- Pages ----
+
+    private fun buildNav() {
+        val nav = findViewById<LinearLayout>(R.id.nav)
+        val icons = intArrayOf(R.drawable.ic_note, R.drawable.ic_video, R.drawable.ic_download, R.drawable.ic_settings)
+        val names = listOf("Musique", "Vidéos", "Télécharger", "Réglages")
+        names.forEachIndexed { i, n ->
+            val col = LinearLayout(this)
+            col.orientation = LinearLayout.VERTICAL
+            col.gravity = android.view.Gravity.CENTER
+            col.setPadding(0, dp(7f).toInt(), 0, dp(8f).toInt())
+            col.isClickable = true
+            col.isFocusable = true
+            col.contentDescription = n
+            val img = ImageView(this)
+            img.setImageResource(icons[i])
+            img.setPadding(dp(16f).toInt(), dp(4f).toInt(), dp(16f).toInt(), dp(4f).toInt())
+            col.addView(img, LinearLayout.LayoutParams(dp(56f).toInt(), dp(30f).toInt()))
+            val tv = TextView(this)
+            tv.text = n
+            tv.textSize = 12f
+            tv.maxLines = 1
+            tv.gravity = android.view.Gravity.CENTER
+            col.addView(tv)
+            col.setOnClickListener { showPage(i) }
+            nav.addView(col, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            navItems.add(img to tv)
+        }
+    }
+
+    fun showPage(p: Int) {
+        page = p.coerceIn(0, 3)
+        val ids = intArrayOf(R.id.pageMusic, R.id.pageVideos, R.id.pageDownloads, R.id.pageSettings)
+        ids.forEachIndexed { i, id -> findViewById<View>(id).visibility = if (i == page) View.VISIBLE else View.GONE }
+        navItems.forEachIndexed { i, (img, tv) ->
+            val on = i == page
+            img.setColorFilter(tc(if (on) R.attr.zAccent else R.attr.zMuted))
+            tv.setTextColor(tc(if (on) R.attr.zText else R.attr.zMuted))
+            tv.setTypeface(null, if (on) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
+            img.background = if (on) android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(15f)
+                setColor(tc(R.attr.zSurface2))
+            } else null
+        }
+        currentFocus?.let {
+            (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(it.windowToken, 0)
+        }
+        if (page == 1) videos.open()
+        if (page == 2) downloads.render()
+        if (page == 3) buildSettings()
+        updateMini()
+    }
+
+    /** Lit un fichier téléchargé (audio) dans le lecteur de musique. */
+    fun playDownloaded(u: Uri) {
+        openUri(u)
     }
 
     // ---- Permissions ----
@@ -353,6 +427,12 @@ class MainActivity : AppCompatActivity() {
         else -> l.sortedByDescending { it.dateAdded }
     }
 
+    private fun smartEntries(): List<Entry> {
+        val f = store.favorites()
+        val favs = sorted(all.filter { f.contains(it.id) })
+        return listOf(Entry("Favoris", favs.size, null, favs, true)) + statsEntries()
+    }
+
     private fun statsEntries(): List<Entry> {
         val st = store.stats()
         val most = all.filter { (st[it.id]?.get(0) ?: 0L) > 0L }
@@ -372,7 +452,7 @@ class MainActivity : AppCompatActivity() {
         5 -> statsEntries()
         6 -> all.groupBy { it.folder }.toSortedMap(String.CASE_INSENSITIVE_ORDER)
             .map { Entry(it.key, it.value.size, null, it.value) }
-        1 -> store.playlists().map { Entry(it.name, it.ids.size, it, byIds(it.ids)) }
+        1 -> smartEntries() + store.playlists().map { Entry(it.name, it.ids.size, it, byIds(it.ids)) }
         3 -> all.groupBy { it.artist }.toSortedMap(String.CASE_INSENSITIVE_ORDER)
             .map { Entry(it.key, it.value.size, null, it.value) }
         else -> all.groupBy { it.album.ifBlank { "Album inconnu" } }.toSortedMap(String.CASE_INSENSITIVE_ORDER)
@@ -390,20 +470,19 @@ class MainActivity : AppCompatActivity() {
         }
         if (g != null && g.keepOrder) {
             val gn = g.name
-            g = statsEntries().firstOrNull { it.name == gn }
+            g = smartEntries().firstOrNull { it.name == gn }
             group = g
         }
         val showEntries = g == null && (tab == 1 || tab == 3 || tab == 4 || tab == 5 || tab == 6)
 
-        chips.forEachIndexedChild { i, tv ->
-            val on = i == tab
-            tv.setBackgroundResource(if (on) R.drawable.bg_chip_on else R.drawable.bg_chip_off)
-            tv.setTextColor(tc(if (on) R.attr.zBg else R.attr.zText))
-            tv.text = if (i == 0 && all.isNotEmpty()) "Chansons (" + all.size + ")" else chipNames[i]
+        chips.forEachIndexedChild { _, tv ->
+            styleTab(this, tv, tv.tag == tab)
         }
+        btnSort.text = listOf("Récents", "Titre", "Artiste", "Durée")[store.sortMode.coerceIn(0, 3)] + " ▾"
 
         btnPlay.visibility = if (showEntries) View.GONE else View.VISIBLE
         btnShuffle.visibility = if (showEntries) View.GONE else View.VISIBLE
+        btnSort.visibility = if (showEntries || g?.keepOrder == true) View.GONE else View.VISIBLE
         btnExtra.visibility = if (g != null || tab == 1) View.VISIBLE else View.GONE
         btnExtra.text = if (g != null) "← Retour" else "Nouvelle playlist"
 
@@ -414,17 +493,15 @@ class MainActivity : AppCompatActivity() {
             if (list.layoutManager !is LinearLayoutManager || list.layoutManager is GridLayoutManager) list.layoutManager = LinearLayoutManager(this)
             if (list.adapter !== entryAdapter) list.adapter = entryAdapter
             shown = emptyList()
-            count.text = es.size.toString() + " " + (if (tab == 5) "liste(s)" else chipNames[tab].lowercase().trimEnd('s') + "(s)")
+            count.text = es.size.toString() + " " + (if (tab == 1) "liste(s)" else chipNames[tab].lowercase().trimEnd('s') + "(s)")
             showEmpty(
                 es.isEmpty(),
-                if (tab == 1) "Aucune playlist.\nAppuie sur « Nouvelle playlist » pour en créer une."
-                else if (!hasAudioPermission()) "Autorise l'accès à la musique pour afficher tes titres.\nAppuie ici pour l'autoriser."
+                if (!hasAudioPermission()) "Autorise l'accès à la musique pour afficher tes titres.\nAppuie ici pour l'autoriser."
                 else "Aucun résultat."
             )
         } else {
             var l: List<Track> = when {
                 g != null -> if (g.pl != null || g.keepOrder) g.tracks else sorted(g.tracks)
-                tab == 2 -> { val f = store.favorites(); sorted(all.filter { f.contains(it.id) }) }
                 else -> sorted(all)
             }
             if (q.isNotEmpty()) {
@@ -444,7 +521,7 @@ class MainActivity : AppCompatActivity() {
                 l.isEmpty(),
                 when {
                     !hasAudioPermission() -> "Autorise l'accès à la musique pour afficher tes titres.\nAppuie ici pour l'autoriser."
-                    tab == 2 && g == null -> "Aucun favori pour l'instant.\nAppuie sur ⋮ à côté d'un titre pour l'ajouter."
+                    g?.name == "Favoris" && g.pl == null -> "Aucun favori pour l'instant.\nAppuie sur ⋮ à côté d'un titre pour l'ajouter."
                     q.isNotEmpty() -> "Aucun résultat."
                     g != null && g.keepOrder -> "Écoute quelques chansons : cette liste se remplit toute seule."
                     g != null -> "Cette liste est vide."
@@ -515,6 +592,7 @@ class MainActivity : AppCompatActivity() {
     private fun updateMini() {
         val c = controller
         val t = if (c != null) currentTrack(c) else null
+        mini.visibility = if (page == 0 || c?.isPlaying == true) View.VISIBLE else View.GONE
         if (t == null || c == null) {
             miniTitle.text = "Zoomplay"
             miniArtist.text = if (all.isEmpty()) "Aucune musique en cours" else "Appuie sur ▶ pour lancer ta musique"
@@ -796,85 +874,77 @@ class MainActivity : AppCompatActivity() {
 
     // ---- Paramètres ----
 
-    private fun settingsDialog() {
-        val pad = dp(8f).toInt()
-        val box = LinearLayout(this)
-        box.orientation = LinearLayout.VERTICAL
-        box.setPadding(pad * 2, pad, pad * 2, pad)
-        var dlg: androidx.appcompat.app.AlertDialog? = null
+    private fun buildSettings() {
+        val box = findViewById<LinearLayout>(R.id.settingsBox)
+        box.removeAllViews()
+        val ui = SettingsUi(this, box)
+        val styles = listOf("Classique", "Compact", "Détaillé", "Grille", "Cartes")
+        val sizes = listOf("Petit", "Normal", "Grand")
 
-        fun header(txt: String) {
-            val h = TextView(this)
-            h.text = txt
-            h.textSize = 13f
-            h.setTextColor(tc(R.attr.zAccent))
-            h.setPadding(0, pad * 2, 0, pad / 2)
-            box.addView(h)
+        ui.section("Apparence")
+        ui.row(R.drawable.ic_palette, "Thème", Themes.current(store).name) { themeDialog() }
+        ui.row(R.drawable.ic_queue, "Style de la liste", styles[store.listStyle.coerceIn(0, 4)]) {
+            ui.choose("Style de la liste", styles, store.listStyle) { store.listStyle = it; refresh(); buildSettings() }
         }
-        fun radios(names: List<String>, cur: Int, onPick: (Int) -> Unit) {
-            val rg = android.widget.RadioGroup(this)
-            names.forEachIndexed { i, n ->
-                val rb = android.widget.RadioButton(this)
-                rb.id = View.generateViewId()
-                rb.text = n
-                rb.setTextColor(tc(R.attr.zText))
-                rb.isChecked = i == cur
-                rg.addView(rb)
-                rb.setOnClickListener { onPick(i) }
+        ui.row(R.drawable.ic_edit, "Taille du texte", sizes[store.textSize.coerceIn(0, 2)]) {
+            ui.choose("Taille du texte", sizes, store.textSize) { store.textSize = it; refresh(); buildSettings() }
+        }
+        ui.row(R.drawable.ic_tune, "Détails des titres", "Pochette, durée, artiste, deux lignes") {
+            ui.checks("Détails des titres", listOf("Pochette", "Durée", "Artiste", "Titre sur deux lignes"),
+                booleanArrayOf(store.showCover, store.showDuration, store.showArtist, store.twoLines)) { i, v ->
+                when (i) {
+                    0 -> store.showCover = v
+                    1 -> store.showDuration = v
+                    2 -> store.showArtist = v
+                    else -> store.twoLines = v
+                }
+                refresh()
             }
-            box.addView(rg)
-        }
-        fun switch(txt: String, cur: Boolean, onSet: (Boolean) -> Unit) {
-            val sw = androidx.appcompat.widget.SwitchCompat(this)
-            sw.text = txt
-            sw.setTextColor(tc(R.attr.zText))
-            sw.isChecked = cur
-            sw.setPadding(0, pad, 0, pad)
-            sw.setOnCheckedChangeListener { _, v -> onSet(v) }
-            box.addView(sw)
-        }
-        fun action(txt: String, f: () -> Unit) {
-            val tv = TextView(this)
-            tv.text = txt
-            tv.textSize = 16f
-            tv.setTextColor(tc(R.attr.zText))
-            tv.setPadding(0, pad * 2, 0, pad * 2)
-            tv.setOnClickListener { dlg?.dismiss(); f() }
-            box.addView(tv)
         }
 
-        header("STYLE DE LA LISTE")
-        radios(
-            listOf("Classique", "Compact (sans pochette)", "Détaillé (artiste, album, date)", "Grille (2 colonnes)", "Cartes"),
-            store.listStyle
-        ) { store.listStyle = it; refresh() }
+        ui.section("Commandes vocales")
+        ui.toggle(R.drawable.ic_mic, "Écouter « Zoom … »", "Play music, Next, Prev, Pause", store.micOn) { toggleMic() }
 
-        header("TAILLE DU TEXTE")
-        radios(listOf("Petit", "Normal", "Grand"), store.textSize) { store.textSize = it; refresh() }
-
-        header("AFFICHAGE")
-        switch("Afficher la pochette", store.showCover) { store.showCover = it; refresh() }
-        switch("Afficher la durée", store.showDuration) { store.showDuration = it; refresh() }
-        switch("Afficher l'artiste", store.showArtist) { store.showArtist = it; refresh() }
-        switch("Titre complet sur deux lignes", store.twoLines) { store.twoLines = it; refresh() }
-
-        header("AUTRES")
-        action("🎨  Thème de l'application") { themeDialog() }
-        action("↕  Trier les titres") { sortDialog() }
-        action("👤  Artistes manquants") { findMissingArtists() }
-        action("💾  Sauvegarder mes données") {
+        ui.section("Ma bibliothèque")
+        ui.row(R.drawable.ic_sort, "Statistiques d’écoute", "Les plus écoutées, récentes") {
+            tab = 1; group = null; showPage(0); refresh()
+        }
+        ui.row(R.drawable.ic_copy, "Ranger ma musique", "Titres, doublons, artistes") {
+            MaterialAlertDialogBuilder(this, R.style.ZoomDialog)
+                .setTitle("Ranger ma musique")
+                .setItems(arrayOf("Corriger les titres", "Chercher les doublons", "Compléter les artistes manquants")) { _, i ->
+                    when (i) {
+                        0 -> findBadTitles()
+                        1 -> findDuplicates()
+                        else -> findMissingArtists()
+                    }
+                }
+                .show()
+        }
+        ui.row(R.drawable.ic_refresh, "Actualiser", "Se fait aussi tout seul") {
+            toast("Bibliothèque actualisée")
+            if (hasAudioPermission()) scan() else requestPerms()
+        }
+        ui.row(R.drawable.ic_share, "Sauvegarder mes données", "Playlists, favoris, réglages") {
             val d = SimpleDateFormat("yyyyMMdd", Locale.getDefault()).format(Date())
             backupLauncher.launch("zoomplay-sauvegarde-$d.zip")
         }
-        action("♻  Restaurer une sauvegarde") { restoreLauncher.launch(arrayOf("*/*")) }
+        ui.row(R.drawable.ic_repeat, "Restaurer une sauvegarde", "Depuis un fichier .zip") {
+            restoreLauncher.launch(arrayOf("*/*"))
+        }
 
-        val sv = ScrollView(this)
-        sv.addView(box)
-        dlg = MaterialAlertDialogBuilder(this, R.style.ZoomDialog)
-            .setTitle("Paramètres")
-            .setView(sv)
-            .setNegativeButton("Fermer", null)
-            .show()
+        ui.section("Téléchargements")
+        ui.row(R.drawable.ic_download, "Mettre à jour le moteur",
+            "À faire si un site ne marche plus · " + Engine.versionLabel(this)) {
+            toast("Mise à jour du moteur…")
+            Thread {
+                val msg = Engine.update(applicationContext, force = true)
+                runOnUiThread { if (!isDestroyed) { toast(msg); if (page == 3) buildSettings() } }
+            }.start()
+        }
+
+        val v = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "" }
+        ui.note("Zoomplay " + v)
     }
 
     // ---- Artistes manquants ----
@@ -1102,6 +1172,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (intent.hasExtra(EXTRA_PAGE)) showPage(intent.getIntExtra(EXTRA_PAGE, 0))
         handleViewIntent(intent)
     }
 
@@ -1497,7 +1568,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateMicUi() {
         val on = store.micOn
-        btnMic.setColorFilter(tc(if (on) R.attr.zAccent else R.attr.zMuted))
+        findViewById<ImageView>(R.id.micIcon).setColorFilter(tc(if (on) R.attr.zAccent else R.attr.zMuted))
+        findViewById<TextView>(R.id.micText).text = if (on) "Voix activée" else "Voix"
+        btnMic.contentDescription = if (on) "Commandes vocales activées" else "Activer les commandes vocales"
+        if (page == 3) buildSettings()
     }
 
     private fun batteryHint() {

@@ -21,6 +21,8 @@ import android.util.Size
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import java.util.concurrent.Executors
 
 /** Couleur du thème courant (attribut zBg, zText, zAccent…). */
@@ -72,4 +74,28 @@ object ArtLoader {
         }
         iv.setImageResource(R.drawable.logo)
     }
+}
+
+/** Onglet texte avec un trait sous l'onglet choisi. */
+fun tabView(ctx: Context, label: String): TextView {
+    val tv = TextView(ctx)
+    tv.text = label
+    tv.textSize = 13.5f
+    tv.maxLines = 1
+    tv.gravity = android.view.Gravity.CENTER
+    tv.isClickable = true
+    tv.isFocusable = true
+    tv.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+    return tv
+}
+
+fun styleTab(ctx: Context, tv: TextView, on: Boolean) {
+    tv.setTextColor(ctx.tc(if (on) R.attr.zText else R.attr.zMuted))
+    tv.setTypeface(null, if (on) Typeface.BOLD else Typeface.NORMAL)
+    tv.background = if (on) android.graphics.drawable.LayerDrawable(
+        arrayOf(android.graphics.drawable.ColorDrawable(ctx.tc(R.attr.zAccent)))
+    ).apply {
+        setLayerGravity(0, android.view.Gravity.BOTTOM or android.view.Gravity.FILL_HORIZONTAL)
+        setLayerHeight(0, ctx.dp(3f).toInt())
+    } else null
 }

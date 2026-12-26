@@ -2,6 +2,14 @@
 
 Lecteur de musique mobile : il lit les fichiers audio de ton téléphone.
 
+## Application Android
+
+Quatre onglets : Musique, Vidéos, Télécharger, Réglages.
+
+- **Vidéos** : bibliothèque, reprise, lecteur à gestes (luminosité, volume, ±10 s), vitesse, sous-titres, image dans l'image, verrouillage, audio seul
+- **Télécharger** : dans YouTube, TikTok, Snapchat, Facebook…, « Partager » puis Zoomplay, choix de la qualité. Contenus publics seulement, pour un usage personnel. Le moteur (yt-dlp) se met à jour tout seul
+- Deux APK à chaque version : `Zoomplay.apk` (tous les téléphones) et `Zoomplay-leger.apk` (téléphones récents, 64 bits)
+
 ## Fonctions
 
 - Bibliothèque avec recherche et tri, import de fichiers MP3, M4A, WAV, OGG, FLAC (titre, artiste, album et pochette lus dans le fichier)

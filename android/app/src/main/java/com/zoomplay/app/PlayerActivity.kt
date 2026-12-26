@@ -92,13 +92,8 @@ class PlayerActivity : AppCompatActivity() {
         btnShuffle = findViewById(R.id.btnShuffle)
         btnRepeat = findViewById(R.id.btnRepeat)
         viz = findViewById(R.id.viz)
-        viz.onNeedPermission = { micLauncher.launch(android.Manifest.permission.RECORD_AUDIO) }
+        viz.onNeedPermission = { explainMic() }
 
-        cover.post {
-            val lp = cover.layoutParams
-            lp.height = cover.width
-            cover.layoutParams = lp
-        }
         title.isSelected = true
 
         findViewById<View>(R.id.btnDown).setOnClickListener { finish() }
@@ -128,6 +123,7 @@ class PlayerActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnEq).setOnClickListener { EqDialog.show(this, controller) }
         findViewById<View>(R.id.btnQueue).setOnClickListener { queueDialog() }
         findViewById<View>(R.id.btnMore).setOnClickListener { moreMenu(it) }
+        findViewById<View>(R.id.btnSpeed).setOnClickListener { speedDialog() }
 
         seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(s: SeekBar?, p: Int, fromUser: Boolean) {
@@ -163,7 +159,7 @@ class PlayerActivity : AppCompatActivity() {
             != android.content.pm.PackageManager.PERMISSION_GRANTED && !store.vizAsked
         ) {
             store.vizAsked = true
-            micLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
+            explainMic()
         } else {
             viz.start()
         }
@@ -177,6 +173,16 @@ class PlayerActivity : AppCompatActivity() {
         future = null
         controller = null
         super.onStop()
+    }
+
+    /** Android exige l'autorisation micro pour analyser le son joué : on l'explique avant de la demander. */
+    private fun explainMic() {
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this, R.style.ZoomDialog)
+            .setTitle("Faire danser le logo ?")
+            .setMessage("Pour que le logo et les barres suivent la musique, Android demande l'accès au micro. Zoomplay n'enregistre rien.")
+            .setPositiveButton("Continuer") { _, _ -> micLauncher.launch(android.Manifest.permission.RECORD_AUDIO) }
+            .setNegativeButton("Plus tard", null)
+            .show()
     }
 
     private fun update() {

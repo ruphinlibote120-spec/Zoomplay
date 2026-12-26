@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/shareRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#8C000000">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:background="@drawable/bg_top_sheet" android:clickable="true" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="10dp" android:paddingBottom="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <ImageView android:layout_width="32dp" android:layout_height="32dp" android:importantForAccessibility="no" android:src="@drawable/logo" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:text="Télécharger avec Zoomplay" android:textColor="?attr/zText" android:textSize="17sp" android:textStyle="bold" />
+            <ImageButton android:id="@+id/sClose" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Fermer" android:src="@drawable/ic_close" android:tint="?attr/zText" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical">
+            <ImageView android:id="@+id/sThumb" android:layout_width="112dp" android:layout_height="70dp" android:layout_marginEnd="12dp" android:background="?attr/zSurface2" android:importantForAccessibility="no" android:scaleType="centerCrop" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/sTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="2" android:textColor="?attr/zText" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/sSub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="?attr/zMuted" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <ProgressBar android:id="@+id/sWait" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:indeterminate="true" android:indeterminateTint="?attr/zAccent" />
+        <TextView android:id="@+id/sStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="?attr/zMuted" android:textSize="13sp" />
+        <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1">
+            <RadioGroup android:id="@+id/sOptions" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </ScrollView>
+        <TextView android:id="@+id/sGo" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="10dp" android:background="@drawable/bg_cta" android:clickable="true" android:focusable="true" android:gravity="center" android:text="Télécharger" android:textColor="?attr/zAccentInk" android:textSize="16sp" android:textStyle="bold" android:visibility="gone" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="Pour votre usage personnel." android:textColor="?attr/zMuted" android:textSize="11sp" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,27 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Zoomplay" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="zBg">#0E1220</item>
-        <item name="zSurface">#161B2E</item>
-        <item name="zSurface2">#1F2540</item>
-        <item name="zLine">#2A3152</item>
-        <item name="zText">#F2EEE6</item>
-        <item name="zMuted">#9AA0BC</item>
-        <item name="zAccent">#FFC53D</item>
-        <item name="zAccentInk">#1A1400</item>
-        <item name="zPlayerTop">#2B4A9A</item>
-        <item name="colorPrimary">#FFC53D</item>
-        <item name="colorOnPrimary">#1A1400</item>
-        <item name="colorSecondaryContainer">#1F2540</item>
-        <item name="colorOnSecondaryContainer">#F2EEE6</item>
-        <item name="colorSurface">#161B2E</item>
-        <item name="colorOnSurface">#F2EEE6</item>
-        <item name="android:windowBackground">#0E1220</item>
-        <item name="android:statusBarColor">#0E1220</item>
-        <item name="android:navigationBarColor">#0E1220</item>
-        <item name="android:colorBackground">#0E1220</item>
-        <item name="android:textColorPrimary">#F2EEE6</item>
-        <item name="android:textColorSecondary">#9AA0BC</item>
+        <item name="zBg">#0B0D17</item>
+        <item name="zSurface">#151828</item>
+        <item name="zSurface2">#1E2236</item>
+        <item name="zLine">#2A2F47</item>
+        <item name="zText">#F4F5FB</item>
+        <item name="zMuted">#A6ABC6</item>
+        <item name="zAccent">#3FC6FF</item>
+        <item name="zAccent2">#C752FF</item>
+        <item name="zAccentInk">#0B0D17</item>
+        <item name="zPlayerTop">#1B2150</item>
+        <item name="colorPrimary">#3FC6FF</item>
+        <item name="colorOnPrimary">#0B0D17</item>
+        <item name="colorSecondaryContainer">#1E2236</item>
+        <item name="colorOnSecondaryContainer">#F4F5FB</item>
+        <item name="colorSurface">#151828</item>
+        <item name="colorOnSurface">#F4F5FB</item>
+        <item name="android:windowBackground">#0B0D17</item>
+        <item name="android:statusBarColor">#0B0D17</item>
+        <item name="android:navigationBarColor">#151828</item>
+        <item name="android:colorBackground">#0B0D17</item>
+        <item name="android:textColorPrimary">#F4F5FB</item>
+        <item name="android:textColorSecondary">#A6ABC6</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.Zoomplay.T00" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="zBg">#0B0D17</item>
+        <item name="zSurface">#151828</item>
+        <item name="zSurface2">#1E2236</item>
+        <item name="zLine">#2A2F47</item>
+        <item name="zText">#F4F5FB</item>
+        <item name="zMuted">#A6ABC6</item>
+        <item name="zAccent">#3FC6FF</item>
+        <item name="zAccent2">#C752FF</item>
+        <item name="zAccentInk">#0B0D17</item>
+        <item name="zPlayerTop">#1B2150</item>
+        <item name="colorPrimary">#3FC6FF</item>
+        <item name="colorOnPrimary">#0B0D17</item>
+        <item name="colorSecondaryContainer">#1E2236</item>
+        <item name="colorOnSecondaryContainer">#F4F5FB</item>
+        <item name="colorSurface">#151828</item>
+        <item name="colorOnSurface">#F4F5FB</item>
+        <item name="android:windowBackground">#0B0D17</item>
+        <item name="android:statusBarColor">#0B0D17</item>
+        <item name="android:navigationBarColor">#151828</item>
+        <item name="android:colorBackground">#0B0D17</item>
+        <item name="android:textColorPrimary">#F4F5FB</item>
+        <item name="android:textColorSecondary">#A6ABC6</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
     <style name="Theme.Zoomplay.T01" parent="Theme.Material3.Dark.NoActionBar">
@@ -32,6 +58,7 @@
         <item name="zText">#F2EEE6</item>
         <item name="zMuted">#9AA0BC</item>
         <item name="zAccent">#FFC53D</item>
+        <item name="zAccent2">#FFC53D</item>
         <item name="zAccentInk">#1A1400</item>
         <item name="zPlayerTop">#2B4A9A</item>
         <item name="colorPrimary">#FFC53D</item>
@@ -56,6 +83,7 @@
         <item name="zText">#FFFFFF</item>
         <item name="zMuted">#8C8C99</item>
         <item name="zAccent">#19D3C5</item>
+        <item name="zAccent2">#19D3C5</item>
         <item name="zAccentInk">#00201D</item>
         <item name="zPlayerTop">#0F3A44</item>
         <item name="colorPrimary">#19D3C5</item>
@@ -80,6 +108,7 @@
         <item name="zText">#E6F4F8</item>
         <item name="zMuted">#7FA6B5</item>
         <item name="zAccent">#2EC4F1</item>
+        <item name="zAccent2">#2EC4F1</item>
         <item name="zAccentInk">#00222E</item>
         <item name="zPlayerTop">#0F5C78</item>
         <item name="colorPrimary">#2EC4F1</item>
@@ -104,6 +133,7 @@
         <item name="zText">#E8F3EA</item>
         <item name="zMuted">#84A68E</item>
         <item name="zAccent">#4ADE80</item>
+        <item name="zAccent2">#4ADE80</item>
         <item name="zAccentInk">#04210F</item>
         <item name="zPlayerTop">#1C5A3A</item>
         <item name="colorPrimary">#4ADE80</item>
@@ -128,6 +158,7 @@
         <item name="zText">#FBEFF1</item>
         <item name="zMuted">#B58A95</item>
         <item name="zAccent">#FF4D6A</item>
+        <item name="zAccent2">#FF4D6A</item>
         <item name="zAccentInk">#2B0008</item>
         <item name="zPlayerTop">#7A1F36</item>
         <item name="colorPrimary">#FF4D6A</item>
@@ -152,6 +183,7 @@
         <item name="zText">#F3EEFB</item>
         <item name="zMuted">#A596C4</item>
         <item name="zAccent">#A78BFA</item>
+        <item name="zAccent2">#A78BFA</item>
         <item name="zAccentInk">#1B0B45</item>
         <item name="zPlayerTop">#4B2C99</item>
         <item name="colorPrimary">#A78BFA</item>
@@ -176,6 +208,7 @@
         <item name="zText">#FBF0E8</item>
         <item name="zMuted">#B79A88</item>
         <item name="zAccent">#FF8A3D</item>
+        <item name="zAccent2">#FF8A3D</item>
         <item name="zAccentInk">#2B1000</item>
         <item name="zPlayerTop">#8A3A12</item>
         <item name="colorPrimary">#FF8A3D</item>
@@ -200,6 +233,7 @@
         <item name="zText">#FFEFFC</item>
         <item name="zMuted">#BA8FC2</item>
         <item name="zAccent">#FF4FD8</item>
+        <item name="zAccent2">#FF4FD8</item>
         <item name="zAccentInk">#2C0027</item>
         <item name="zPlayerTop">#7A1F72</item>
         <item name="colorPrimary">#FF4FD8</item>
@@ -224,6 +258,7 @@
         <item name="zText">#EDEDED</item>
         <item name="zMuted">#9A9A9A</item>
         <item name="zAccent">#E0E0E0</item>
+        <item name="zAccent2">#E0E0E0</item>
         <item name="zAccentInk">#121212</item>
         <item name="zPlayerTop">#3A3A3A</item>
         <item name="colorPrimary">#E0E0E0</item>
@@ -248,6 +283,7 @@
         <item name="zText">#EAF0FF</item>
         <item name="zMuted">#8EA0DD</item>
         <item name="zAccent">#5B8CFF</item>
+        <item name="zAccent2">#5B8CFF</item>
         <item name="zAccentInk">#001240</item>
         <item name="zPlayerTop">#2748C8</item>
         <item name="colorPrimary">#5B8CFF</item>
@@ -272,6 +308,7 @@
         <item name="zText">#E4F7F5</item>
         <item name="zMuted">#7DB1AD</item>
         <item name="zAccent">#14B8A6</item>
+        <item name="zAccent2">#14B8A6</item>
         <item name="zAccentInk">#00201C</item>
         <item name="zPlayerTop">#0E6B63</item>
         <item name="colorPrimary">#14B8A6</item>
@@ -296,6 +333,7 @@
         <item name="zText">#F5ECE3</item>
         <item name="zMuted">#B09A86</item>
         <item name="zAccent">#D9A066</item>
+        <item name="zAccent2">#D9A066</item>
         <item name="zAccentInk">#2A1600</item>
         <item name="zPlayerTop">#6B4423</item>
         <item name="colorPrimary">#D9A066</item>
@@ -320,6 +358,7 @@
         <item name="zText">#ECEEFF</item>
         <item name="zMuted">#9A9FD0</item>
         <item name="zAccent">#8B9BFF</item>
+        <item name="zAccent2">#8B9BFF</item>
         <item name="zAccentInk">#0A1050</item>
         <item name="zPlayerTop">#3E4AA8</item>
         <item name="colorPrimary">#8B9BFF</item>
@@ -344,6 +383,7 @@
         <item name="zText">#F1F8E4</item>
         <item name="zMuted">#9AB070</item>
         <item name="zAccent">#B6F03A</item>
+        <item name="zAccent2">#B6F03A</item>
         <item name="zAccentInk">#1B2600</item>
         <item name="zPlayerTop">#4A6B0E</item>
         <item name="colorPrimary">#B6F03A</item>
@@ -368,6 +408,7 @@
         <item name="zText">#F7EDED</item>
         <item name="zMuted">#A58C8C</item>
         <item name="zAccent">#E53935</item>
+        <item name="zAccent2">#E53935</item>
         <item name="zAccentInk">#FFFFFF</item>
         <item name="zPlayerTop">#7B1713</item>
         <item name="colorPrimary">#E53935</item>
@@ -392,6 +433,7 @@
         <item name="zText">#F7F0DC</item>
         <item name="zMuted">#B3A27A</item>
         <item name="zAccent">#E6B422</item>
+        <item name="zAccent2">#E6B422</item>
         <item name="zAccentInk">#2A1E00</item>
         <item name="zPlayerTop">#6F5410</item>
         <item name="colorPrimary">#E6B422</item>
@@ -416,6 +458,7 @@
         <item name="zText">#FBEFF5</item>
         <item name="zMuted">#B69BC0</item>
         <item name="zAccent">#FF7A59</item>
+        <item name="zAccent2">#FF7A59</item>
         <item name="zAccentInk">#2B0A00</item>
         <item name="zPlayerTop">#8B2F5E</item>
         <item name="colorPrimary">#FF7A59</item>
@@ -440,6 +483,7 @@
         <item name="zText">#1C1B18</item>
         <item name="zMuted">#6F6B60</item>
         <item name="zAccent">#E29A00</item>
+        <item name="zAccent2">#E29A00</item>
         <item name="zAccentInk">#1A1000</item>
         <item name="zPlayerTop">#F0D9A0</item>
         <item name="colorPrimary">#E29A00</item>
@@ -464,6 +508,7 @@
         <item name="zText">#0F1B2D</item>
         <item name="zMuted">#5F7392</item>
         <item name="zAccent">#2F6BFF</item>
+        <item name="zAccent2">#2F6BFF</item>
         <item name="zAccentInk">#FFFFFF</item>
         <item name="zPlayerTop">#BFD4FF</item>
         <item name="colorPrimary">#2F6BFF</item>
@@ -488,6 +533,7 @@
         <item name="zText">#0D2B1F</item>
         <item name="zMuted">#4F7A68</item>
         <item name="zAccent">#12A36B</item>
+        <item name="zAccent2">#12A36B</item>
         <item name="zAccentInk">#FFFFFF</item>
         <item name="zPlayerTop">#A8E6CB</item>
         <item name="colorPrimary">#12A36B</item>
@@ -512,6 +558,7 @@
         <item name="zText">#33101B</item>
         <item name="zMuted">#8E5B6B</item>
         <item name="zAccent">#E8457A</item>
+        <item name="zAccent2">#E8457A</item>
         <item name="zAccentInk">#FFFFFF</item>
         <item name="zPlayerTop">#FBB6CB</item>
         <item name="colorPrimary">#E8457A</item>
@@ -536,6 +583,7 @@
         <item name="zText">#1F1538</item>
         <item name="zMuted">#6D5F94</item>
         <item name="zAccent">#7C4DFF</item>
+        <item name="zAccent2">#7C4DFF</item>
         <item name="zAccentInk">#FFFFFF</item>
         <item name="zPlayerTop">#CDBDFB</item>
         <item name="colorPrimary">#7C4DFF</item>
@@ -560,6 +608,7 @@
         <item name="zText">#2B2116</item>
         <item name="zMuted">#85735A</item>
         <item name="zAccent">#C26A1B</item>
+        <item name="zAccent2">#C26A1B</item>
         <item name="zAccentInk">#FFFFFF</item>
         <item name="zPlayerTop">#EBC99A</item>
         <item name="colorPrimary">#C26A1B</item>
@@ -584,6 +633,7 @@
         <item name="zText">#0B2A36</item>
         <item name="zMuted">#4D7A8A</item>
         <item name="zAccent">#0891B2</item>
+        <item name="zAccent2">#0891B2</item>
         <item name="zAccentInk">#FFFFFF</item>
         <item name="zPlayerTop">#A5E3F2</item>
         <item name="colorPrimary">#0891B2</item>
@@ -608,6 +658,7 @@
         <item name="zText">#1A1A1A</item>
         <item name="zMuted">#666666</item>
         <item name="zAccent">#424242</item>
+        <item name="zAccent2">#424242</item>
         <item name="zAccentInk">#FFFFFF</item>
         <item name="zPlayerTop">#D6D6D6</item>
         <item name="colorPrimary">#424242</item>
@@ -635,5 +686,16 @@
         <item name="android:textColorSecondary">?attr/zText</item>
         <item name="android:textColorAlertDialogListItem">?attr/zText</item>
         <item name="android:colorBackground">?attr/zSurface2</item>
+    </style>
+    <!-- feuille de téléchargement posée par-dessus l'application d'où vient le lien -->
+    <style name="ShareOverlay">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.Zoomplay.Share" parent="Theme.Zoomplay.T00">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
 </resources>

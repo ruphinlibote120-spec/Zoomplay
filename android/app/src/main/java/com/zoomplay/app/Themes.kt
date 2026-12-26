@@ -32,7 +32,8 @@ object Themes {
         ZTheme("Lavande claire", R.style.Theme_Zoomplay_T22, false, 0xFFF6F3FF.toInt(), 0xFFEBE5FB.toInt(), 0xFF7C4DFF.toInt(), 0xFFCDBDFB.toInt()),
         ZTheme("Sable", R.style.Theme_Zoomplay_T23, false, 0xFFFAF3E8.toInt(), 0xFFF0E4D0.toInt(), 0xFFC26A1B.toInt(), 0xFFEBC99A.toInt()),
         ZTheme("Ciel clair", R.style.Theme_Zoomplay_T24, false, 0xFFEFF9FC.toInt(), 0xFFDDF0F7.toInt(), 0xFF0891B2.toInt(), 0xFFA5E3F2.toInt()),
-        ZTheme("Pierre claire", R.style.Theme_Zoomplay_T25, false, 0xFFF2F2F2.toInt(), 0xFFE4E4E4.toInt(), 0xFF424242.toInt(), 0xFFD6D6D6.toInt())
+        ZTheme("Pierre claire", R.style.Theme_Zoomplay_T25, false, 0xFFF2F2F2.toInt(), 0xFFE4E4E4.toInt(), 0xFF424242.toInt(), 0xFFD6D6D6.toInt()),
+        ZTheme("Néon (nouveau)", R.style.Theme_Zoomplay_T00, true, 0xFF0B0D17.toInt(), 0xFF1E2236.toInt(), 0xFF3FC6FF.toInt(), 0xFF1B2150.toInt())
     )
 
     fun current(store: Store): ZTheme = all[store.theme.coerceIn(0, all.size - 1)]

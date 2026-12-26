@@ -31,7 +31,7 @@ class Store(ctx: Context) {
         set(v) { prefs.edit().putString("eqBands", v.joinToString(",")).apply() }
 
     var theme: Int
-        get() = prefs.getInt("theme", 0)
+        get() = prefs.getInt("theme", Themes.all.size - 1)
         set(v) { prefs.edit().putInt("theme", v).apply() }
 
     var vizStyle: Int

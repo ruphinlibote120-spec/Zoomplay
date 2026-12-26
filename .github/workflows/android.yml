@@ -2,8 +2,8 @@ name: Build Zoomplay APK
 
 on:
   push:
-    branches: [main]
-    paths: ['android/**', '.github/workflows/android.yml']
+    branches: [main, v2-interface]
+    paths: ['android/**', 'tools/ci/**', '.github/workflows/android.yml']
   workflow_dispatch:
 
 permissions:
@@ -43,11 +43,69 @@ jobs:
           echo "::error title=Gradle errors::$msg"
 
       - name: Prepare APK
-        run: cp android/app/build/outputs/apk/release/app-release.apk Zoomplay.apk
+        run: |
+          d=android/app/build/outputs/apk/release
+          cp $d/app-universal-release.apk Zoomplay.apk
+          cp $d/app-arm64-v8a-release.apk Zoomplay-leger.apk
+          ls -l *.apk
 
       - uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
         with:
           tag_name: v1.${{ github.run_number }}
           name: Zoomplay 1.${{ github.run_number }}
-          files: Zoomplay.apk
+          files: |
+            Zoomplay.apk
+            Zoomplay-leger.apk
           make_latest: true
+
+  # Essai sur un téléphone virtuel : captures d'écran poussées sur la branche ci-essai
+  essai:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build APK for the emulator
+        working-directory: android
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          gradle --no-daemon -Pemu -Pvc=${{ github.run_number }} assembleRelease
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test files
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          mkdir -p essai
+          ffmpeg -loglevel error -f lavfi -i "sine=frequency=330:duration=60" -metadata title="Soleil levant" -metadata artist="Artiste 1" essai/soleil.mp3
+          ffmpeg -loglevel error -f lavfi -i "sine=frequency=440:duration=45" -metadata title="Route du fleuve" -metadata artist="Artiste 2" essai/route.mp3
+          ffmpeg -loglevel error -f lavfi -i "testsrc2=size=1280x720:rate=25:duration=40" -f lavfi -i "sine=duration=40" -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest essai/voyage.mp4
+          ffmpeg -loglevel error -f lavfi -i "smptebars=size=720x1280:rate=25:duration=20" -c:v libx264 -pix_fmt yuv420p essai/fete.mp4
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          profile: pixel_5
+          disk-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash tools/ci/essai.sh
+      - name: Push screenshots
+        if: always()
+        run: |
+          [ -d captures ] || exit 0
+          cd captures
+          git init -q -b ci-essai
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Essai ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-essai
