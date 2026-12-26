@@ -48,11 +48,11 @@ class PlayerActivity : AppCompatActivity() {
     }
 
     private var lyricsFor = -1L
-    private val lyrics = LyricsDialog(this, { controller }) { id ->
+    private val lyrics: LyricsDialog = LyricsDialog(this, { controller }) { id ->
         lyricsFor = id
         lyricsPicker.launch(arrayOf("*/*"))
     }
-    private val lyricsPicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { u ->
+    private val lyricsPicker: androidx.activity.result.ActivityResultLauncher<Array<String>> = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { u ->
         if (u != null && lyricsFor >= 0) lyrics.imported(lyricsFor, u)
     }
 
