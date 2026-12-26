@@ -13,6 +13,13 @@ object Links {
 
     fun first(text: String?): String? = text?.let { re.find(it)?.value?.trimEnd('.', ',', ')', ']') }
 
+    /** Le lien désigne clairement une vidéo. */
+    fun isVideo(url: String): Boolean {
+        val u = url.lowercase()
+        return platform(url) == "YouTube" || listOf("/video", "/reel", "/shorts", "/spotlight", "/watch", "fb.watch", "/share/v/", "vm.tiktok", "vt.tiktok")
+            .any { u.contains(it) }
+    }
+
     fun platform(url: String): String {
         val h = (android.net.Uri.parse(url).host ?: "").lowercase()
         fun on(vararg d: String) = d.any { h == it || h.endsWith(".$it") }

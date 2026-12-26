@@ -84,7 +84,7 @@ class ShareActivity : AppCompatActivity() {
             var thumb = info?.thumbnail
             if (list.isEmpty()) {
                 val page = PageMedia.find(asked)
-                if (page != null) {
+                if (page != null && !(page.video == null && Links.isVideo(asked))) {
                     name = page.title
                     thumb = page.image
                     val l = ArrayList<Option>()

@@ -155,7 +155,9 @@ class DownloadService : Service() {
             if (c.responseCode !in 200..299) throw IllegalStateException("HTTP " + c.responseCode)
             val type = (c.contentType ?: "").substringBefore(';').trim()
             val ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(type) ?: if (job.kind == Job.PHOTO) "jpg" else "mp4"
-            val name = job.title.replace(Regex("[\\\\/:*?\"<>|\\n\\r]"), " ").trim().take(80).ifEmpty { "Media" }
+            val name = job.title.replace(Regex("[\\\\/:*?\"<>|\\n\\r]"), " ").trim()
+                .replace(Regex("\\.(jpe?g|png|webp|gif|mp4|m4a)$", RegexOption.IGNORE_CASE), "")
+                .take(80).ifEmpty { "Media" }
             val out = File(dir, "$name.$ext")
             val total = c.contentLengthLong
             var got = 0L
