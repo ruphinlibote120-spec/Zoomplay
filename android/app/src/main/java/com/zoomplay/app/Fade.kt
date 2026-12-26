@@ -37,6 +37,10 @@ class Crossfader(private val ctx: Context, private val player: ExoPlayer, privat
                 handler.removeCallbacks(tick)
                 if (isPlaying) handler.post(tick)
             }
+            // appel entrant ou autre application qui prend le son : le titre sortant s'arrête aussi
+            override fun onPlaybackSuppressionReasonChanged(reason: Int) {
+                if (reason != Player.PLAYBACK_SUPPRESSION_REASON_NONE) stop()
+            }
             // pause, saut ou changement de titre demandé par l'utilisateur : le fondu s'arrête net
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
                 if (!playWhenReady) stop()
