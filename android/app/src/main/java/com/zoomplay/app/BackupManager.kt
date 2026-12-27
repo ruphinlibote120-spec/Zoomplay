@@ -31,6 +31,8 @@ object BackupManager {
         val used = HashSet<Long>()
         used.addAll(fav); pls.forEach { used.addAll(it.ids) }
         used.addAll(stats.keys); used.addAll(titleOv.keys); used.addAll(meta.keys); used.addAll(queue)
+        val words = Lyrics.saved(ctx)
+        used.addAll(words.keys)
 
         val root = JSONObject()
         root.put("app", "Zoomplay")
@@ -43,6 +45,7 @@ object BackupManager {
         st.put("showArtist", store.showArtist); st.put("twoLines", store.twoLines)
         st.put("eqBoost", store.eqBoost); st.put("eqPreset", store.eqPreset)
         st.put("eqBands", store.eqBands.joinToString(","))
+        st.put("fadeSec", store.fadeSec)
         root.put("settings", st)
 
         val tr = JSONObject()
@@ -64,6 +67,10 @@ object BackupManager {
         val to = JSONObject()
         for ((id, v) in titleOv) to.put(id.toString(), v)
         root.put("titleOv", to)
+
+        val ly = JSONObject()
+        for ((id, v) in words) ly.put(id.toString(), v)
+        root.put("lyrics", ly)
 
         val covers = ArrayList<File>()
         val mo = JSONObject()
@@ -149,6 +156,7 @@ object BackupManager {
             store.twoLines = s.optBoolean("twoLines", store.twoLines)
             store.eqBoost = s.optInt("eqBoost", store.eqBoost)
             store.eqPreset = s.optString("eqPreset", store.eqPreset)
+            store.fadeSec = s.optInt("fadeSec", store.fadeSec)
             val bands = s.optString("eqBands", "").split(",").mapNotNull { it.trim().toIntOrNull() }
             if (bands.size == 5) store.eqBands = bands.toIntArray()
         }
@@ -189,6 +197,9 @@ object BackupManager {
         val tov = HashMap<Long, String>()
         root.optJSONObject("titleOv")?.let { o -> for (k in o.keys()) map(k.toLong())?.let { tov[it] = o.getString(k) } }
         store.setTitleOverrides(tov)
+
+        // paroles ajoutées
+        root.optJSONObject("lyrics")?.let { o -> for (k in o.keys()) map(k.toLong())?.let { Lyrics.save(ctx, it, o.getString(k)) } }
 
         // infos modifiées + pochettes
         val dir = File(ctx.filesDir, "covers")

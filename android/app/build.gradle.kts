@@ -13,6 +13,10 @@ android {
         targetSdk = 34
         versionCode = (findProperty("vc") as String?)?.toIntOrNull() ?: 1
         versionName = "1.${(findProperty("vc") as String?) ?: "0"}"
+        // où l'application cherche ses mises à jour (-PupdateUrl : essai sur téléphone virtuel)
+        resValue("string", "update_url", (findProperty("updateUrl") as String?)
+            ?: "https://api.github.com/repos/ruphinlibote120-spec/Zoomplay/releases/latest")
+        manifestPlaceholders["cleartext"] = project.hasProperty("emu").toString()
     }
 
     // le moteur de téléchargement est lourd : un APK pour tous les téléphones, et un léger pour les récents

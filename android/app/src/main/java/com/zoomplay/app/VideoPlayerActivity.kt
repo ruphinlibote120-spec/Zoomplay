@@ -16,6 +16,10 @@ import android.provider.MediaStore
 import android.util.Rational
 import android.view.GestureDetector
 import android.view.MotionEvent
+import android.view.ScaleGestureDetector
+import android.widget.PopupMenu
+import androidx.activity.result.contract.ActivityResultContracts
+import java.io.File
 import android.view.View
 import android.widget.ImageButton
 import android.widget.SeekBar
@@ -29,6 +33,7 @@ import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
@@ -41,7 +46,7 @@ import androidx.media3.ui.PlayerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlin.math.abs
 
-/** Lecteur vidéo : gestes, vitesse, sous-titres, format, image dans l'image, verrouillage. */
+/** Lecteur vidéo : gestes (dont avance et zoom), vitesse, sous-titres, format, image dans l'image, verrouillage. */
 class VideoPlayerActivity : AppCompatActivity() {
     private lateinit var player: ExoPlayer
     private lateinit var view: PlayerView
@@ -56,6 +61,28 @@ class VideoPlayerActivity : AppCompatActivity() {
     private var dragging = false
     private var format = 0
     private var oriented = false
+    private var zoom = 1f
+    private var panX = 0f
+    private var panY = 0f
+    /** Un choix de fichier est ouvert : on ne passe ni en petite fenêtre ni en son seul. */
+    private var picking = false
+    private var handingOver = false
+
+    private val prefs by lazy { getSharedPreferences("zoomplay_video", MODE_PRIVATE) }
+    private var skip: Int
+        get() = prefs.getInt("skip", 10)
+        set(v) { prefs.edit().putInt("skip", v).apply() }
+    /** En quittant la vidéo : 0 petite fenêtre, 1 continuer le son, 2 pause. */
+    private var onLeave: Int
+        get() = prefs.getInt("leave", 0)
+        set(v) { prefs.edit().putInt("leave", v).apply() }
+
+    private var subsKey = ""
+    private val subsPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
+        picking = false
+        if (u != null) addSubtitles(u)
+        immersive()
+    }
 
     private val hide = Runnable { if (player.isPlaying && !dragging) showControls(false) }
     private val hideHint = Runnable { hint.visibility = View.GONE }
@@ -64,7 +91,7 @@ class VideoPlayerActivity : AppCompatActivity() {
             val d = player.duration
             if (d > 0 && !dragging) {
                 seek.progress = (player.currentPosition * 1000 / d).toInt()
-                time.text = fmtTime(player.currentPosition) + " / " + fmtTime(d)
+                time.setIfChanged(fmtTime(player.currentPosition) + " / " + fmtTime(d))
             }
             ui.postDelayed(this, 500)
         }
@@ -98,6 +125,7 @@ class VideoPlayerActivity : AppCompatActivity() {
                 if (isPlaying) later()
             }
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                resetZoom()
                 findViewById<TextView>(R.id.vTitle).text = mediaItem?.mediaMetadata?.title ?: "Vidéo"
                 val multi = player.mediaItemCount > 1
                 findViewById<View>(R.id.vPrev).visibility = if (multi) View.VISIBLE else View.GONE
@@ -126,6 +154,7 @@ class VideoPlayerActivity : AppCompatActivity() {
             }
         })
         load()
+        showSkip()
         buttons()
         gestures()
         later()
@@ -174,26 +203,85 @@ class VideoPlayerActivity : AppCompatActivity() {
         player.play()
     }
 
-    private fun item(uri: Uri, id: String, title: String) = MediaItem.Builder()
-        .setMediaId(id)
-        .setUri(uri)
-        .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(uri).build())
-        .setMediaMetadata(MediaMetadata.Builder().setTitle(title).setArtist("Vidéo").build())
-        .build()
+    private fun item(uri: Uri, id: String, title: String): MediaItem {
+        val b = MediaItem.Builder()
+            .setMediaId(id)
+            .setUri(uri)
+            .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(uri).build())
+            .setMediaMetadata(MediaMetadata.Builder().setTitle(title).setArtist("Vidéo").build())
+        subtitlesOf(id)?.let { b.setSubtitleConfigurations(listOf(it)) }
+        return b.build()
+    }
+
+    // ---- Sous-titres ajoutés ----
+
+    private val subTypes = linkedMapOf(
+        "srt" to MimeTypes.APPLICATION_SUBRIP, "vtt" to MimeTypes.TEXT_VTT,
+        "ass" to MimeTypes.TEXT_SSA, "ssa" to MimeTypes.TEXT_SSA)
+
+    private fun subsFile(id: String, ext: String) = File(File(filesDir, "subs"), "${id.hashCode()}.$ext")
+
+    private fun subtitlesOf(id: String): MediaItem.SubtitleConfiguration? {
+        for ((ext, mime) in subTypes) {
+            val f = subsFile(id, ext)
+            if (f.exists()) return MediaItem.SubtitleConfiguration.Builder(Uri.fromFile(f))
+                .setMimeType(mime)
+                .setLabel("Fichier ajouté")
+                .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+                .build()
+        }
+        return null
+    }
+
+    /** Copie le fichier choisi (réécrit en UTF-8, pour les accents) puis reprend au même endroit. */
+    private fun addSubtitles(u: Uri) {
+        var name = u.lastPathSegment ?: ""
+        try {
+            contentResolver.query(u, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                if (it.moveToFirst()) name = it.getString(0) ?: name
+            }
+        } catch (e: Exception) {
+        }
+        val ext = name.substringAfterLast('.', "").lowercase()
+        val text = if (ext in subTypes) readText(this, u, 4 * 1024 * 1024) else null
+        val index = (0 until player.mediaItemCount).firstOrNull { player.getMediaItemAt(it).mediaId == subsKey }
+        if (text == null || index == null) {
+            flash("Choisissez un fichier .srt, .vtt ou .ass")
+            return
+        }
+        subTypes.keys.forEach { subsFile(subsKey, it).delete() }
+        val f = subsFile(subsKey, ext)
+        f.parentFile?.mkdirs()
+        f.writeText(text)
+        val items = (0 until player.mediaItemCount).map { player.getMediaItemAt(it) }.toMutableList()
+        val old = items[index]
+        items[index] = item(old.requestMetadata.mediaUri ?: old.localConfiguration!!.uri, subsKey,
+            old.mediaMetadata.title?.toString() ?: "Vidéo")
+        val pos = if (index == player.currentMediaItemIndex) player.currentPosition else 0L
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .clearOverridesOfType(C.TRACK_TYPE_TEXT)
+            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false).build()
+        player.setMediaItems(items, index, pos)
+        player.prepare()
+        player.play()
+        flash("Sous-titres ajoutés")
+    }
 
     private fun click(id: Int, f: () -> Unit) = findViewById<View>(id).setOnClickListener { f(); later() }
 
     private fun buttons() {
         click(R.id.vBack) { finish() }
         click(R.id.vPlay) { if (player.isPlaying) player.pause() else player.play() }
-        click(R.id.vBack10) { jump(-10_000) }
-        click(R.id.vFwd10) { jump(10_000) }
+        click(R.id.vBack10) { jump(-skip * 1000L) }
+        click(R.id.vFwd10) { jump(skip * 1000L) }
+        findViewById<View>(R.id.vMore).setOnClickListener { moreMenu(it) }
         click(R.id.vPrev) { player.seekToPrevious() }
         click(R.id.vNext) { player.seekToNext() }
         click(R.id.vSpeed) { speedDialog() }
         click(R.id.vSubs) { tracksDialog() }
         click(R.id.vFormat) {
             format = (format + 1) % 3
+            resetZoom()
             view.resizeMode = intArrayOf(
                 AspectRatioFrameLayout.RESIZE_MODE_FIT, AspectRatioFrameLayout.RESIZE_MODE_ZOOM,
                 AspectRatioFrameLayout.RESIZE_MODE_FILL)[format]
@@ -237,19 +325,107 @@ class VideoPlayerActivity : AppCompatActivity() {
         p = p.coerceAtLeast(0)
         if (d > 0) p = p.coerceAtMost(d)
         player.seekTo(p)
-        flash(if (ms > 0) "+10 s" else "−10 s")
+        flash((if (ms > 0) "+" else "−") + "${abs(ms) / 1000} s")
+    }
+
+    private fun showSkip() {
+        findViewById<TextView>(R.id.vBackText).text = skip.toString()
+        findViewById<TextView>(R.id.vFwdText).text = skip.toString()
+        findViewById<View>(R.id.vBack10).contentDescription = "Reculer de $skip secondes"
+        findViewById<View>(R.id.vFwd10).contentDescription = "Avancer de $skip secondes"
+    }
+
+    private val leaveNames = arrayOf("Petite fenêtre", "Continuer le son", "Mettre en pause")
+
+    private fun moreMenu(anchor: View) {
+        ui.removeCallbacks(hide)
+        val m = PopupMenu(this, anchor)
+        m.menu.add(0, 1, 0, "Saut avant et arrière : $skip s")
+        m.menu.add(0, 2, 1, "Répéter cette vidéo").apply {
+            isCheckable = true
+            isChecked = player.repeatMode == Player.REPEAT_MODE_ONE
+        }
+        m.menu.add(0, 3, 2, "En quittant : " + leaveNames[onLeave])
+        m.setOnMenuItemClickListener {
+            when (it.itemId) {
+                1 -> skipDialog()
+                2 -> {
+                    val on = player.repeatMode != Player.REPEAT_MODE_ONE
+                    player.repeatMode = if (on) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
+                    flash(if (on) "La vidéo sera répétée" else "Répétition désactivée")
+                }
+                else -> leaveDialog()
+            }
+            true
+        }
+        m.setOnDismissListener { later(); immersive() }
+        m.show()
+    }
+
+    private fun skipDialog() {
+        val v = intArrayOf(5, 10, 15, 30, 60)
+        MaterialAlertDialogBuilder(this, R.style.ZoomDialog)
+            .setTitle("Saut avant et arrière")
+            .setSingleChoiceItems(v.map { "$it secondes" }.toTypedArray(), v.indexOf(skip)) { d, i ->
+                skip = v[i]
+                showSkip()
+                d.dismiss()
+                immersive()
+            }
+            .show()
+    }
+
+    private fun leaveDialog() {
+        MaterialAlertDialogBuilder(this, R.style.ZoomDialog)
+            .setTitle("Quand vous quittez la vidéo")
+            .setSingleChoiceItems(leaveNames, onLeave) { d, i ->
+                onLeave = i
+                d.dismiss()
+                immersive()
+            }
+            .show()
+    }
+
+    // ---- Zoom à deux doigts ----
+
+    private fun applyZoom() {
+        val s = view.videoSurfaceView ?: return
+        val maxX = s.width * (zoom - 1f) / 2f
+        val maxY = s.height * (zoom - 1f) / 2f
+        panX = panX.coerceIn(-maxX, maxX)
+        panY = panY.coerceIn(-maxY, maxY)
+        s.scaleX = zoom
+        s.scaleY = zoom
+        s.translationX = panX
+        s.translationY = panY
+    }
+
+    private fun resetZoom() {
+        zoom = 1f
+        panX = 0f
+        panY = 0f
+        applyZoom()
     }
 
     private fun gestures() {
         val audio = getSystemService(AUDIO_SERVICE) as AudioManager
         var startVolume = 0
         var startLight = 0.5f
+        var mode = 0 // 0 rien, 1 glissement vertical, 2 avance horizontale
+        var from = 0L
+        var target = -1L
+        var pinched = false
+        var focusX = 0f
+        var focusY = 0f
         val touch = findViewById<View>(R.id.touch)
         val detector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent): Boolean {
                 startVolume = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
                 val cur = window.attributes.screenBrightness
                 startLight = if (cur >= 0) cur else 0.5f
+                mode = 0
+                from = player.currentPosition
+                target = -1L
                 return true
             }
             override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
@@ -259,11 +435,22 @@ class VideoPlayerActivity : AppCompatActivity() {
                 return true
             }
             override fun onDoubleTap(e: MotionEvent): Boolean {
-                if (!locked) jump(if (e.x < touch.width / 2f) -10_000 else 10_000)
+                if (!locked) jump((if (e.x < touch.width / 2f) -skip else skip) * 1000L)
                 return true
             }
             override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
-                if (locked || e1 == null || abs(e2.y - e1.y) < abs(e2.x - e1.x)) return false
+                if (locked || e1 == null || pinched || e2.pointerCount > 1) return false
+                if (mode == 0) mode = if (abs(e2.x - e1.x) > abs(e2.y - e1.y)) 2 else 1
+                if (mode == 2) {
+                    val d = player.duration
+                    if (d <= 0) return false
+                    // toute la largeur de l'écran : deux minutes (ou la vidéo entière si plus courte)
+                    val span = minOf(d, 120_000L)
+                    target = (from + ((e2.x - e1.x) / touch.width.coerceAtLeast(1) * span).toLong()).coerceIn(0L, d)
+                    val delta = target - from
+                    flash(fmtTime(target) + "  (" + (if (delta < 0) "−" else "+") + fmtTime(abs(delta)) + ")")
+                    return true
+                }
                 val part = (e1.y - e2.y) / touch.height.coerceAtLeast(1)
                 if (e1.x < touch.width / 2f) {
                     val v = (startLight + part).coerceIn(0.02f, 1f)
@@ -280,7 +467,43 @@ class VideoPlayerActivity : AppCompatActivity() {
                 return true
             }
         })
-        touch.setOnTouchListener { _, e -> detector.onTouchEvent(e) }
+        val pinch = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            override fun onScaleBegin(d: ScaleGestureDetector): Boolean {
+                if (locked) return false
+                focusX = d.focusX
+                focusY = d.focusY
+                return true
+            }
+            override fun onScale(d: ScaleGestureDetector): Boolean {
+                zoom = (zoom * d.scaleFactor).coerceIn(1f, 4f)
+                panX += d.focusX - focusX
+                panY += d.focusY - focusY
+                focusX = d.focusX
+                focusY = d.focusY
+                applyZoom()
+                flash("Zoom " + (zoom * 100).toInt() + " %")
+                return true
+            }
+        })
+        pinch.isQuickScaleEnabled = false
+        touch.setOnTouchListener { _, e ->
+            if (e.actionMasked == MotionEvent.ACTION_DOWN) pinched = false
+            pinch.onTouchEvent(e)
+            if (e.pointerCount > 1 && !pinched) {
+                pinched = true
+                target = -1L
+                val cancel = MotionEvent.obtain(e)
+                cancel.action = MotionEvent.ACTION_CANCEL
+                detector.onTouchEvent(cancel)
+                cancel.recycle()
+            }
+            if (!pinched) detector.onTouchEvent(e)
+            if (e.actionMasked == MotionEvent.ACTION_UP && target >= 0 && !pinched) {
+                player.seekTo(target)
+                target = -1L
+            }
+            true
+        }
     }
 
     private fun flash(text: String) {
@@ -340,6 +563,13 @@ class VideoPlayerActivity : AppCompatActivity() {
                     .build()
             }
         }
+        val playing = player.currentMediaItem?.mediaId ?: ""
+        labels.add("Ajouter un fichier (.srt, .vtt, .ass)…")
+        actions.add {
+            subsKey = playing
+            picking = true
+            subsPicker.launch(arrayOf("*/*"))
+        }
         labels.add("Sans sous-titres")
         actions.add {
             player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
@@ -354,20 +584,25 @@ class VideoPlayerActivity : AppCompatActivity() {
     /** Continue à écouter la vidéo dans le lecteur de musique, écran éteint. */
     private fun audioOnly() {
         val item = player.currentMediaItem ?: return
+        if (handingOver) return
+        handingOver = true
         val pos = player.currentPosition
         player.pause()
-        val f = MediaController.Builder(this, SessionToken(this, ComponentName(this, PlaybackService::class.java))).buildAsync()
+        val app = applicationContext
+        val f = MediaController.Builder(app, SessionToken(app, ComponentName(app, PlaybackService::class.java))).buildAsync()
         f.addListener({
             try {
                 val c = f.get()
                 c.setMediaItem(item, pos)
                 c.prepare()
                 c.play()
-                ui.postDelayed({ MediaController.releaseFuture(f); finish() }, 600)
+                Handler(Looper.getMainLooper()).postDelayed({ MediaController.releaseFuture(f) }, 3000)
+                finish()
             } catch (e: Exception) {
+                handingOver = false
                 flash("Impossible de passer en audio seul")
             }
-        }, ContextCompat.getMainExecutor(this))
+        }, ContextCompat.getMainExecutor(app))
     }
 
     private fun enterPip() {
@@ -386,12 +621,16 @@ class VideoPlayerActivity : AppCompatActivity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        if (player.isPlaying && !locked && packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) enterPip()
+        if (picking || !player.isPlaying) return
+        when (onLeave) {
+            0 -> if (!locked && packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) enterPip()
+            1 -> audioOnly()
+        }
     }
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
-        if (isInPictureInPictureMode) { controls.visibility = View.GONE; hint.visibility = View.GONE }
+        if (isInPictureInPictureMode) { controls.visibility = View.GONE; hint.visibility = View.GONE; resetZoom() }
     }
 
     override fun onStart() {
@@ -402,6 +641,8 @@ class VideoPlayerActivity : AppCompatActivity() {
     override fun onStop() {
         ui.removeCallbacks(ticker)
         VideoLibrary.savePosition(this, currentId(), player.currentPosition, player.duration)
+        // écran éteint ou autre application : le son continue si c'est le réglage choisi
+        if (onLeave == 1 && player.isPlaying && !picking && !isFinishing) audioOnly()
         player.pause()
         super.onStop()
     }

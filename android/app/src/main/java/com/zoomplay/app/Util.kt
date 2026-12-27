@@ -34,6 +34,9 @@ fun Context.tc(attr: Int): Int {
 
 fun Context.dp(v: Float): Float = v * resources.displayMetrics.density
 
+/** Ne réécrit le texte que s'il change (sinon l'écran n'est jamais au repos pour les lecteurs d'écran). */
+fun TextView.setIfChanged(s: String) { if (text.toString() != s) text = s }
+
 fun fmtTime(ms: Long): String {
     val s = (ms / 1000).coerceAtLeast(0)
     return "${s / 60}:${(s % 60).toString().padStart(2, '0')}"
@@ -98,4 +101,30 @@ fun styleTab(ctx: Context, tv: TextView, on: Boolean) {
         setLayerGravity(0, android.view.Gravity.BOTTOM or android.view.Gravity.FILL_HORIZONTAL)
         setLayerHeight(0, ctx.dp(3f).toInt())
     } else null
+}
+
+/** Lit un petit fichier texte choisi par l'utilisateur : UTF-8, UTF-16 ou, à défaut, Windows-1252. */
+fun readText(ctx: Context, uri: android.net.Uri, max: Int): String? = try {
+    val out = java.io.ByteArrayOutputStream()
+    ctx.contentResolver.openInputStream(uri)?.use { input ->
+        val buf = ByteArray(16 * 1024)
+        while (out.size() <= max) {
+            val n = input.read(buf)
+            if (n < 0) break
+            out.write(buf, 0, n)
+        }
+    }
+    val b = out.toByteArray()
+    when {
+        b.isEmpty() || b.size > max -> null
+        b.size >= 2 && ((b[0] == 0xFF.toByte() && b[1] == 0xFE.toByte()) || (b[0] == 0xFE.toByte() && b[1] == 0xFF.toByte())) ->
+            String(b, Charsets.UTF_16)
+        b.contains(0.toByte()) -> null // pas un fichier texte
+        else -> {
+            val utf = String(b, Charsets.UTF_8)
+            if (utf.contains('\uFFFD')) String(b, charset("windows-1252")) else utf.removePrefix("\uFEFF")
+        }
+    }
+} catch (e: Exception) {
+    null
 }

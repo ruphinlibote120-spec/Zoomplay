@@ -289,6 +289,9 @@ class MainActivity : AppCompatActivity() {
         }
         ui.post(ticker)
         downloads.start()
+        Updater.listener = { renderUpdate() }
+        renderUpdate()
+        Updater.check(this)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -305,9 +308,15 @@ class MainActivity : AppCompatActivity() {
         if (store.micOn && hasMicPermission()) startVoice() else updateMicUi()
         if (page == 1) videos.refresh()
         if (page == 3) buildSettings()
+        // retour de la page Android « autoriser cette source »
+        if (askedInstallRight) {
+            askedInstallRight = false
+            if (packageManager.canRequestPackageInstalls()) startUpdate()
+        }
     }
 
     override fun onStop() {
+        Updater.listener = null
         downloads.stop()
         ui.removeCallbacks(ticker)
         ui.removeCallbacks(rescan)
@@ -317,6 +326,73 @@ class MainActivity : AppCompatActivity() {
         future = null
         controller = null
         super.onStop()
+    }
+
+    // ---- Mise à jour de Zoomplay ----
+
+    private var askedInstallRight = false
+
+    private fun renderUpdate() {
+        val bar = findViewById<View>(R.id.updateBar)
+        val r = Updater.release
+        if (r == null || Updater.state == Updater.State.NONE) {
+            bar.visibility = View.GONE
+            return
+        }
+        bar.visibility = View.VISIBLE
+        val text = findViewById<TextView>(R.id.updateText)
+        val button = findViewById<TextView>(R.id.updateButton)
+        button.visibility = View.VISIBLE
+        when (Updater.state) {
+            Updater.State.DOWNLOADING -> {
+                text.text = "Téléchargement de la version 1.${r.code}… ${Updater.percent} %"
+                button.visibility = View.GONE
+            }
+            Updater.State.READY -> {
+                text.text = "Version 1.${r.code} prête"
+                button.text = "Installer"
+            }
+            Updater.State.FAILED -> {
+                text.text = "Le téléchargement a échoué"
+                button.text = "Réessayer"
+            }
+            else -> {
+                text.text = "Nouvelle version 1.${r.code} (${r.size / 1_000_000} Mo)"
+                button.text = "Mettre à jour"
+            }
+        }
+        button.setOnClickListener { startUpdate() }
+        if (Updater.state == Updater.State.READY && Updater.wantInstall) installUpdate()
+    }
+
+    private fun startUpdate() {
+        if (!packageManager.canRequestPackageInstalls()) {
+            MaterialAlertDialogBuilder(this, R.style.ZoomDialog)
+                .setTitle("Autoriser la mise à jour")
+                .setMessage("Android demande une autorisation, une seule fois : activez « Autoriser cette source » pour Zoomplay, puis revenez ici.")
+                .setPositiveButton("Continuer") { _, _ ->
+                    askedInstallRight = true
+                    startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
+                }
+                .setNegativeButton("Plus tard", null)
+                .show()
+            return
+        }
+        if (Updater.state == Updater.State.READY) installUpdate()
+        else {
+            Updater.wantInstall = true
+            Updater.download(this)
+        }
+    }
+
+    private fun installUpdate() {
+        Updater.wantInstall = false
+        val i = Updater.installIntent(this) ?: return
+        try {
+            startActivity(i)
+        } catch (e: Exception) {
+            toast("Impossible d’ouvrir l’installation")
+        }
     }
 
     // ---- Pages ----
@@ -902,6 +978,11 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        ui.section("Lecture")
+        ui.row(R.drawable.ic_repeat, "Fondu entre les chansons", Crossfader.label(store.fadeSec)) {
+            Crossfader.dialog(this, store) { buildSettings() }
+        }
+
         ui.section("Commandes vocales")
         ui.toggle(R.drawable.ic_mic, "Écouter « Zoom … »", "Play music, Next, Prev, Pause", store.micOn) { toggleMic() }
 
@@ -944,6 +1025,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         val v = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "" }
+        ui.section("Application")
+        ui.row(R.drawable.ic_refresh, "Chercher une mise à jour", "Version installée : $v") {
+            toast("Vérification…")
+            Updater.check(this, force = true) { msg -> if (!isDestroyed) toast(msg) }
+        }
         ui.note("Zoomplay " + v)
     }
 
