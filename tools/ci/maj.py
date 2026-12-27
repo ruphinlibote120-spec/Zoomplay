@@ -100,6 +100,11 @@ def open_app(page=0):
 api = int(sh("getprop ro.build.version.sdk").strip())
 report.write(f"Android API {api}\n")
 sh("settings put secure immersive_mode_confirmations confirmed")
+sh("settings put global hide_error_dialogs 1")
+time.sleep(20)
+anr = find("^(wait|attendre)$", "text")
+if anr:
+    sh(f"input tap {anr[0][0]} {anr[0][1]}")
 adb("install", "-g", "ancienne.apk", check=True)
 sh("mkdir -p /sdcard/Music /sdcard/Movies /sdcard/Download")
 for f in ["a-soleil.mp3", "b-route.mp3", "c-fleuve.mp3"]:
@@ -378,6 +383,19 @@ swipe(.75, .25)
 t2 = vtime()
 note(t2 <= t1 - 12, f"glissement horizontal : recul ({t1} s -> {t2} s)")
 controls()
+
+
+def fresh_video():
+    """Rouvre la vidéo à neuf et la met aussitôt en pause."""
+    sh(f"am force-stop {P}")
+    open_app(1)
+    tap("voyage")
+    time.sleep(1.5)
+    press()
+    time.sleep(1.5)
+    note(find("Lecture ou pause", "content-desc") is not None, "vidéo rouverte et en pause")
+
+
 tap(rid("vSubs"), key="resource-id")
 shot("19-sous-titres-menu")
 tap("Ajouter un fichier")
@@ -394,16 +412,16 @@ if f:
     sh(f"input tap {f[0][0]} {f[0][1]}")
     time.sleep(3)
     shot("21-avec-sous-titres", 0)
-    toggle()  # la vidéo a repris : pause
-    controls()
-    tap(rid("vSubs"), key="resource-id")
-    note(find("Fichier ajouté") is not None, "fichier de sous-titres .srt ajouté")
-    shot("22-pistes")
-    sh("input keyevent 4")
 else:
     note(False, "choix du fichier .srt impossible à automatiser")
     sh("input keyevent 4")
+fresh_video()
+tap(rid("vSubs"), key="resource-id")
+note(find("Fichier ajouté") is not None, "fichier de sous-titres .srt ajouté et retrouvé à la réouverture")
+shot("22-pistes")
+sh("input keyevent 4")
 time.sleep(2)
+
 controls()
 tap(rid("vMore"), key="resource-id")
 tap("Répéter")
@@ -417,7 +435,8 @@ toggle()
 after = vtime()
 note(0 <= after < before, f"vidéo répétée : elle reprend au début ({before} s -> {after} s après 30 s)")
 shot("23-repetition", 0.3)
-controls()
+
+fresh_video()
 tap(rid("vMore"), key="resource-id")
 tap("En quittant")
 tap("Continuer le son")
