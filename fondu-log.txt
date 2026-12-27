@@ -1,0 +1,3 @@
+--------- beginning of main
+12-27 11:56:49.013  6521  6521 I Zoomplay: fondu : début (5831 ms)
+12-27 11:56:54.971  6521  6521 I Zoomplay: fondu : terminé, titre sortant à 24783 ms

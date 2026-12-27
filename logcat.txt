@@ -1,0 +1,215 @@
+ageinstaller.DeleteStagedFileOnResult)/@0x70ea4b8 sb=Rect(698, 0 - 1778, 2340) eb=Rect(0, 0 - 1080, 2340) d=0 r=1->0:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@a6fd2c9} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@44c2dce} leash=Surface(name=Task=8)/@0x5bc6291 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=1->0:0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@5b874ef} m=TO_BACK f=SHOW_WALLPAPER p=WCT{android.window.IWindowContainerToken$Stub$Proxy@304cbfc} leash=Surface(name=Task=1)/@0x46455f6 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=1->0:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@19d285} m=CHANGE f=SHOW_WALLPAPER p=WCT{android.window.IWindowContainerToken$Stub$Proxy@10158da} leash=Surface(name=DefaultTaskDisplayArea)/@0x32dbdf7 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=1->0:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@941710b} m=CHANGE f=SHOW_WALLPAPER|IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xe655464 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=1->0:3}]}
+12-27 11:59:48.912   521  2497 I WindowManager: finishDrawing of relaunch: Window{be33e4 u0 com.zoomplay.app/com.zoomplay.app.MainActivity} 2097ms
+12-27 11:59:48.916   521   538 I ActivityTaskManager: Displayed com.zoomplay.app/.MainActivity for user 0: +2s546ms
+12-27 11:59:48.958   521  1717 D CoreBackPreview: Window{427aae1 u0 Splash Screen com.zoomplay.app EXITING}: Setting back callback null
+12-27 11:59:48.959   521  1717 W InputManager-JNI: Input channel object '427aae1 Splash Screen com.zoomplay.app (client)' was disposed without first being removed with the input manager!
+12-27 11:59:49.015   521  1720 I MediaSessionStack: addSession to bottom of stack | record: com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:59:49.015   521  1720 D MediaSessionService: Media button session is changed to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:59:49.037  1025  1025 I MediaPlayerList: Adding wrapped media player: com.zoomplay.app at key: 1
+12-27 11:59:49.037  1025  1025 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.zoomplay.app
+12-27 11:59:49.039  1025  1025 D MediaPlayerList: setActivePlayer(): setting player to com.zoomplay.app
+12-27 11:59:49.040   521  1720 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.zoomplay.app reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+12-27 11:59:49.045  1025  1025 I MediaPlayerList: Adding wrapped media player: com.zoomplay.app at key: 1
+12-27 11:59:49.045  1025  1025 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.zoomplay.app
+12-27 11:59:49.046  1025  1025 D MediaPlayerList: setActivePlayer(): setting player to com.zoomplay.app
+12-27 11:59:49.052  1025  1025 D MediaPlayerList: onActiveSessionsChanged: controller: com.zoomplay.app
+12-27 11:59:49.053  1025  1025 D MediaPlayerList: onActiveSessionsChanged: controller: com.zoomplay.app
+12-27 11:59:49.096   521  1717 I ImeTracker: com.zoomplay.app:e7fe920c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 11:59:49.096   521  1717 I ImeTracker: com.zoomplay.app:e7fe920c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 11:59:49.100  1540  1540 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zoomplay.app fieldId=0 fieldName=null extras=null}, false)
+12-27 11:59:49.104  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no queue
+12-27 11:59:49.104  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no queue
+12-27 11:59:49.148  1025  1025 D AudioMediaPlayerWrapper: com.zoomplay.app Only Title and Artist info sync for metadata
+12-27 11:59:49.150  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 11:59:49.151  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=13626, buffered position=13626, speed=0.0, updated=598437, actions=7339703, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.151  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=13626, buffered position=13626, speed=0.0, updated=598437, actions=7339703, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.152  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=13626, buffered position=13626, speed=0.0, updated=598460, actions=7339703, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.152  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.152  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=13626, buffered position=13626, speed=0.0, updated=598460, actions=7339703, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.152  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.152  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=13626, buffered position=13626, speed=0.0, updated=598460, actions=7339703, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.159  1025  1025 D AudioMediaPlayerWrapper: com.zoomplay.app Only Title and Artist info sync for metadata
+12-27 11:59:49.161  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 11:59:49.164  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=13626, buffered position=13626, speed=0.0, updated=598460, actions=7339703, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.164  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.164  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=13626, buffered position=13626, speed=0.0, updated=598472, actions=7339703, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.164  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.164  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=13626, buffered position=13626, speed=0.0, updated=598472, actions=7339703, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.164  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.312  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 11:59:49.312  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.314  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 11:59:49.314  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.385  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 11:59:49.385  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.397  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 11:59:49.406  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.425  1025  1025 D AudioMediaPlayerWrapper: com.zoomplay.app Only Title and Artist info sync for metadata
+12-27 11:59:49.427  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 11:59:49.430  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=13626, buffered position=13626, speed=0.0, updated=598717, actions=7340031, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.430  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.449  1025  1025 D AudioMediaPlayerWrapper: com.zoomplay.app Only Title and Artist info sync for metadata
+12-27 11:59:49.452  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 11:59:49.460  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=13626, buffered position=13626, speed=0.0, updated=598717, actions=7340031, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.460  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.460  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=13626, buffered position=25025, speed=0.0, updated=598775, actions=7340031, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.460  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.460  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=13626, buffered position=25025, speed=0.0, updated=598775, actions=7340031, custom actions=[], active item id=1, error=null}
+12-27 11:59:49.460  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:49.553   832   832 D MediaResumeListener: Checking for service component for com.zoomplay.app
+12-27 11:59:50.461  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 11:59:50.462  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:50.466  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 11:59:50.466  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:50.474  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 11:59:50.474  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:50.475  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 11:59:50.476  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 11:59:52.046  9153  9153 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:59:52.049  9153  9153 I AndroidRuntime: Using default boot image
+12-27 11:59:52.049  9153  9153 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:59:52.124  9153  9153 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:59:52.821  9073  9169 D ProfileInstaller: Skipping profile installation for com.zoomplay.app
+12-27 11:59:53.150  9153  9153 D AndroidRuntime: Shutting down VM
+12-27 11:59:54.009   521   596 I ActivityTaskManager: START u0 {cmp=com.zoomplay.app/.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-27 11:59:54.009   832   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@1aab0fb TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x34000000 cmp=com.zoomplay.app/.MainActivity } baseActivity=ComponentInfo{com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult} topActivity=ComponentInfo{com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{com.zoomplay.app/com.zoomplay.app.MainActivity} numActivities=4 lastActiveTime=603326 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4bc0518} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{62bab71 com.zoomplay.app.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 11:59:54.066   521  2178 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/9073 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@871d5c7androidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@684d7f4 callingPack=com.zoomplay.app req=1 flags=0x0 sdk=34
+12-27 11:59:54.085   521  2178 D CoreBackPreview: Window{648465 u0 com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2ae35c7, mPriority=0, mIsAnimationCallback=false}
+12-27 11:59:54.239   521   538 I ActivityTaskManager: Displayed com.zoomplay.app/.VideoPlayerActivity for user 0: +231ms
+12-27 11:59:54.239   521   538 V WindowManager: Sent Transition #33 createdAt=12-27 11:59:54.006 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x34000000 cmp=com.zoomplay.app/.MainActivity } baseActivity=ComponentInfo{com.google.android.packageinstaller/com.android.packageinstaller.DeleteStagedFileOnResult} topActivity=ComponentInfo{com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{com.zoomplay.app/com.zoomplay.app.MainActivity} numActivities=4 lastActiveTime=603326 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{2fc97a9 Task{80e7f0c #8 type=standard A=10192:com.zoomplay.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{1ca1eb7 com.zoomplay.app.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 11:59:54.239   521   538 V WindowManager:     info={id=33 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{2956cad u0 com.zoomplay.app/.VideoPlayerActivity)/@0xd9a2551 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{3e065ad u0 com.zoomplay.app/.MainActivity)/@0x6b5ac05 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-27 11:59:54.240   832   863 V WindowManagerShell: onTransitionReady android.os.BinderProxy@1aab0fb: {id=33 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{2956cad u0 com.zoomplay.app/.VideoPlayerActivity)/@0x93a9d56 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{3e065ad u0 com.zoomplay.app/.MainActivity)/@0x6961d7 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-27 11:59:54.242   832   863 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=33 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{2956cad u0 com.zoomplay.app/.VideoPlayerActivity)/@0x93a9d56 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{3e065ad u0 com.zoomplay.app/.MainActivity)/@0x6961d7 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-27 11:59:54.242   832   863 V WindowManagerShell: start default transition animation, info = {id=33 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{2956cad u0 com.zoomplay.app/.VideoPlayerActivity)/@0x93a9d56 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2340) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{3e065ad u0 com.zoomplay.app/.MainActivity)/@0x6961d7 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-27 11:59:54.657   521  2178 I ImeTracker: com.zoomplay.app:7c072254: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 11:59:54.657   521  2178 I ImeTracker: com.zoomplay.app:7c072254: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 11:59:54.659  1540  1540 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zoomplay.app fieldId=0 fieldName=null extras=null}, false)
+12-27 11:59:55.594  1540  1540 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zoomplay.app fieldId=0 fieldName=null extras=null}, true)
+12-27 11:59:55.938   521  1717 I WindowManager: finishDrawing of orientation change: Window{648465 u0 com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity} 554ms
+12-27 11:59:55.999   521   538 V WindowManager:     info={id=34 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{2fc97a9 Task{80e7f0c #8 type=standard A=10192:com.zoomplay.app}}} m=CHANGE f=NONE p=WCT{RemoteToken{e24299e DefaultTaskDisplayArea@184799819}} leash=Surface(name=Task=8)/@0xfdf8473 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0 r=0->1:0},{WCT{RemoteToken{e24299e DefaultTaskDisplayArea@184799819}} m=CHANGE f=NONE p=WCT{RemoteToken{ef90ef Display{#0 state=ON size=2340x1080 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x9f6d1d5 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{ef90ef Display{#0 state=ON size=2340x1080 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x40e7aae sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0 r=0->1:-1}]}
+12-27 11:59:56.315   521  1721 I MediaSessionStack: removeSession | record: com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:59:56.336  1025  1025 I MediaPlayerList: onMediaKeyEventSessionChanged: packageName=com.zoomplay.app
+12-27 11:59:56.336  1025  1025 W MediaPlayerList: com.zoomplay.app is already the active player
+12-27 11:59:56.337  1025  1025 I MediaPlayerList: onMediaKeyEventSessionChanged: packageName=com.zoomplay.app
+12-27 11:59:56.337  1025  1025 W MediaPlayerList: com.zoomplay.app is already the active player
+12-27 11:59:56.337  1025  1025 W AudioMediaPlayerWrapper: The session was destroyed com.zoomplay.app
+12-27 11:59:56.337  1025  1025 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.zoomplay.app
+12-27 11:59:56.465  1025  1025 W AudioMediaPlayerWrapper: The session was destroyed com.zoomplay.app
+12-27 11:59:56.465  1025  1025 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.zoomplay.app
+12-27 11:59:56.658  9073  9079 W om.zoomplay.app: Cleared Reference was only reachable from finalizer (only reported once)
+12-27 11:59:56.665  9073  9079 I om.zoomplay.app: Background concurrent copying GC freed 70037(3771KB) AllocSpace objects, 42(1784KB) LOS objects, 49% free, 18MB/37MB, paused 32us,13us total 124.939ms
+12-27 12:00:00.282  9219  9219 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 12:00:00.286  9219  9219 I AndroidRuntime: Using default boot image
+12-27 12:00:00.286  9219  9219 I AndroidRuntime: Leaving lock profiling enabled
+12-27 12:00:00.383  9219  9219 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 12:00:01.443  9219  9219 D AndroidRuntime: Shutting down VM
+12-27 12:00:02.405  9240  9240 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 12:00:02.409  9240  9240 I AndroidRuntime: Using default boot image
+12-27 12:00:02.409  9240  9240 I AndroidRuntime: Leaving lock profiling enabled
+12-27 12:00:02.499  9240  9240 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 12:00:03.530  9240  9240 D AndroidRuntime: Shutting down VM
+12-27 12:00:06.012  9267  9267 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 12:00:06.016  9267  9267 I AndroidRuntime: Using default boot image
+12-27 12:00:06.016  9267  9267 I AndroidRuntime: Leaving lock profiling enabled
+12-27 12:00:06.128  9267  9267 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 12:00:07.153  9267  9267 D AndroidRuntime: Shutting down VM
+12-27 12:00:08.112   521   821 D CoreBackPreview: Window{d039da9 u0 com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e216acf, mPriority=0, mIsAnimationCallback=false}
+12-27 12:00:09.604  9301  9301 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 12:00:09.608  9301  9301 I AndroidRuntime: Using default boot image
+12-27 12:00:09.608  9301  9301 I AndroidRuntime: Leaving lock profiling enabled
+12-27 12:00:09.685  9301  9301 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 12:00:10.714  9301  9301 D AndroidRuntime: Shutting down VM
+12-27 12:00:11.722   521  2338 D CoreBackPreview: Window{d039da9 u0 com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity}: Setting back callback null
+12-27 12:00:11.729   521  2338 W InputManager-JNI: Input channel object 'd039da9 com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity (client)' was disposed without first being removed with the input manager!
+12-27 12:00:11.758   521  2338 I ImeTracker: com.zoomplay.app:edd91a86: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-27 12:00:11.758   521  2338 I ImeTracker: com.zoomplay.app:edd91a86: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 12:00:11.761  1540  1540 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zoomplay.app fieldId=0 fieldName=null extras=null}, false)
+12-27 12:00:13.168  9330  9330 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 12:00:13.171  9330  9330 I AndroidRuntime: Using default boot image
+12-27 12:00:13.171  9330  9330 I AndroidRuntime: Leaving lock profiling enabled
+12-27 12:00:13.249  9330  9330 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 12:00:14.292  9330  9330 D AndroidRuntime: Shutting down VM
+12-27 12:00:19.169   521  2222 I MediaSessionStack: addSession to bottom of stack | record: com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 12:00:19.169   521  2222 D MediaSessionService: Media button session is changed to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 12:00:19.171  1025  1025 I MediaPlayerList: Adding wrapped media player: com.zoomplay.app at key: 1
+12-27 12:00:19.172  1025  1025 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.zoomplay.app
+12-27 12:00:19.172  1025  1025 D MediaPlayerList: setActivePlayer(): setting player to com.zoomplay.app
+12-27 12:00:19.172   521  2222 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.zoomplay.app reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+12-27 12:00:19.176  1025  1025 I MediaPlayerList: Adding wrapped media player: com.zoomplay.app at key: 1
+12-27 12:00:19.176  1025  1025 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.zoomplay.app
+12-27 12:00:19.176  1025  1025 D MediaPlayerList: setActivePlayer(): setting player to com.zoomplay.app
+12-27 12:00:19.181  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no queue
+12-27 12:00:19.181  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no queue
+12-27 12:00:19.182  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=628499, actions=7339655, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.182  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=628499, actions=7339655, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.184  1025  1025 D MediaPlayerList: onActiveSessionsChanged: controller: com.zoomplay.app
+12-27 12:00:19.189  1025  1025 D MediaPlayerList: onActiveSessionsChanged: controller: com.zoomplay.app
+12-27 12:00:19.190  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=628508, actions=7339655, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.190  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:19.190  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=628508, actions=7339655, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.190  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:19.581  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=628882, actions=7339655, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.621  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:19.633  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=628882, actions=7339655, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.633  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:19.683   521   538 V WindowManager:     info={id=35 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ba3f4cf Task{575cf72 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x1c46dea sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 2340, 1080) d=0 endFixedRotation=0},{WCT{RemoteToken{2fc97a9 Task{80e7f0c #8 type=standard A=10192:com.zoomplay.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xfdf8473 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 2340, 1080) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{aa3ae6b token=android.os.Binder@57aafba})/@0x7a590b3 - rotation-leash)/@0xdc154e6 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=1->0:-1}]}
+12-27 12:00:19.692  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no queue
+12-27 12:00:19.696  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 12:00:19.849  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 12:00:19.849  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 12:00:19.850  1025  1025 W AudioMediaPlayerWrapper: onMetadataChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:19.850  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=5659, buffered position=5659, speed=0.0, updated=629060, actions=7339703, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.850  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:19.851  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=5659, buffered position=5659, speed=0.0, updated=629060, actions=7339703, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.851  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=5659, buffered position=5659, speed=0.0, updated=629107, actions=7339703, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.851  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:19.851  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=NONE(0), position=5659, buffered position=5659, speed=0.0, updated=629107, actions=7339703, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.874  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=5659, buffered position=5659, speed=0.0, updated=629189, actions=7339703, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.875  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 12:00:19.878   521  1715 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/9073 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@871d5c7androidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@4c58012 callingPack=com.zoomplay.app req=1 flags=0x0 sdk=34
+12-27 12:00:19.882   521  1721 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 12:00:19.883  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PAUSED(2), position=5659, buffered position=5659, speed=0.0, updated=629189, actions=7339703, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.884  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 12:00:19.884  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=BUFFERING(6), position=5659, buffered position=5659, speed=0.0, updated=629199, actions=7339703, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.885  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:19.932  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=BUFFERING(6), position=5659, buffered position=5659, speed=0.0, updated=629199, actions=7339703, custom actions=[], active item id=0, error=null}
+12-27 12:00:19.962  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 12:00:20.005  1540  1540 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.zoomplay.app fieldId=0 fieldName=null extras=null}, true)
+12-27 12:00:20.081   521   905 D CoreBackPreview: Window{648465 u0 com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity}: Setting back callback null
+12-27 12:00:20.108   521  2184 W InputManager-JNI: Input channel object '648465 com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity (client)' was disposed without first being removed with the input manager!
+12-27 12:00:20.139   521  1278 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{2956cad u0 com.zoomplay.app/.VideoPlayerActivity t8} (client)' was disposed without first being removed with the input manager!
+12-27 12:00:20.157   521  1278 I ActivityManager: Background started FGS: Allowed [callingPackage: com.zoomplay.app; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=androidx.media3.session.MediaSessionService cmp=com.zoomplay.app/.PlaybackService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+12-27 12:00:20.217  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 12:00:20.217  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:20.222  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 12:00:20.223  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:20.247  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 12:00:20.248  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:20.248  1025  1025 V AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app
+12-27 12:00:20.248  1025  1025 W AudioMediaPlayerWrapper: onQueueChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:20.263  1025  1025 D AudioMediaPlayerWrapper: com.zoomplay.app Only Title and Artist info sync for metadata
+12-27 12:00:20.339  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 12:00:20.341  1025  1025 D AudioMediaPlayerWrapper: com.zoomplay.app Only Title and Artist info sync for metadata
+12-27 12:00:20.341  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 12:00:20.352  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=BUFFERING(6), position=5659, buffered position=5659, speed=0.0, updated=629670, actions=7340031, custom actions=[], active item id=0, error=null}
+12-27 12:00:20.352  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:20.363  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=BUFFERING(6), position=5659, buffered position=5659, speed=0.0, updated=629670, actions=7340031, custom actions=[], active item id=0, error=null}
+12-27 12:00:20.363  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:21.460  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PLAYING(3), position=5659, buffered position=8846, speed=1.0, updated=630705, actions=7340031, custom actions=[], active item id=0, error=null}
+12-27 12:00:21.480  1025  1025 D AudioMediaPlayerWrapper: com.zoomplay.app Only Title and Artist info sync for metadata
+12-27 12:00:21.481  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 12:00:21.481  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PLAYING(3), position=5659, buffered position=8846, speed=1.0, updated=630709, actions=7340031, custom actions=[], active item id=0, error=null}
+12-27 12:00:21.481  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:21.481  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PLAYING(3), position=5659, buffered position=8846, speed=1.0, updated=630705, actions=7340031, custom actions=[], active item id=0, error=null}
+12-27 12:00:21.481  1025  1025 D AudioMediaPlayerWrapper: com.zoomplay.app Only Title and Artist info sync for metadata
+12-27 12:00:21.481  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 12:00:21.483  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PLAYING(3), position=5659, buffered position=8846, speed=1.0, updated=630709, actions=7340031, custom actions=[], active item id=0, error=null}
+12-27 12:00:21.483  1025  1025 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app tried to update with no new data
+12-27 12:00:21.621   832   832 D MediaResumeListener: Checking for service component for com.zoomplay.app
+12-27 12:00:22.100  9073  9079 I om.zoomplay.app: Background young concurrent copying GC freed 35636(2006KB) AllocSpace objects, 34(1256KB) LOS objects, 0% free, 40MB/40MB, paused 6.789ms,14us total 82.237ms
+12-27 12:00:27.578  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PLAYING(3), position=11591, buffered position=40000, speed=1.0, updated=636895, actions=7340031, custom actions=[], active item id=0, error=null}
+12-27 12:00:27.579  1025  1025 D AudioMediaPlayerWrapper: com.zoomplay.app Only Title and Artist info sync for metadata
+12-27 12:00:27.579  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
+12-27 12:00:27.582  1025  1025 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.zoomplay.app : PlaybackState {state=PLAYING(3), position=11591, buffered position=40000, speed=1.0, updated=636895, actions=7340031, custom actions=[], active item id=0, error=null}
+12-27 12:00:27.583  1025  1025 D AudioMediaPlayerWrapper: com.zoomplay.app Only Title and Artist info sync for metadata
+12-27 12:00:27.583  1025  1025 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.zoomplay.app
