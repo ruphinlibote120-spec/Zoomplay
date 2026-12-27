@@ -1,0 +1,348 @@
+>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:55:23.544  6897  6897 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:55:23.635  6077  6106 I chatty  : uid=10086(com.zoomplay.app) identical 2 lines
+12-27 11:55:23.918  6077  6106 I chatty  : uid=10086(com.zoomplay.app) identical 6 lines
+12-27 11:55:24.898  6897  6897 D AndroidRuntime: Shutting down VM
+12-27 11:55:25.138  6912  6912 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:55:25.225  6912  6912 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:55:25.239  6912  6912 D AndroidRuntime: Shutting down VM
+12-27 11:55:25.494  1955  1958 W SurfaceFlinger: Attempting to set client state on removed layer: com.zoomplay.app/com.zoomplay.app.PlayerActivity#1
+12-27 11:55:25.494  1955  1958 W SurfaceFlinger: Attempting to destroy on removed layer: com.zoomplay.app/com.zoomplay.app.PlayerActivity#1
+12-27 11:55:27.053  6927  6927 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:55:27.132  6927  6927 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:55:28.335  6927  6927 D AndroidRuntime: Shutting down VM
+12-27 11:55:28.692  6943  6943 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:55:28.856  6943  6943 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:55:28.938  6943  6943 D AndroidRuntime: Shutting down VM
+12-27 11:55:30.712  6955  6955 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:55:30.784  6955  6955 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:55:30.842  2003  2372 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PLAY, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=337578, downTime=337578, deviceId=-1, source=0x101 } to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:55:30.890  2003  4974 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PLAY, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=337578, downTime=337578, deviceId=-1, source=0x101 } to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:55:30.921  6955  6955 D AndroidRuntime: Shutting down VM
+12-27 11:55:32.260  6972  6972 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:55:32.440  6972  6972 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:55:32.497  2003  4974 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_NEXT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=339234, downTime=339234, deviceId=-1, source=0x101 } to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:55:32.621  2003  4974 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_NEXT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=339234, downTime=339234, deviceId=-1, source=0x101 } to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:55:32.634  6972  6972 D AndroidRuntime: Shutting down VM
+12-27 11:55:32.734  6077  6088 I om.zoomplay.ap: NativeAlloc concurrent copying GC freed 52317(2MB) AllocSpace objects, 34(1672KB) LOS objects, 50% free, 5MB/11MB, paused 16.370ms total 152.159ms
+12-27 11:55:52.199  6077  6077 I Zoomplay: fondu : début (5878 ms)
+12-27 11:55:58.178  6077  6077 I Zoomplay: fondu : terminé, titre sortant à 24909 ms
+12-27 11:56:09.432  7154  7154 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:09.634  7154  7154 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:56:09.675  2003  4275 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=376427, downTime=376427, deviceId=-1, source=0x101 } to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:56:09.721  2003  2271 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=376427, downTime=376427, deviceId=-1, source=0x101 } to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:56:09.730  7154  7154 D AndroidRuntime: Shutting down VM
+12-27 11:56:11.294  2003  4815 I ActivityManager: START u0 {flg=0x34000000 cmp=com.zoomplay.app/.MainActivity (has extras)} from uid 2000
+12-27 11:56:11.577  6077  6106 I chatty  : uid=10086(com.zoomplay.app) identical 1 line
+12-27 11:56:14.378  7185  7185 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:14.407  7185  7185 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:15.433  7185  7185 D AndroidRuntime: Shutting down VM
+12-27 11:56:15.505  7200  7200 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:15.535  7200  7200 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:56:15.540  2003  4275 I ActivityManager: START u0 {cmp=com.zoomplay.app/.VideoPlayerActivity (has extras)} from uid 10086
+12-27 11:56:15.540  7200  7200 D AndroidRuntime: Shutting down VM
+12-27 11:56:15.609  2003  2713 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/6077 clientId=android.media.AudioManager@c8ab82candroidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@546257 callingPack=com.zoomplay.app req=1 flags=0x0 sdk=34
+12-27 11:56:15.828  2003  2026 I ActivityManager: Displayed com.zoomplay.app/.VideoPlayerActivity: +273ms
+12-27 11:56:17.056  6077  6088 I om.zoomplay.ap: Background concurrent copying GC freed 3520(228KB) AllocSpace objects, 0(0B) LOS objects, 23% free, 19MB/25MB, paused 500us total 233.395ms
+12-27 11:56:18.787  7300  7300 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:18.953  7300  7300 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:56:18.984  7300  7300 D AndroidRuntime: Shutting down VM
+12-27 11:56:21.131  7322  7322 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:21.165  7322  7322 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:22.196  7322  7322 D AndroidRuntime: Shutting down VM
+12-27 11:56:22.290  7340  7340 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:22.324  7340  7340 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:23.345  7340  7340 D AndroidRuntime: Shutting down VM
+12-27 11:56:24.133  7361  7361 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:24.164  7361  7361 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:25.186  7361  7361 D AndroidRuntime: Shutting down VM
+12-27 11:56:25.275  7376  7376 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:25.305  7376  7376 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:56:25.309  7376  7376 D AndroidRuntime: Shutting down VM
+12-27 11:56:25.705  6077  6106 I chatty  : uid=10086(com.zoomplay.app) identical 4 lines
+12-27 11:56:28.540  7414  7414 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:28.574  7414  7414 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:29.592  7414  7414 D AndroidRuntime: Shutting down VM
+12-27 11:56:29.670  7457  7457 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:29.699  7457  7457 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:56:29.703  7457  7457 D AndroidRuntime: Shutting down VM
+12-27 11:56:29.816  1955  1955 D SurfaceFlinger: duplicate layer name: changing com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity to com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:56:29.968  6077  6106 I chatty  : uid=10086(com.zoomplay.app) identical 2 lines
+12-27 11:56:31.267  7469  7469 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:31.298  7469  7469 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:32.351  7469  7469 D AndroidRuntime: Shutting down VM
+12-27 11:56:32.472  7484  7484 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:32.502  7484  7484 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:56:32.506  7484  7484 D AndroidRuntime: Shutting down VM
+12-27 11:56:32.600  1955  2281 W SurfaceFlinger: Attempting to set client state on removed layer: com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:56:32.600  1955  2281 W SurfaceFlinger: Attempting to destroy on removed layer: com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:56:34.069  7500  7500 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:34.102  7500  7500 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:35.137  7500  7500 D AndroidRuntime: Shutting down VM
+12-27 11:56:35.227  7521  7521 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:35.256  7521  7521 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:36.279  7521  7521 D AndroidRuntime: Shutting down VM
+12-27 11:56:37.036  7542  7542 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:37.067  7542  7542 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:38.088  7542  7542 D AndroidRuntime: Shutting down VM
+12-27 11:56:38.175  7559  7559 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:38.206  7559  7559 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:39.228  7559  7559 D AndroidRuntime: Shutting down VM
+12-27 11:56:39.317  7577  7577 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:39.350  7577  7577 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:40.370  7577  7577 D AndroidRuntime: Shutting down VM
+12-27 11:56:40.452  7592  7592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:40.480  7592  7592 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:56:41.109  7592  7592 D AndroidRuntime: Shutting down VM
+12-27 11:56:42.713  7624  7624 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:42.746  7624  7624 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:43.769  7624  7624 D AndroidRuntime: Shutting down VM
+12-27 11:56:43.854  7641  7641 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:43.884  7641  7641 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:44.905  7641  7641 D AndroidRuntime: Shutting down VM
+12-27 11:56:44.982  7657  7657 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:45.012  7657  7657 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:56:45.671  7657  7657 D AndroidRuntime: Shutting down VM
+12-27 11:56:47.271  7724  7724 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:47.302  7724  7724 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:48.329  7724  7724 D AndroidRuntime: Shutting down VM
+12-27 11:56:48.410  7742  7742 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:48.444  7742  7742 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:49.466  7742  7742 D AndroidRuntime: Shutting down VM
+12-27 11:56:49.548  7759  7759 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:49.580  7759  7759 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:50.602  7759  7759 D AndroidRuntime: Shutting down VM
+12-27 11:56:50.686  7776  7776 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:50.714  7776  7776 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:51.735  7776  7776 D AndroidRuntime: Shutting down VM
+12-27 11:56:51.810  7791  7791 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:51.843  7791  7791 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:56:51.847  7791  7791 D AndroidRuntime: Shutting down VM
+12-27 11:56:51.983  1955  1955 D SurfaceFlinger: duplicate layer name: changing com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity to com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:56:52.119  6077  6106 I chatty  : uid=10086(com.zoomplay.app) identical 1 line
+12-27 11:56:52.315  6077  6106 I chatty  : uid=10086(com.zoomplay.app) identical 1 line
+12-27 11:56:55.105  7807  7807 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:55.160  7807  7807 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:56:56.193  7807  7807 D AndroidRuntime: Shutting down VM
+12-27 11:56:56.277  7827  7827 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:56:56.307  7827  7827 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:56:56.312  7827  7827 D AndroidRuntime: Shutting down VM
+12-27 11:56:56.566  1955  1963 W SurfaceFlinger: Attempting to set client state on removed layer: com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:56:56.566  1955  1963 W SurfaceFlinger: Attempting to destroy on removed layer: com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:57:01.002  7947  7947 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:01.036  7947  7947 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:02.068  7947  7947 D AndroidRuntime: Shutting down VM
+12-27 11:57:03.648  7967  7967 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:03.679  7967  7967 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:04.699  7967  7967 D AndroidRuntime: Shutting down VM
+12-27 11:57:06.281  7984  7984 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:06.312  7984  7984 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:07.332  7984  7984 D AndroidRuntime: Shutting down VM
+12-27 11:57:08.913  8001  8001 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:08.945  8001  8001 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:09.966  8001  8001 D AndroidRuntime: Shutting down VM
+12-27 11:57:10.039  8016  8016 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:10.071  8016  8016 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:10.076  8016  8016 D AndroidRuntime: Shutting down VM
+12-27 11:57:11.637  8028  8028 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:11.668  8028  8028 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:12.704  8028  8028 D AndroidRuntime: Shutting down VM
+12-27 11:57:12.785  8043  8043 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:12.818  8043  8043 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:12.822  8043  8043 D AndroidRuntime: Shutting down VM
+12-27 11:57:14.383  8055  8055 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:14.417  8055  8055 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:15.480  8055  8055 D AndroidRuntime: Shutting down VM
+12-27 11:57:15.562  8070  8070 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:15.594  8070  8070 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:15.599  8070  8070 D AndroidRuntime: Shutting down VM
+12-27 11:57:19.640  2003  2271 I ActivityManager: Force stopping com.zoomplay.app appid=10086 user=0: from pid 8221
+12-27 11:57:19.644  2003  2271 I ActivityManager: Killing 6077:com.zoomplay.app/u0a86 (adj 0): stop com.zoomplay.app
+12-27 11:57:19.647  2003  2271 W ActivityManager: Scheduling restart of crashed service com.zoomplay.app/.PlaybackService in 1000ms
+12-27 11:57:19.647  2003  2271 W ActivityManager: Force removing ActivityRecord{6eb9c66 u0 com.zoomplay.app/.VideoPlayerActivity t9}: app died, no saved state
+12-27 11:57:19.656  2003  2271 W ActivityManager: Stopping service due to app idle: u0a86 -4m24s511ms com.zoomplay.app/.PlaybackService
+12-27 11:57:19.656  2003  2271 I ActivityManager:   Force finishing activity ActivityRecord{120e6cd u0 com.zoomplay.app/.MainActivity t9}
+12-27 11:57:19.671  2003  2271 I ActivityManager:   Force finishing activity ActivityRecord{120e6cd u0 com.zoomplay.app/.MainActivity t9 f}
+12-27 11:57:19.671  2003  2271 W ActivityManager: Duplicate finish request for ActivityRecord{120e6cd u0 com.zoomplay.app/.MainActivity t9 f}
+12-27 11:57:19.707  2003  2076 W InputDispatcher: channel '48347ea com.zoomplay.app/com.zoomplay.app.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-27 11:57:19.707  2003  2076 E InputDispatcher: channel '48347ea com.zoomplay.app/com.zoomplay.app.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-27 11:57:19.717  2003  2589 I WindowManager: WIN DEATH: Window{48347ea u0 com.zoomplay.app/com.zoomplay.app.MainActivity}
+12-27 11:57:19.717  2003  2589 W InputDispatcher: Attempted to unregister already unregistered input channel '48347ea com.zoomplay.app/com.zoomplay.app.MainActivity (server)'
+12-27 11:57:19.824  8230  8230 W om.zoomplay.ap: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 11:57:19.900  2003  2589 I ActivityManager: START u0 {flg=0x34000000 cmp=com.zoomplay.app/.MainActivity (has extras)} from uid 2000
+12-27 11:57:19.961  2003  2020 I ActivityManager: Start proc 8230:com.zoomplay.app/u0a86 for activity com.zoomplay.app/.MainActivity
+12-27 11:57:20.251  8230  8230 W om.zoomplay.ap: Accessing hidden method Landroid/app/RecoverableSecurityException;->getUserAction()Landroid/app/RemoteAction; (dark greylist, linking)
+12-27 11:57:20.260  8230  8230 W om.zoomplay.ap: Accessing hidden method Landroid/app/RecoverableSecurityException;->getUserAction()Landroid/app/RemoteAction; (dark greylist, linking)
+12-27 11:57:20.455  8230  8230 W om.zoomplay.ap: Accessing hidden method Landroid/app/RecoverableSecurityException;->getUserAction()Landroid/app/RemoteAction; (dark greylist, linking)
+12-27 11:57:20.665  2003  2271 D MediaSessionService: Media button session is changed to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:57:21.409  2849  3192 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-27 11:57:21.539  2003  2026 I ActivityManager: Displayed com.zoomplay.app/.MainActivity: +1s554ms (total +1s870ms)
+12-27 11:57:21.549  2003  2054 I WindowManager: Screen frozen for +1s887ms due to Window{6f24f0 u0 com.zoomplay.app/com.zoomplay.app.MainActivity}
+12-27 11:57:21.884  1955  1958 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{cec1293 token=Token{e2eb82 ActivityRecord{120e6cd u0 com.zoomplay.app/.MainActivity t9}}}#0
+12-27 11:57:22.913  8230  8261 W om.zoomplay.ap: Accessing hidden method Landroid/media/AudioTrack$Builder;->setOffloadedPlayback(Z)Landroid/media/AudioTrack$Builder; (dark greylist, linking)
+12-27 11:57:22.913  8230  8261 W om.zoomplay.ap: Accessing hidden method Landroid/media/AudioTrack$Builder;->setOffloadedPlayback(Z)Landroid/media/AudioTrack$Builder; (dark greylist, linking)
+12-27 11:57:24.596  8306  8306 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:24.627  8306  8306 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:25.659  8306  8306 D AndroidRuntime: Shutting down VM
+12-27 11:57:25.728  8322  8322 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:25.761  8322  8322 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:25.766  8322  8322 D AndroidRuntime: Shutting down VM
+12-27 11:57:25.767  2003  2753 I ActivityManager: START u0 {cmp=com.zoomplay.app/.VideoPlayerActivity (has extras)} from uid 10086
+12-27 11:57:25.825  2003  2753 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/8230 clientId=android.media.AudioManager@2193c4bandroidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@21fb628 callingPack=com.zoomplay.app req=1 flags=0x0 sdk=34
+12-27 11:57:25.836  8230  8336 D ProfileInstaller: Skipping profile installation for com.zoomplay.app
+12-27 11:57:26.121  2003  2026 I ActivityManager: Displayed com.zoomplay.app/.VideoPlayerActivity: +346ms
+12-27 11:57:26.125  1955  2074 W SurfaceFlinger: Attempting to set client state on removed layer: Surface(name=AppWindowToken{8acecbf token=Token{e0b62de ActivityRecord{1257219 u0 com.zoomplay.app/.MainActivity t10}}})/@0xb494b4b - animation-leash#0
+12-27 11:57:26.125  1955  2074 W SurfaceFlinger: Attempting to set client state on removed layer: Surface(name=AppWindowToken{1f55774 token=Token{45ea347 ActivityRecord{5ff3e86 u0 com.zoomplay.app/.VideoPlayerActivity t10}}})/@0x5f5127 - animation-leash#0
+12-27 11:57:26.125  1955  2074 W SurfaceFlinger: Attempting to destroy on removed layer: Surface(name=AppWindowToken{8acecbf token=Token{e0b62de ActivityRecord{1257219 u0 com.zoomplay.app/.MainActivity t10}}})/@0xb494b4b - animation-leash#0
+12-27 11:57:26.125  1955  2074 W SurfaceFlinger: Attempting to destroy on removed layer: Surface(name=AppWindowToken{1f55774 token=Token{45ea347 ActivityRecord{5ff3e86 u0 com.zoomplay.app/.VideoPlayerActivity t10}}})/@0x5f5127 - animation-leash#0
+12-27 11:57:26.204  8230  8241 I om.zoomplay.ap: Background concurrent copying GC freed 1634(251KB) AllocSpace objects, 6(120KB) LOS objects, 29% free, 14MB/20MB, paused 927us total 203.470ms
+12-27 11:57:28.999  8429  8429 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:29.142  8429  8429 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:29.178  8429  8429 D AndroidRuntime: Shutting down VM
+12-27 11:57:32.282  8455  8455 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:32.317  8455  8455 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:33.380  8455  8455 D AndroidRuntime: Shutting down VM
+12-27 11:57:33.474  8472  8472 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:33.506  8472  8472 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:34.525  8472  8472 D AndroidRuntime: Shutting down VM
+12-27 11:57:34.615  8487  8487 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:34.646  8487  8487 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:34.652  8487  8487 D AndroidRuntime: Shutting down VM
+12-27 11:57:34.804  1955  1955 D SurfaceFlinger: duplicate layer name: changing com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity to com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:57:35.122  8230  8256 I chatty  : uid=10086(com.zoomplay.app) identical 4 lines
+12-27 11:57:36.217  8499  8499 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:36.251  8499  8499 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:37.304  8499  8499 D AndroidRuntime: Shutting down VM
+12-27 11:57:39.066  8518  8518 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:39.098  8518  8518 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:39.104  8518  8518 D AndroidRuntime: Shutting down VM
+12-27 11:57:39.128  1955  2074 W SurfaceFlinger: Attempting to set client state on removed layer: com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:57:39.128  1955  2074 W SurfaceFlinger: Attempting to destroy on removed layer: com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:57:39.146  1955  2451 W SurfaceFlinger: Attempting to set client state on removed layer: Surface(name=e68a6b8 com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity)/@0x2971eef - animation-leash#0
+12-27 11:57:39.146  1955  2451 W SurfaceFlinger: Attempting to destroy on removed layer: Surface(name=e68a6b8 com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity)/@0x2971eef - animation-leash#0
+12-27 11:57:41.219  8530  8530 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:41.253  8530  8530 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:42.280  8530  8530 D AndroidRuntime: Shutting down VM
+12-27 11:57:42.372  8547  8547 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:42.404  8547  8547 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:43.428  8547  8547 D AndroidRuntime: Shutting down VM
+12-27 11:57:43.502  8562  8562 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:43.532  8562  8562 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:43.536  8562  8562 D AndroidRuntime: Shutting down VM
+12-27 11:57:43.727  8230  8256 I chatty  : uid=10086(com.zoomplay.app) identical 1 line
+12-27 11:57:45.097  8574  8574 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:45.127  8574  8574 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:46.145  8574  8574 D AndroidRuntime: Shutting down VM
+12-27 11:57:46.226  8590  8590 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:46.260  8590  8590 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:46.268  8590  8590 D AndroidRuntime: Shutting down VM
+12-27 11:57:47.827  8604  8604 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:47.859  8604  8604 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:48.878  8604  8604 D AndroidRuntime: Shutting down VM
+12-27 11:57:48.959  8619  8619 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:48.991  8619  8619 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:49.642  8619  8619 D AndroidRuntime: Shutting down VM
+12-27 11:57:51.326  8648  8648 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:51.354  8648  8648 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:51.989  8648  8648 D AndroidRuntime: Shutting down VM
+12-27 11:57:53.665  8869  8869 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:53.695  8869  8869 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:54.714  8869  8869 D AndroidRuntime: Shutting down VM
+12-27 11:57:54.795  8886  8886 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:54.825  8886  8886 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:55.844  8886  8886 D AndroidRuntime: Shutting down VM
+12-27 11:57:55.922  8903  8903 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:55.955  8903  8903 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:57:56.975  8903  8903 D AndroidRuntime: Shutting down VM
+12-27 11:57:57.052  8918  8918 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:57:57.080  8918  8918 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:57:57.087  8918  8918 D AndroidRuntime: Shutting down VM
+12-27 11:58:28.831  9719  9719 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:29.013  9719  9719 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:58:29.019  9719  9719 D AndroidRuntime: Shutting down VM
+12-27 11:58:30.356  9758  9758 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:30.419  9758  9758 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:58:30.449  9758  9758 D AndroidRuntime: Shutting down VM
+12-27 11:58:32.012  9788  9788 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:32.043  9788  9788 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:58:33.066  9788  9788 D AndroidRuntime: Shutting down VM
+12-27 11:58:33.154  9805  9805 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:33.186  9805  9805 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:58:34.209  9805  9805 D AndroidRuntime: Shutting down VM
+12-27 11:58:34.708  2003  5202 I ActivityManager: Force stopping com.zoomplay.app appid=10086 user=0: from pid 9826
+12-27 11:58:34.708  2003  5202 I ActivityManager: Killing 8230:com.zoomplay.app/u0a86 (adj 0): stop com.zoomplay.app
+12-27 11:58:34.708  2003  5202 W ActivityManager: Force removing ActivityRecord{5ff3e86 u0 com.zoomplay.app/.VideoPlayerActivity t10}: app died, no saved state
+12-27 11:58:34.729  2003  5202 I ActivityManager:   Force finishing activity ActivityRecord{1257219 u0 com.zoomplay.app/.MainActivity t10}
+12-27 11:58:34.741  2003  5202 I ActivityManager:   Force finishing activity ActivityRecord{1257219 u0 com.zoomplay.app/.MainActivity t10 f}
+12-27 11:58:34.741  2003  5202 W ActivityManager: Duplicate finish request for ActivityRecord{1257219 u0 com.zoomplay.app/.MainActivity t10 f}
+12-27 11:58:34.747  2003  2076 W InputDispatcher: channel '6f24f0 com.zoomplay.app/com.zoomplay.app.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-27 11:58:34.747  2003  2076 E InputDispatcher: channel '6f24f0 com.zoomplay.app/com.zoomplay.app.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-27 11:58:34.782  2003  4815 I WindowManager: WIN DEATH: Window{6f24f0 u0 com.zoomplay.app/com.zoomplay.app.MainActivity}
+12-27 11:58:34.782  2003  4815 W InputDispatcher: Attempted to unregister already unregistered input channel '6f24f0 com.zoomplay.app/com.zoomplay.app.MainActivity (server)'
+12-27 11:58:34.797  9829  9829 W om.zoomplay.ap: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 11:58:34.838  2003  2020 I ActivityManager: Start proc 9829:com.zoomplay.app/u0a86 for activity com.zoomplay.app/.MainActivity
+12-27 11:58:35.304  2003  4815 I ActivityManager: START u0 {flg=0x34000000 cmp=com.zoomplay.app/.MainActivity (has extras)} from uid 2000
+12-27 11:58:35.492  1955  2281 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{8acecbf token=Token{e0b62de ActivityRecord{1257219 u0 com.zoomplay.app/.MainActivity t10}}}#0
+12-27 11:58:35.568  9829  9829 W om.zoomplay.ap: Accessing hidden method Landroid/app/RecoverableSecurityException;->getUserAction()Landroid/app/RemoteAction; (dark greylist, linking)
+12-27 11:58:35.575  9829  9829 W om.zoomplay.ap: Accessing hidden method Landroid/app/RecoverableSecurityException;->getUserAction()Landroid/app/RemoteAction; (dark greylist, linking)
+12-27 11:58:35.777  9829  9829 W om.zoomplay.ap: Accessing hidden method Landroid/app/RecoverableSecurityException;->getUserAction()Landroid/app/RemoteAction; (dark greylist, linking)
+12-27 11:58:36.011  2003  5202 D MediaSessionService: Media button session is changed to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:58:36.214  9829  9840 I om.zoomplay.ap: Background concurrent copying GC freed 41772(5MB) AllocSpace objects, 6(120KB) LOS objects, 50% free, 2MB/5MB, paused 6.427ms total 67.613ms
+12-27 11:58:36.476  2003  2026 I ActivityManager: Displayed com.zoomplay.app/.MainActivity: +934ms (total +1s752ms)
+12-27 11:58:37.317  9829  9872 W om.zoomplay.ap: Accessing hidden method Landroid/media/AudioTrack$Builder;->setOffloadedPlayback(Z)Landroid/media/AudioTrack$Builder; (dark greylist, linking)
+12-27 11:58:37.317  9829  9872 W om.zoomplay.ap: Accessing hidden method Landroid/media/AudioTrack$Builder;->setOffloadedPlayback(Z)Landroid/media/AudioTrack$Builder; (dark greylist, linking)
+12-27 11:58:39.535  9903  9903 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:39.567  9903  9903 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:58:40.592  9903  9903 D AndroidRuntime: Shutting down VM
+12-27 11:58:40.666  9918  9918 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:40.697  9918  9918 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:58:40.700  9918  9918 D AndroidRuntime: Shutting down VM
+12-27 11:58:40.701  2003  5452 I ActivityManager: START u0 {cmp=com.zoomplay.app/.VideoPlayerActivity (has extras)} from uid 10086
+12-27 11:58:40.766  2003  2053 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/9829 clientId=android.media.AudioManager@9a54809androidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@7489a0e callingPack=com.zoomplay.app req=1 flags=0x0 sdk=34
+12-27 11:58:41.029  9829  9941 D ProfileInstaller: Skipping profile installation for com.zoomplay.app
+12-27 11:58:41.053  2003  2026 I ActivityManager: Displayed com.zoomplay.app/.VideoPlayerActivity: +326ms
+12-27 11:58:43.840 10021 10021 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:43.952 10021 10021 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:58:43.958 10021 10021 D AndroidRuntime: Shutting down VM
+12-27 11:58:47.123 10041 10041 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:47.165 10041 10041 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:58:48.187 10041 10041 D AndroidRuntime: Shutting down VM
+12-27 11:58:48.276 10058 10058 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:48.307 10058 10058 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:58:49.330 10058 10058 D AndroidRuntime: Shutting down VM
+12-27 11:58:49.416 10073 10073 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:49.449 10073 10073 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:58:49.453 10073 10073 D AndroidRuntime: Shutting down VM
+12-27 11:58:49.778  9829  9861 I chatty  : uid=10086(com.zoomplay.app) RenderThread identical 1 line
+12-27 11:58:49.865  9829  9861 I chatty  : uid=10086(com.zoomplay.app) RenderThread identical 1 line
+12-27 11:58:51.017 10085 10085 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:51.050 10085 10085 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:58:52.086 10085 10085 D AndroidRuntime: Shutting down VM
+12-27 11:58:52.176 10101 10101 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:52.209 10101 10101 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:58:52.213 10101 10101 D AndroidRuntime: Shutting down VM
+12-27 11:58:52.397  1955  1955 D SurfaceFlinger: duplicate layer name: changing com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity to com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:58:52.523  9829  9861 I chatty  : uid=10086(com.zoomplay.app) RenderThread identical 2 lines
+12-27 11:58:53.777 10113 10113 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:53.811 10113 10113 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:58:54.827 10113 10113 D AndroidRuntime: Shutting down VM
+12-27 11:58:54.940 10128 10128 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:54.970 10128 10128 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:58:54.974 10128 10128 D AndroidRuntime: Shutting down VM
+12-27 11:58:55.160  1955  2074 W SurfaceFlinger: Attempting to set client state on removed layer: com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:58:55.160  1955  2074 W SurfaceFlinger: Attempting to destroy on removed layer: com.zoomplay.app/com.zoomplay.app.VideoPlayerActivity#1
+12-27 11:58:56.536 10140 10140 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:56.570 10140 10140 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:58:57.610 10140 10140 D AndroidRuntime: Shutting down VM
+12-27 11:58:57.692 10156 10156 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:58:57.724 10156 10156 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:58:57.734 10156 10156 D AndroidRuntime: Shutting down VM
+12-27 11:59:01.393 10247 10247 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 11:59:01.552 10247 10247 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 11:59:01.631 10247 10247 D AndroidRuntime: Shutting down VM
+12-27 11:59:02.196  2003  3446 D MediaSessionService: Media button session is changed to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+12-27 11:59:02.973  2003  2703 I MediaFocusControl: requestAudioFocus() from uid/pid 10086/9829 clientId=android.media.AudioManager@9a54809androidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@9ef690b callingPack=com.zoomplay.app req=1 flags=0x0 sdk=34
+12-27 11:59:03.012  9829  9829 I om.zoomplay.ap: IncrementDisableThreadFlip blocked for 16.625ms
+12-27 11:59:03.372  2849  3304 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-27 11:59:03.482  9829  9840 I om.zoomplay.ap: Background concurrent copying GC freed 1739(325KB) AllocSpace objects, 216(14MB) LOS objects, 25% free, 17MB/23MB, paused 643us total 168.597ms
+12-27 11:59:08.398  2849  3304 W ErrorProcessor: onFatalError, processing error from engine(4)

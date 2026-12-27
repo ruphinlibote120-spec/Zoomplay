@@ -1,0 +1,46 @@
+MEDIA SESSION SERVICE (dumpsys media_session)
+
+2 sessions listeners.
+Global priority session is com.android.server.telecom/HeadsetMediaButton (userId=0)
+  HeadsetMediaButton com.android.server.telecom/HeadsetMediaButton (userId=0)
+    ownerPid=2003, ownerUid=1000, userId=0
+    package=com.android.server.telecom
+    launchIntent=null
+    mediaButtonReceiver=null
+    active=false
+    flags=65537
+    rating type=0
+    controllers: 0
+    state=null
+    audioAttrs=AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_SPEECH flags=0x0 tags= bundle=null
+    volumeType=1, controlType=2, max=0, current=0
+    metadata:size=0, description=null
+    queueTitle=null, size=0
+User Records:
+Record for full_user=0
+  Volume key long-press listener: null
+  Volume key long-press listener package: 
+  Media key listener: null
+  Media key listener package: 
+  Callback: null
+  Last MediaButtonReceiver: PendingIntent{43396af: PendingIntentRecord{c3aaabc com.zoomplay.app startForegroundService}}
+  Restored MediaButtonReceiver: null
+  Media button session is com.zoomplay.app/androidx.media3.session.id. (userId=0)
+  Sessions Stack - have 1 sessions:
+    androidx.media3.session.id. com.zoomplay.app/androidx.media3.session.id. (userId=0)
+      ownerPid=6077, ownerUid=10086, userId=0
+      package=com.zoomplay.app
+      launchIntent=PendingIntent{e682a45: PendingIntentRecord{3582a4d com.zoomplay.app startActivity (whitelist: 99b70fc:+30s0ms)}}
+      mediaButtonReceiver=PendingIntent{43396af: PendingIntentRecord{c3aaabc com.zoomplay.app startForegroundService}}
+      active=true
+      flags=7
+      rating type=0
+      controllers: 2
+      state=PlaybackState {state=2, position=25055, buffered position=25051, speed=0.0, updated=310694, actions=7340031, custom actions=[], active item id=0, error=null}
+      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0x0 tags= bundle=null
+      volumeType=1, controlType=2, max=0, current=0
+      metadata:size=10, description=Soleil levant, Artiste d'essai, Music
+      queueTitle=null, size=2
+
+Audio playback (lastly played comes first)
+  uid=10086 packages=com.zoomplay.app 

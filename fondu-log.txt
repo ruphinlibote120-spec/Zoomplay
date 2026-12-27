@@ -1,0 +1,4 @@
+--------- beginning of main
+--------- beginning of system
+12-27 11:55:52.199  6077  6077 I Zoomplay: fondu : début (5878 ms)
+12-27 11:55:58.178  6077  6077 I Zoomplay: fondu : terminé, titre sortant à 24909 ms

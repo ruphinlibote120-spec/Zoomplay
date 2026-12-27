@@ -1,0 +1,27 @@
+Android API 28
+OK     version de départ 1.1 installée
+OK     le bouton apparaît quand une version plus récente existe
+OK     explication de l'autorisation affichée
+OK     l'écran d'installation d'Android s'ouvre après le téléchargement
+OK     la version 1.2 s'est installée par-dessus, sans désinstaller
+OK     pas de plantage (mise à jour)
+OK     plus de bouton une fois à jour
+OK     paroles du fichier MP3 affichées
+OK     file : un titre déplacé (['Soleil levant', 'Route du fleuve', 'Grand fleuve'] -> ['Soleil levant', 'Grand fleuve', 'Route du fleuve'])
+OK     file : un titre retiré (['Soleil levant', 'Grand fleuve'])
+OK     minuteur de 150 minutes accepté
+OK     à la fin du titre : lecture mise en pause (Soleil levant)
+OK     fondu : passage à la chanson suivante (Soleil levant -> Grand fleuve)
+OK     fondu : les deux chansons se superposent (2 lecteurs actifs)
+OK     la lecture continue après le fondu
+OK     pas de plantage (audio)
+OK     vidéo mise en pause
+OK     saut réglé sur 30 s
+OK     glissement horizontal : avance (2 s -> 20 s)
+OK     glissement horizontal : recul (20 s -> 1 s)
+OK     vidéo rouverte et en pause
+OK     fichier de sous-titres .srt ajouté et retrouvé à la réouverture
+OK     vidéo répétée : elle reprend au début (17 s -> 10 s après 30 s)
+OK     vidéo rouverte et en pause
+OK     en quittant la vidéo : le son continue (voyage)
+OK     pas de plantage (vidéo)
