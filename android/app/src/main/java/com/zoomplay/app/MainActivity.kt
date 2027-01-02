@@ -290,7 +290,7 @@ class MainActivity : AppCompatActivity() {
         showPage(savedInstanceState?.getInt("page") ?: intent.getIntExtra(EXTRA_PAGE, 0))
         if (savedInstanceState == null) handleViewIntent(intent)
         // pas par-dessus un fichier ouvert depuis une autre application
-        if (savedInstanceState == null && intent?.action != Intent.ACTION_VIEW) showNews()
+        if (intent?.action != Intent.ACTION_VIEW) showNews()
     }
 
     override fun onStart() {
