@@ -1,0 +1,26 @@
+OK    fenêtre des nouveautés affichée
+      (processus 3090, à l'écran : com.zoomplay.app/.MainActivity, 07:41:32)
+OK    navigateur ouvert
+      (processus 3090, à l'écran : com.zoomplay.app/.BrowserActivity, 07:41:42)
+OK    vidéo et son détectés
+      (processus 3090, à l'écran : com.zoomplay.app/.BrowserActivity, 07:41:52)
+OK    vidéo téléchargée dans Vidéos
+      (processus 3090, à l'écran : com.zoomplay.app/.BrowserActivity, 07:42:10)
+OK    son téléchargé dans Musique
+      (processus 3090, à l'écran : com.zoomplay.app/.BrowserActivity, 07:42:18)
+OK    audio seul extrait d'une vidéo
+      (processus 3090, à l'écran : com.zoomplay.app/.BrowserActivity, 07:42:36)
+OK    flux détecté, sans les médias de la page d'avant
+      (processus 3090, à l'écran : com.zoomplay.app/.BrowserActivity, 07:42:45)
+OK    flux HLS téléchargé
+      (processus 3090, à l'écran : com.zoomplay.app/.BrowserActivity, 07:43:00)
+OK    liste des téléchargements ouverte
+      (processus 3090, à l'écran : com.zoomplay.app/.MainActivity, 07:43:08)
+OK    retour au navigateur
+      (processus 3090, à l'écran : com.zoomplay.app/.BrowserActivity, 07:43:12)
+NOTE  youtube : détecté, analyse refusée ou trop longue
+NOTE  dailymotion : détecté, analyse refusée ou trop longue
+NOTE  tiktok : détecté, analyse refusée ou trop longue
+NOTE  facebook : rien détecté
+OK    aucun plantage
+      (processus 3090, à l'écran : com.zoomplay.app/.MainActivity, 07:46:32)

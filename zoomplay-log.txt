@@ -1,0 +1,37 @@
+--------- beginning of main
+--------- beginning of system
+01-02 07:43:40.763  3090  4384 W Zoomplay: analyse https://m.youtube.com/watch?v=jNQXAC9IVRw&pp=0gcJCWcCo7VqN5tD
+01-02 07:43:40.763  3090  4384 W Zoomplay: com.yausername.youtubedl_android.YoutubeDLException: WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+01-02 07:43:40.763  3090  4384 W Zoomplay: ERROR: [youtube] jNQXAC9IVRw: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+01-02 07:43:40.763  3090  4384 W Zoomplay: 
+01-02 07:43:40.763  3090  4384 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.executeImpl(YoutubeDL.kt:253)
+01-02 07:43:40.763  3090  4384 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.execute(YoutubeDL.kt:162)
+01-02 07:43:40.763  3090  4384 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.getInfo(YoutubeDL.kt:111)
+01-02 07:43:40.763  3090  4384 W Zoomplay: 	at com.zoomplay.app.Engine.info(Engine.kt:83)
+01-02 07:43:40.763  3090  4384 W Zoomplay: 	at com.zoomplay.app.ShareActivity.analyse$lambda$14(ShareActivity.kt:100)
+01-02 07:43:40.763  3090  4384 W Zoomplay: 	at com.zoomplay.app.ShareActivity.$r8$lambda$iJMJ9lSY8xde1VMMrp8DN6BmxtI(Unknown Source:0)
+01-02 07:43:40.763  3090  4384 W Zoomplay: 	at com.zoomplay.app.ShareActivity$$ExternalSyntheticLambda4.run(D8$$SyntheticClass:0)
+01-02 07:43:40.763  3090  4384 W Zoomplay: 	at java.lang.Thread.run(Thread.java:764)
+01-02 07:44:39.737  3090  4565 W Zoomplay: analyse https://www.dailymotion.com/video/x8m8jyn
+01-02 07:44:39.737  3090  4565 W Zoomplay: com.yausername.youtubedl_android.YoutubeDLException: ERROR: [dailymotion] x8m8jyn: Not found.
+01-02 07:44:39.737  3090  4565 W Zoomplay: 
+01-02 07:44:39.737  3090  4565 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.executeImpl(YoutubeDL.kt:253)
+01-02 07:44:39.737  3090  4565 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.execute(YoutubeDL.kt:162)
+01-02 07:44:39.737  3090  4565 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.getInfo(YoutubeDL.kt:111)
+01-02 07:44:39.737  3090  4565 W Zoomplay: 	at com.zoomplay.app.Engine.info(Engine.kt:83)
+01-02 07:44:39.737  3090  4565 W Zoomplay: 	at com.zoomplay.app.ShareActivity.analyse$lambda$14(ShareActivity.kt:100)
+01-02 07:44:39.737  3090  4565 W Zoomplay: 	at com.zoomplay.app.ShareActivity.$r8$lambda$iJMJ9lSY8xde1VMMrp8DN6BmxtI(Unknown Source:0)
+01-02 07:44:39.737  3090  4565 W Zoomplay: 	at com.zoomplay.app.ShareActivity$$ExternalSyntheticLambda4.run(D8$$SyntheticClass:0)
+01-02 07:44:39.737  3090  4565 W Zoomplay: 	at java.lang.Thread.run(Thread.java:764)
+01-02 07:45:12.398  3090  4731 W Zoomplay: analyse https://www.tiktok.com/@leenabhushan/video/6748451240264420610
+01-02 07:45:12.398  3090  4731 W Zoomplay: com.yausername.youtubedl_android.YoutubeDLException: WARNING: [TikTok] The extractor is attempting impersonation, but no impersonate target is available. If you encounter errors, then see  https://github.com/yt-dlp/yt-dlp#impersonation  for information on installing the required dependencies
+01-02 07:45:12.398  3090  4731 W Zoomplay: ERROR: [TikTok] 6748451240264420610: Your IP address is blocked from accessing this post
+01-02 07:45:12.398  3090  4731 W Zoomplay: 
+01-02 07:45:12.398  3090  4731 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.executeImpl(YoutubeDL.kt:253)
+01-02 07:45:12.398  3090  4731 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.execute(YoutubeDL.kt:162)
+01-02 07:45:12.398  3090  4731 W Zoomplay: 	at com.yausername.youtubedl_android.YoutubeDL.getInfo(YoutubeDL.kt:111)
+01-02 07:45:12.398  3090  4731 W Zoomplay: 	at com.zoomplay.app.Engine.info(Engine.kt:83)
+01-02 07:45:12.398  3090  4731 W Zoomplay: 	at com.zoomplay.app.ShareActivity.analyse$lambda$14(ShareActivity.kt:100)
+01-02 07:45:12.398  3090  4731 W Zoomplay: 	at com.zoomplay.app.ShareActivity.$r8$lambda$iJMJ9lSY8xde1VMMrp8DN6BmxtI(Unknown Source:0)
+01-02 07:45:12.398  3090  4731 W Zoomplay: 	at com.zoomplay.app.ShareActivity$$ExternalSyntheticLambda4.run(D8$$SyntheticClass:0)
+01-02 07:45:12.398  3090  4731 W Zoomplay: 	at java.lang.Thread.run(Thread.java:764)

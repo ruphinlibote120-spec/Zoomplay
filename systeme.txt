@@ -1,0 +1,558 @@
+01-02 07:41:21.610 I/ActivityManager( 1943): Start proc 2834:com.android.calendar/u0a47 for broadcast com.android.calendar/.UpgradeReceiver
+01-02 07:41:21.683 I/ActivityManager( 1943): Start proc 2856:com.android.camera2/u0a45 for broadcast com.android.camera2/com.android.camera.DisableCameraReceiver
+01-02 07:41:21.757 I/ActivityManager( 1943): Start proc 2882:com.android.contacts/u0a11 for broadcast com.android.contacts/.interactions.OnBootOrUpgradeReceiver
+01-02 07:41:21.775 D/ActivityManager( 1943): Raise procstate to external provider: ProcessRecord{b1cbb4a 2460:android.process.acore/u0a5}
+01-02 07:41:21.776 W/Binder  ( 1943): 	at com.android.server.am.ActivityManagerService.getProviderMimeType(ActivityManagerService.java:12993)
+01-02 07:41:21.776 W/Binder  ( 1943): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:1416)
+01-02 07:41:21.776 W/Binder  ( 1943): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:3291)
+01-02 07:41:21.799 I/ActivityManager( 1943): Start proc 2900:com.android.email/u0a56 for broadcast com.android.email/.service.EmailUpgradeBroadcastReceiver
+01-02 07:41:21.830 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.email.EXCHANGE_INTENT pkg=com.android.exchange } U=0: not found
+01-02 07:41:21.834 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.email.EXCHANGE_INTENT pkg=com.android.exchange } U=0: not found
+01-02 07:41:21.836 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.email.EXCHANGE_INTENT pkg=com.android.exchange } U=0: not found
+01-02 07:41:21.838 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.email.EXCHANGE_INTENT pkg=com.android.exchange } U=0: not found
+01-02 07:41:21.873 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.mail.action.BACKUP_DATA_CHANGED pkg=com.android.email } U=0: not found
+01-02 07:41:21.874 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.mail.action.BACKUP_DATA_CHANGED pkg=com.android.email } U=0: not found
+01-02 07:41:21.881 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.email.EXCHANGE_INTENT pkg=com.android.exchange } U=0: not found
+01-02 07:41:21.881 W/ActivityManager( 1943): Unable to start service Intent { cmp=com.android.email/.service.AttachmentService } U=0: not found
+01-02 07:41:21.882 W/ActivityManager( 1943): Unable to start service Intent { cmp=com.android.email/.service.AttachmentService } U=0: not found
+01-02 07:41:21.884 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.email.EXCHANGE_INTENT pkg=com.android.exchange } U=0: not found
+01-02 07:41:21.890 I/ActivityManager( 1943): Start proc 2925:com.android.gallery3d/u0a51 for broadcast com.android.gallery3d/com.android.camera.DisableCameraReceiver
+01-02 07:41:21.893 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.email.EXCHANGE_INTENT pkg=com.android.exchange } U=0: not found
+01-02 07:41:21.893 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.email.EXCHANGE_INTENT pkg=com.android.exchange } U=0: not found
+01-02 07:41:21.899 W/ActivityManager( 1943): Unable to start service Intent { cmp=com.android.email/.service.AttachmentService } U=0: not found
+01-02 07:41:21.899 W/ActivityManager( 1943): Unable to start service Intent { cmp=com.android.email/.service.AttachmentService } U=0: not found
+01-02 07:41:21.900 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.email.EXCHANGE_INTENT pkg=com.android.exchange } U=0: not found
+01-02 07:41:21.901 W/ActivityManager( 1943): Unbind failed: could not find connection for android.os.BinderProxy@710528f
+01-02 07:41:21.902 W/ActivityManager( 1943): Unable to start service Intent { act=com.android.email.EXCHANGE_INTENT pkg=com.android.exchange } U=0: not found
+01-02 07:41:21.925 I/ActivityManager( 1943): Start proc 2941:com.android.messaging/u0a65 for broadcast com.android.messaging/.receiver.BootAndPackageReplacedReceiver
+01-02 07:41:22.005 I/ActivityManager( 1943): Start proc 2963:com.android.nfc/1027 for broadcast com.android.nfc/.NfcBootCompletedReceiver
+01-02 07:41:22.038 I/ActivityManager( 1943): Killing 2963:com.android.nfc/1027 (adj 0): change com.android.nfc
+01-02 07:41:22.050 I/ActivityManager( 1943): Start proc 2983:com.android.onetimeinitializer/u0a23 for broadcast com.android.onetimeinitializer/.OneTimeInitializerReceiver
+01-02 07:41:22.098 I/ActivityManager( 1943): Killing 2174:com.android.settings:CryptKeeper/1000 (adj 906): empty #17
+01-02 07:41:22.102 I/ActivityManager( 1943): Killing 2426:com.android.carrierconfig/u0a15 (adj 906): empty #17
+01-02 07:41:22.106 I/ActivityManager( 1943): Start proc 3002:com.android.packageinstaller/u0a20 for broadcast com.android.packageinstaller/.TemporaryFileManager
+01-02 07:41:22.129 I/ActivityManager( 1943): Killing 2624:com.android.sdksetup/u0a12 (adj 906): empty #17
+01-02 07:41:22.299 I/ActivityManager( 1943): Start proc 3020:com.android.traceur/u0a57 for broadcast com.android.traceur/.Receiver
+01-02 07:41:22.319 I/ActivityManager( 1943): Finished processing BOOT_COMPLETED for u0
+01-02 07:41:22.533 I/ActivityManager( 1943): Start proc 3044:com.android.defcontainer/u0a22 for service com.android.defcontainer/.DefaultContainerService
+01-02 07:41:22.710 I/PackageManager.DexOptimizer( 1943): Running dexopt (dexoptNeeded=1) on: /data/app/com.zoomplay.app-3hWjhpc2DNvgck9I0XUXUg==/base.apk pkg=com.zoomplay.app isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/com.zoomplay.app-3hWjhpc2DNvgck9I0XUXUg==/oat classLoaderContext=PCL[]
+01-02 07:41:22.710 V/installed( 1695): DexInv: --- BEGIN '/data/app/com.zoomplay.app-3hWjhpc2DNvgck9I0XUXUg==/base.apk' ---
+01-02 07:41:22.716 I/dex2oat ( 3062): /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=speed-profile --classpath-dir=/data/app/com.zoomplay.app-3hWjhpc2DNvgck9I0XUXUg== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+01-02 07:41:23.177 E/ActivityManager( 1943): Sending non-protected broadcast com.android.systemui.demo from system 2070:com.android.systemui/u0a16 pkg com.android.systemui
+01-02 07:41:23.177 E/ActivityManager( 1943): java.lang.Throwable
+01-02 07:41:23.177 E/ActivityManager( 1943): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:21199)
+01-02 07:41:23.177 E/ActivityManager( 1943): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:21710)
+01-02 07:41:23.177 E/ActivityManager( 1943): 	at com.android.server.am.ActivityManagerService.broadcastIntent(ActivityManagerService.java:21945)
+01-02 07:41:23.177 E/ActivityManager( 1943): 	at android.app.IActivityManager$Stub.onTransact$broadcastIntent$(IActivityManager.java:10171)
+01-02 07:41:23.177 E/ActivityManager( 1943): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:167)
+01-02 07:41:23.177 E/ActivityManager( 1943): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:3291)
+01-02 07:41:23.177 E/ActivityManager( 1943): 	at android.os.Binder.execTransact(Binder.java:731)
+01-02 07:41:23.179 E/ActivityManager( 1943): Sending non-protected broadcast com.android.systemui.demo from system 2070:com.android.systemui/u0a16 pkg com.android.systemui
+01-02 07:41:23.179 E/ActivityManager( 1943): java.lang.Throwable
+01-02 07:41:23.179 E/ActivityManager( 1943): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:21199)
+01-02 07:41:23.179 E/ActivityManager( 1943): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:21803)
+01-02 07:41:23.179 E/ActivityManager( 1943): 	at com.android.server.am.ActivityManagerService.broadcastIntent(ActivityManagerService.java:21945)
+01-02 07:41:23.179 E/ActivityManager( 1943): 	at android.app.IActivityManager$Stub.onTransact$broadcastIntent$(IActivityManager.java:10171)
+01-02 07:41:23.179 E/ActivityManager( 1943): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:167)
+01-02 07:41:23.179 E/ActivityManager( 1943): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:3291)
+01-02 07:41:23.179 E/ActivityManager( 1943): 	at android.os.Binder.execTransact(Binder.java:731)
+01-02 07:41:23.464 I/chatty  ( 3062): uid=50067(com.zoomplay.app) /system/bin/dex2oat identical 10 lines
+01-02 07:41:24.160 V/installed( 1695): DexInv: --- END '/data/app/com.zoomplay.app-3hWjhpc2DNvgck9I0XUXUg==/base.apk' (success) ---
+01-02 07:41:24.161 V/BackupManagerService( 1943): restoreAtInstall pkg=com.zoomplay.app token=1 restoreSet=0
+01-02 07:41:24.180 W/BroadcastQueue( 1943): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.zoomplay.app flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+01-02 07:41:24.245 I/ActivityManager( 1943): START u0 {flg=0x10000000 cmp=com.zoomplay.app/.MainActivity (has extras)} from uid 2000
+01-02 07:41:24.393 I/ActivityManager( 1943): Start proc 3090:com.zoomplay.app/u0a67 for activity com.zoomplay.app/.MainActivity
+01-02 07:41:24.395 W/om.zoomplay.ap( 3090): Unexpected CPU variant for X86 using defaults: x86_64
+01-02 07:41:24.451 W/om.zoomplay.ap( 3090): Accessing hidden method Landroid/app/RecoverableSecurityException;->getUserAction()Landroid/app/RemoteAction; (dark greylist, linking)
+01-02 07:41:24.460 W/om.zoomplay.ap( 3090): Accessing hidden method Landroid/app/RecoverableSecurityException;->getUserAction()Landroid/app/RemoteAction; (dark greylist, linking)
+01-02 07:41:24.564 W/om.zoomplay.ap( 3090): Accessing hidden method Landroid/app/RecoverableSecurityException;->getUserAction()Landroid/app/RemoteAction; (dark greylist, linking)
+01-02 07:41:24.761 D/SurfaceFlinger( 1897): duplicate layer name: changing com.zoomplay.app/com.zoomplay.app.MainActivity to com.zoomplay.app/com.zoomplay.app.MainActivity#1
+01-02 07:41:25.256 I/ActivityManager( 1943): Displayed com.zoomplay.app/.MainActivity: +855ms
+01-02 07:41:25.268 W/SurfaceFlinger( 1897): Attempting to set client state on removed layer: Splash Screen com.zoomplay.app#0
+01-02 07:41:25.268 W/SurfaceFlinger( 1897): Attempting to destroy on removed layer: Splash Screen com.zoomplay.app#0
+01-02 07:41:30.251 D/ProfileInstaller( 3090): Installing profile for com.zoomplay.app
+01-02 07:41:30.332 D/AndroidRuntime( 3137): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:30.494 D/AndroidRuntime( 3137): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:41:31.519 D/AndroidRuntime( 3137): Shutting down VM
+01-02 07:41:32.565 I/ActivityManager( 1943): Killing 2730:com.android.keychain/1000 (adj 906): empty #17
+01-02 07:41:32.880 D/AndroidRuntime( 3168): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:32.958 D/AndroidRuntime( 3168): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:41:33.977 D/AndroidRuntime( 3168): Shutting down VM
+01-02 07:41:34.083 D/AndroidRuntime( 3184): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:34.111 D/AndroidRuntime( 3184): Calling main entry com.android.commands.input.Input
+01-02 07:41:34.116 D/AndroidRuntime( 3184): Shutting down VM
+01-02 07:41:34.187 W/SurfaceFlinger( 1897): Attempting to set client state on removed layer: com.zoomplay.app/com.zoomplay.app.MainActivity#0
+01-02 07:41:34.187 W/SurfaceFlinger( 1897): Attempting to destroy on removed layer: com.zoomplay.app/com.zoomplay.app.MainActivity#0
+01-02 07:41:36.319 D/AndroidRuntime( 3203): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:36.350 D/AndroidRuntime( 3203): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:41:36.694 I/ActivityManager( 1943): Waited long enough for: ServiceRecord{fbb75f9 u0 com.android.calendar/.alerts.InitAlarmsService}
+01-02 07:41:37.360 D/AndroidRuntime( 3203): Shutting down VM
+01-02 07:41:39.445 D/AndroidRuntime( 3221): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:39.473 D/AndroidRuntime( 3221): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:41:40.492 D/AndroidRuntime( 3221): Shutting down VM
+01-02 07:41:40.586 D/AndroidRuntime( 3237): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:40.617 D/AndroidRuntime( 3237): Calling main entry com.android.commands.input.Input
+01-02 07:41:40.621 D/AndroidRuntime( 3237): Shutting down VM
+01-02 07:41:40.621 I/ActivityManager( 1943): START u0 {flg=0x20000 cmp=com.zoomplay.app/.BrowserActivity (has extras)} from uid 10067
+01-02 07:41:40.655 I/om.zoomplay.ap( 3090): The ClassLoaderContext is a special shared library.
+01-02 07:41:40.681 I/chromium( 3090): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+01-02 07:41:40.696 I/cr_BrowserStartup( 3090): Initializing chromium process, singleProcess=false
+01-02 07:41:40.707 I/ActivityManager( 1943): Start proc 3264:com.android.webview:sandboxed_process0/u0i0 for webview_service com.zoomplay.app/org.chromium.content.app.SandboxedProcessService0
+01-02 07:41:40.714 W/cr_CrashFileManager( 3090): /data/user/0/com.zoomplay.app/cache/WebView/Crash Reports does not exist or is not a directory
+01-02 07:41:40.714 E/chromium( 3090): [ERROR:devtools_http_handler.cc(292)] Cannot start http server for devtools. Stop devtools.
+01-02 07:41:40.762 D/AndroidRuntime( 3251): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:40.776 I/chromium( 3264): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+01-02 07:41:40.843 D/AndroidRuntime( 3251): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:41:40.963 I/ActivityManager( 1943): Displayed com.zoomplay.app/.BrowserActivity: +335ms
+01-02 07:41:41.986 D/AndroidRuntime( 3251): Shutting down VM
+01-02 07:41:44.261 D/AndroidRuntime( 3326): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:44.288 D/AndroidRuntime( 3326): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:41:45.305 D/AndroidRuntime( 3326): Shutting down VM
+01-02 07:41:45.395 D/AndroidRuntime( 3341): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:45.423 D/AndroidRuntime( 3341): Calling main entry com.android.commands.input.Input
+01-02 07:41:45.428 D/AndroidRuntime( 3341): Shutting down VM
+01-02 07:41:46.501 D/AndroidRuntime( 3354): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:46.529 D/AndroidRuntime( 3354): Calling main entry com.android.commands.input.Input
+01-02 07:41:46.537 D/AndroidRuntime( 3354): Shutting down VM
+01-02 07:41:46.592 D/AndroidRuntime( 3364): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:46.619 D/AndroidRuntime( 3364): Calling main entry com.android.commands.input.Input
+01-02 07:41:46.726 D/AndroidRuntime( 3364): Shutting down VM
+01-02 07:41:46.778 D/AndroidRuntime( 3374): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:46.806 D/AndroidRuntime( 3374): Calling main entry com.android.commands.input.Input
+01-02 07:41:47.487 D/AndroidRuntime( 3374): Shutting down VM
+01-02 07:41:47.580 D/AndroidRuntime( 3384): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:47.610 D/AndroidRuntime( 3384): Calling main entry com.android.commands.input.Input
+01-02 07:41:47.615 I/ActivityManager( 1943): Killing 2630:com.android.provision/u0a10 (adj 906): empty #17
+01-02 07:41:47.616 I/ActivityManager( 1943): Killing 2671:com.android.printspooler/u0a55 (adj 906): empty #18
+01-02 07:41:47.616 I/ActivityManager( 1943): Killing 2714:com.android.quicksearchbox/u0a61 (adj 906): empty #19
+01-02 07:41:47.678 D/AndroidRuntime( 3384): Shutting down VM
+01-02 07:41:47.804 I/chromium( 3090): [INFO:CONSOLE(0)] "The deviceorientation event is deprecated on insecure origins, and support will be removed in the future. You should consider switching your application to a secure origin, such as HTTPS. See https://goo.gl/rStTGz for more details.", source:  (0)
+01-02 07:41:48.677 I/ActivityManager( 1943): Start proc 3424:com.android.keychain/1000 for service com.android.keychain/.KeyChainService
+01-02 07:41:48.686 I/ActivityManager( 1943): Killing 2856:com.android.camera2/u0a45 (adj 906): empty #17
+01-02 07:41:50.771 D/AndroidRuntime( 3443): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:50.800 D/AndroidRuntime( 3443): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:41:52.118 D/AndroidRuntime( 3443): Shutting down VM
+01-02 07:41:54.409 D/AndroidRuntime( 3471): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:54.445 D/AndroidRuntime( 3471): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:41:55.462 D/AndroidRuntime( 3471): Shutting down VM
+01-02 07:41:55.558 D/AndroidRuntime( 3487): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:55.587 D/AndroidRuntime( 3487): Calling main entry com.android.commands.input.Input
+01-02 07:41:55.590 D/AndroidRuntime( 3487): Shutting down VM
+01-02 07:41:55.621 D/SurfaceFlinger( 1897): duplicate layer name: changing com.zoomplay.app/com.zoomplay.app.BrowserActivity to com.zoomplay.app/com.zoomplay.app.BrowserActivity#1
+01-02 07:41:59.806 D/AndroidRuntime( 3504): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:41:59.835 D/AndroidRuntime( 3504): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:00.848 D/AndroidRuntime( 3504): Shutting down VM
+01-02 07:42:00.957 D/AndroidRuntime( 3519): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:00.985 D/AndroidRuntime( 3519): Calling main entry com.android.commands.input.Input
+01-02 07:42:00.988 D/AndroidRuntime( 3519): Shutting down VM
+01-02 07:42:01.053 I/ActivityManager( 1943): START u0 {cmp=com.zoomplay.app/.ShareActivity (has extras)} from uid 10067
+01-02 07:42:01.083 D/AndroidRuntime( 3531): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:01.110 W/SurfaceFlinger( 1897): Attempting to set client state on removed layer: com.zoomplay.app/com.zoomplay.app.BrowserActivity#1
+01-02 07:42:01.110 W/SurfaceFlinger( 1897): Attempting to destroy on removed layer: com.zoomplay.app/com.zoomplay.app.BrowserActivity#1
+01-02 07:42:01.138 D/AndroidRuntime( 3531): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:01.297 I/ActivityManager( 1943): Displayed com.zoomplay.app/.ShareActivity: +188ms
+01-02 07:42:02.315 D/AndroidRuntime( 3531): Shutting down VM
+01-02 07:42:04.595 D/AndroidRuntime( 3562): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:04.625 D/AndroidRuntime( 3562): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:05.643 D/AndroidRuntime( 3562): Shutting down VM
+01-02 07:42:05.736 D/AndroidRuntime( 3577): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:05.765 D/AndroidRuntime( 3577): Calling main entry com.android.commands.input.Input
+01-02 07:42:05.769 D/AndroidRuntime( 3577): Shutting down VM
+01-02 07:42:05.938 W/NotificationEntryMgr( 2070): removeNotification for unknown key: 0|com.zoomplay.app|77|null|10067
+01-02 07:42:07.808 W/NotificationService( 1943): Toast already killed. pkg=com.zoomplay.app callback=android.app.ITransientNotification$Stub$Proxy@6d9f14a
+01-02 07:42:08.840 D/AndroidRuntime( 3595): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:08.874 D/AndroidRuntime( 3595): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:09.892 D/AndroidRuntime( 3595): Shutting down VM
+01-02 07:42:09.998 D/AndroidRuntime( 3610): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:10.031 D/AndroidRuntime( 3610): Calling main entry com.android.commands.content.Content
+01-02 07:42:10.032 D/ActivityManager( 1943): Raise procstate to external provider: ProcessRecord{c2dc3f0 2533:android.process.media/u0a9}
+01-02 07:42:10.041 D/AndroidRuntime( 3610): Shutting down VM
+01-02 07:42:10.137 D/AndroidRuntime( 3627): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:10.170 D/AndroidRuntime( 3627): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:11.199 D/AndroidRuntime( 3627): Shutting down VM
+01-02 07:42:11.289 D/AndroidRuntime( 3642): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:11.319 D/AndroidRuntime( 3642): Calling main entry com.android.commands.input.Input
+01-02 07:42:11.322 D/AndroidRuntime( 3642): Shutting down VM
+01-02 07:42:11.385 D/SurfaceFlinger( 1897): duplicate layer name: changing com.zoomplay.app/com.zoomplay.app.BrowserActivity to com.zoomplay.app/com.zoomplay.app.BrowserActivity#1
+01-02 07:42:13.458 D/AndroidRuntime( 3654): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:13.489 D/AndroidRuntime( 3654): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:14.504 D/AndroidRuntime( 3654): Shutting down VM
+01-02 07:42:14.605 D/AndroidRuntime( 3669): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:14.634 D/AndroidRuntime( 3669): Calling main entry com.android.commands.input.Input
+01-02 07:42:14.637 D/AndroidRuntime( 3669): Shutting down VM
+01-02 07:42:14.701 I/ActivityManager( 1943): START u0 {cmp=com.zoomplay.app/.ShareActivity (has extras)} from uid 10067
+01-02 07:42:14.713 W/SurfaceFlinger( 1897): Attempting to set client state on removed layer: com.zoomplay.app/com.zoomplay.app.BrowserActivity#1
+01-02 07:42:14.713 W/SurfaceFlinger( 1897): Attempting to destroy on removed layer: com.zoomplay.app/com.zoomplay.app.BrowserActivity#1
+01-02 07:42:14.840 I/ActivityManager( 1943): Displayed com.zoomplay.app/.ShareActivity: +109ms
+01-02 07:42:16.762 D/AndroidRuntime( 3682): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:16.793 D/AndroidRuntime( 3682): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:17.808 D/AndroidRuntime( 3682): Shutting down VM
+01-02 07:42:17.907 D/AndroidRuntime( 3697): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:17.944 D/AndroidRuntime( 3697): Calling main entry com.android.commands.input.Input
+01-02 07:42:17.948 D/AndroidRuntime( 3697): Shutting down VM
+01-02 07:42:18.049 D/AndroidRuntime( 3707): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:18.092 I/NotificationService( 1943): Cannot find enqueued record for key: 0|com.zoomplay.app|77|null|10067
+01-02 07:42:18.123 D/AndroidRuntime( 3707): Calling main entry com.android.commands.content.Content
+01-02 07:42:18.101 I/NotificationService( 1943): Cannot find enqueued record for key: 0|com.zoomplay.app|77|null|10067
+01-02 07:42:18.124 D/ActivityManager( 1943): Raise procstate to external provider: ProcessRecord{c2dc3f0 2533:android.process.media/u0a9}
+01-02 07:42:18.140 D/AndroidRuntime( 3707): Shutting down VM
+01-02 07:42:18.182 I/chatty  ( 3090): uid=10067(com.zoomplay.app) RenderThread identical 1 line
+01-02 07:42:18.334 D/AndroidRuntime( 3726): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:18.363 D/AndroidRuntime( 3726): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:19.380 D/AndroidRuntime( 3726): Shutting down VM
+01-02 07:42:19.474 D/AndroidRuntime( 3741): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:19.504 D/AndroidRuntime( 3741): Calling main entry com.android.commands.input.Input
+01-02 07:42:19.508 D/AndroidRuntime( 3741): Shutting down VM
+01-02 07:42:19.564 D/SurfaceFlinger( 1897): duplicate layer name: changing com.zoomplay.app/com.zoomplay.app.BrowserActivity to com.zoomplay.app/com.zoomplay.app.BrowserActivity#1
+01-02 07:42:19.989 W/NotificationService( 1943): Toast already killed. pkg=com.zoomplay.app callback=android.app.ITransientNotification$Stub$Proxy@36c80f8
+01-02 07:42:21.633 D/AndroidRuntime( 3754): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:21.661 D/AndroidRuntime( 3754): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:22.674 D/AndroidRuntime( 3754): Shutting down VM
+01-02 07:42:22.780 D/AndroidRuntime( 3769): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:22.809 D/AndroidRuntime( 3769): Calling main entry com.android.commands.input.Input
+01-02 07:42:22.812 D/AndroidRuntime( 3769): Shutting down VM
+01-02 07:42:22.876 I/ActivityManager( 1943): START u0 {cmp=com.zoomplay.app/.ShareActivity (has extras)} from uid 10067
+01-02 07:42:22.940 W/SurfaceFlinger( 1897): Attempting to set client state on removed layer: com.zoomplay.app/com.zoomplay.app.BrowserActivity#1
+01-02 07:42:22.940 W/SurfaceFlinger( 1897): Attempting to destroy on removed layer: com.zoomplay.app/com.zoomplay.app.BrowserActivity#1
+01-02 07:42:23.068 I/ActivityManager( 1943): Displayed com.zoomplay.app/.ShareActivity: +129ms
+01-02 07:42:24.979 D/AndroidRuntime( 3782): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:25.017 D/AndroidRuntime( 3782): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:26.032 D/AndroidRuntime( 3782): Shutting down VM
+01-02 07:42:26.139 D/AndroidRuntime( 3797): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:26.168 D/AndroidRuntime( 3797): Calling main entry com.android.commands.input.Input
+01-02 07:42:26.171 D/AndroidRuntime( 3797): Shutting down VM
+01-02 07:42:26.303 D/AndroidRuntime( 3809): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:26.360 D/AndroidRuntime( 3809): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:27.375 D/AndroidRuntime( 3809): Shutting down VM
+01-02 07:42:27.474 D/AndroidRuntime( 3824): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:27.506 D/AndroidRuntime( 3824): Calling main entry com.android.commands.input.Input
+01-02 07:42:27.509 D/AndroidRuntime( 3824): Shutting down VM
+01-02 07:42:27.633 D/AndroidRuntime( 3834): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:27.717 D/AndroidRuntime( 3834): Calling main entry com.android.commands.content.Content
+01-02 07:42:27.720 D/ActivityManager( 1943): Raise procstate to external provider: ProcessRecord{c2dc3f0 2533:android.process.media/u0a9}
+01-02 07:42:27.730 D/AndroidRuntime( 3834): Shutting down VM
+01-02 07:42:29.555 W/NotificationService( 1943): Toast already killed. pkg=com.zoomplay.app callback=android.app.ITransientNotification$Stub$Proxy@3671fc9
+01-02 07:42:31.840 D/AndroidRuntime( 3861): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:31.875 D/AndroidRuntime( 3861): Calling main entry com.android.commands.content.Content
+01-02 07:42:31.876 D/ActivityManager( 1943): Raise procstate to external provider: ProcessRecord{c2dc3f0 2533:android.process.media/u0a9}
+01-02 07:42:31.884 D/AndroidRuntime( 3861): Shutting down VM
+01-02 07:42:31.886 I/AndroidRuntime( 3861): NOTE: attach of thread 'Binder:3861_1' failed
+01-02 07:42:32.259 E/ActivityThread( 3090): Service com.zoomplay.app.DownloadService has leaked ServiceConnection android.media.MediaScannerConnection@eaae6be that was originally bound here
+01-02 07:42:32.259 E/ActivityThread( 3090): android.app.ServiceConnectionLeaked: Service com.zoomplay.app.DownloadService has leaked ServiceConnection android.media.MediaScannerConnection@eaae6be that was originally bound here
+01-02 07:42:32.259 E/ActivityThread( 3090): 	at com.zoomplay.app.DownloadService.publish(DownloadService.kt:246)
+01-02 07:42:32.259 E/ActivityThread( 3090): 	at com.zoomplay.app.DownloadService.run(DownloadService.kt:126)
+01-02 07:42:32.259 E/ActivityThread( 3090): 	at com.zoomplay.app.DownloadService.onStartCommand$lambda$1(DownloadService.kt:64)
+01-02 07:42:32.259 E/ActivityThread( 3090): 	at com.zoomplay.app.DownloadService.$r8$lambda$w-acUY4n9yR_QBcvBCre1SRoot8(Unknown Source:0)
+01-02 07:42:32.259 E/ActivityThread( 3090): 	at com.zoomplay.app.DownloadService$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-02 07:42:35.940 D/AndroidRuntime( 3879): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:35.968 D/AndroidRuntime( 3879): Calling main entry com.android.commands.content.Content
+01-02 07:42:35.969 D/ActivityManager( 1943): Raise procstate to external provider: ProcessRecord{c2dc3f0 2533:android.process.media/u0a9}
+01-02 07:42:35.976 D/AndroidRuntime( 3879): Shutting down VM
+01-02 07:42:36.062 D/AndroidRuntime( 3896): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:36.091 D/AndroidRuntime( 3896): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:37.107 D/AndroidRuntime( 3896): Shutting down VM
+01-02 07:42:37.198 D/AndroidRuntime( 3911): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:37.227 D/AndroidRuntime( 3911): Calling main entry com.android.commands.input.Input
+01-02 07:42:37.232 D/AndroidRuntime( 3911): Shutting down VM
+01-02 07:42:38.289 D/AndroidRuntime( 3921): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:38.318 D/AndroidRuntime( 3921): Calling main entry com.android.commands.input.Input
+01-02 07:42:38.334 D/AndroidRuntime( 3921): Shutting down VM
+01-02 07:42:38.407 D/AndroidRuntime( 3931): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:38.435 D/AndroidRuntime( 3931): Calling main entry com.android.commands.input.Input
+01-02 07:42:39.191 D/AndroidRuntime( 3931): Shutting down VM
+01-02 07:42:39.270 D/AndroidRuntime( 3942): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:39.298 D/AndroidRuntime( 3942): Calling main entry com.android.commands.input.Input
+01-02 07:42:39.879 D/AndroidRuntime( 3942): Shutting down VM
+01-02 07:42:39.971 D/AndroidRuntime( 3953): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:40.003 D/AndroidRuntime( 3953): Calling main entry com.android.commands.input.Input
+01-02 07:42:40.069 I/chromium( 3090): [INFO:CONSOLE(0)] "The deviceorientation event is deprecated on insecure origins, and support will be removed in the future. You should consider switching your application to a secure origin, such as HTTPS. See https://goo.gl/rStTGz for more details.", source:  (0)
+01-02 07:42:40.241 D/AndroidRuntime( 3953): Shutting down VM
+01-02 07:42:43.348 D/AndroidRuntime( 3999): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:43.381 D/AndroidRuntime( 3999): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:44.401 D/AndroidRuntime( 3999): Shutting down VM
+01-02 07:42:44.527 D/AndroidRuntime( 4022): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:44.557 D/AndroidRuntime( 4022): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:45.572 D/AndroidRuntime( 4022): Shutting down VM
+01-02 07:42:45.669 D/AndroidRuntime( 4038): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:45.698 D/AndroidRuntime( 4038): Calling main entry com.android.commands.input.Input
+01-02 07:42:45.701 D/AndroidRuntime( 4038): Shutting down VM
+01-02 07:42:45.719 I/ActivityManager( 1943): START u0 {cmp=com.zoomplay.app/.ShareActivity (has extras)} from uid 10067
+01-02 07:42:45.802 D/AndroidRuntime( 4050): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:45.862 D/AndroidRuntime( 4050): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:45.957 I/ActivityManager( 1943): Displayed com.zoomplay.app/.ShareActivity: +210ms
+01-02 07:42:46.964 I/AccessibilityNodeInfoDumper( 4050): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3ab12; boundsInParent: Rect(0, 0 - 992, 0); boundsInScreen: Rect(44, 2101 - 1036, 2101); packageName: com.zoomplay.app; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+01-02 07:42:46.967 D/AndroidRuntime( 4050): Shutting down VM
+01-02 07:42:51.079 D/AndroidRuntime( 4078): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:51.108 D/AndroidRuntime( 4078): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:52.123 D/AndroidRuntime( 4078): Shutting down VM
+01-02 07:42:54.429 D/AndroidRuntime( 4099): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:54.463 D/AndroidRuntime( 4099): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:42:55.478 D/AndroidRuntime( 4099): Shutting down VM
+01-02 07:42:55.584 D/AndroidRuntime( 4114): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:55.613 D/AndroidRuntime( 4114): Calling main entry com.android.commands.input.Input
+01-02 07:42:55.616 D/AndroidRuntime( 4114): Shutting down VM
+01-02 07:42:55.632 I/ActivityManager( 1943): Killing 2834:com.android.calendar/u0a47 (adj 906): empty #17
+01-02 07:42:55.738 D/AndroidRuntime( 4124): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:55.834 D/AndroidRuntime( 4124): Calling main entry com.android.commands.content.Content
+01-02 07:42:55.836 D/ActivityManager( 1943): Raise procstate to external provider: ProcessRecord{c2dc3f0 2533:android.process.media/u0a9}
+01-02 07:42:55.848 D/AndroidRuntime( 4124): Shutting down VM
+01-02 07:42:55.836 D/ActivityManager( 1943): Raise procstate to external provider: ProcessRecord{c2dc3f0 2533:android.process.media/u0a9}
+01-02 07:42:57.648 W/NotificationService( 1943): Toast already killed. pkg=com.zoomplay.app callback=android.app.ITransientNotification$Stub$Proxy@776ef38
+01-02 07:42:59.935 D/AndroidRuntime( 4152): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:42:59.965 D/AndroidRuntime( 4152): Calling main entry com.android.commands.content.Content
+01-02 07:42:59.966 D/ActivityManager( 1943): Raise procstate to external provider: ProcessRecord{c2dc3f0 2533:android.process.media/u0a9}
+01-02 07:42:59.970 D/AndroidRuntime( 4152): Shutting down VM
+01-02 07:43:00.086 D/AndroidRuntime( 4169): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:00.118 D/AndroidRuntime( 4169): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:43:01.138 D/AndroidRuntime( 4169): Shutting down VM
+01-02 07:43:01.230 D/AndroidRuntime( 4184): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:01.259 D/AndroidRuntime( 4184): Calling main entry com.android.commands.input.Input
+01-02 07:43:01.262 D/AndroidRuntime( 4184): Shutting down VM
+01-02 07:43:01.276 I/ActivityManager( 1943): START u0 {flg=0x20000 cmp=com.zoomplay.app/.MainActivity (has extras)} from uid 10067
+01-02 07:43:01.398 D/MediaSessionService( 1943): Media button session is changed to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+01-02 07:43:06.462 D/AndroidRuntime( 4202): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:06.491 D/AndroidRuntime( 4202): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:43:07.510 D/AndroidRuntime( 4202): Shutting down VM
+01-02 07:43:07.625 D/AndroidRuntime( 4222): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:07.654 D/AndroidRuntime( 4222): Calling main entry com.android.commands.input.Input
+01-02 07:43:07.656 I/ActivityManager( 1943): START u0 {flg=0x20000 cmp=com.zoomplay.app/.BrowserActivity (has extras)} from uid 10067
+01-02 07:43:07.658 D/AndroidRuntime( 4222): Shutting down VM
+01-02 07:43:10.731 D/AndroidRuntime( 4236): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:10.760 D/AndroidRuntime( 4236): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:43:11.776 D/AndroidRuntime( 4236): Shutting down VM
+01-02 07:43:14.052 D/AndroidRuntime( 4262): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:14.080 D/AndroidRuntime( 4262): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:43:15.097 D/AndroidRuntime( 4262): Shutting down VM
+01-02 07:43:15.189 D/AndroidRuntime( 4278): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:15.217 D/AndroidRuntime( 4278): Calling main entry com.android.commands.input.Input
+01-02 07:43:15.221 D/AndroidRuntime( 4278): Shutting down VM
+01-02 07:43:16.277 D/AndroidRuntime( 4288): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:16.305 D/AndroidRuntime( 4288): Calling main entry com.android.commands.input.Input
+01-02 07:43:16.319 D/AndroidRuntime( 4288): Shutting down VM
+01-02 07:43:16.389 D/AndroidRuntime( 4298): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:16.416 D/AndroidRuntime( 4298): Calling main entry com.android.commands.input.Input
+01-02 07:43:17.271 D/AndroidRuntime( 4298): Shutting down VM
+01-02 07:43:17.339 D/AndroidRuntime( 4310): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:17.368 D/AndroidRuntime( 4310): Calling main entry com.android.commands.input.Input
+01-02 07:43:18.218 D/AndroidRuntime( 4310): Shutting down VM
+01-02 07:43:18.318 D/AndroidRuntime( 4320): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:18.347 D/AndroidRuntime( 4320): Calling main entry com.android.commands.input.Input
+01-02 07:43:18.477 D/AndroidRuntime( 4320): Shutting down VM
+01-02 07:43:18.631 I/chromium( 3090): [INFO:CONSOLE(0)] "Unrecognized Content-Security-Policy directive 'require-trusted-types-for'.
+01-02 07:43:18.631 I/chromium( 3090): ", source: https://m.youtube.com/watch?v=jNQXAC9IVRw (0)
+01-02 07:43:18.633 I/chromium( 3090): [INFO:CONSOLE(1)] "The key "" is not recognized and ignored.", source: https://m.youtube.com/watch?v=jNQXAC9IVRw (1)
+01-02 07:43:19.369 I/chromium( 3090): [INFO:CONSOLE(10575)] "[Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/-5662217793899894254' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.
+01-02 07:43:19.369 I/chromium( 3090): [INFO:CONSOLE(10575)] "[Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/-5662217793899894254' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.
+01-02 07:43:19.460 I/om.zoomplay.ap( 3090): NativeAlloc concurrent copying GC freed 3386(209KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3MB/7MB, paused 17.305ms total 41.382ms
+01-02 07:43:19.709 I/chromium( 3090): [INFO:CONSOLE(0)] "Refused to display 'https://accounts.google.com/v3/signin/identifier?continue=https://m.youtube.com/signin?action_handle_signin%3Dtrue%26app%3Dm%26hl%3Den%26next%3D%252Fsignin_passive%26feature%3Dmobile_passive%26noapp%3D1&hl=en&ltmpl=mobile&passive=true&service=youtube&uilel=3&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-720569428:1798875799837082' in a frame because it set 'X-Frame-Options' to 'deny'.", source: https://m.youtube.com/watch?v=jNQXAC9IVRw (0)
+01-02 07:43:19.743 I/chromium( 3090): [INFO:CONSOLE(0)] "Unrecognized Content-Security-Policy directive 'require-trusted-types-for'.
+01-02 07:43:19.743 I/chromium( 3090): ", source: data:, (0)
+01-02 07:43:20.215 I/chromium( 3090): [INFO:CONSOLE(2203)] "[Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/-5662217793899894254' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.g
+01-02 07:43:20.216 I/chromium( 3090): [INFO:CONSOLE(3924)] "[Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/-5662217793899894254' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.g
+01-02 07:43:20.588 E/chromium( 3090): [ERROR:web_contents_delegate.cc(179)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+01-02 07:43:20.588 E/chromium( 3090): [ERROR:web_contents_delegate.cc(179)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+01-02 07:43:20.621 I/chromium( 3090): [INFO:CONSOLE(0)] "[Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/-5662217793899894254' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.goog
+01-02 07:43:20.640 I/chromium( 3090): [INFO:CONSOLE(0)] "[Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/-5662217793899894254' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.goog
+01-02 07:43:20.822 E/chromium( 3090): [ERROR:context_group.cc(137)] ContextResult::kFatalFailure: WebGL1 blacklisted
+01-02 07:43:20.823 E/chromium( 3090): [ERROR:context_group.cc(137)] ContextResult::kFatalFailure: WebGL1 blacklisted
+01-02 07:43:21.028 I/chromium( 3090): [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://m.youtube.com/watch?v=jNQXAC9IVRw&pp=0gcJCWcCo7VqN5tD (0)
+01-02 07:43:21.158 I/chromium( 3090): [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://m.youtube.com/watch?v=jNQXAC9IVRw&pp=0gcJCWcCo7VqN5tD (0)
+01-02 07:43:22.985 I/chromium( 3090): [INFO:CONSOLE(0)] "The resource https://rr3---sn-ojvgq5-51.googlevideo.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it Please make sure it has an appropriate `as` value and it is preloaded intentionally.", source: https://m.youtube.com/watch?v=jNQXAC9IVRw&pp=0gcJCWcCo7VqN5tD (0)
+01-02 07:43:22.986 I/chromium( 3090): [INFO:CONSOLE(0)] "The resource https://i.ytimg.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it Please make sure it has an appropriate `as` value and it is preloaded intentionally.", source: https://m.youtube.com/watch?v=jNQXAC9IVRw&pp=0gcJCWcCo7VqN5tD (0)
+01-02 07:43:22.986 I/chromium( 3090): [INFO:CONSOLE(0)] "The resource https://rr2---sn-2imern7r.c.youtube.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it Please make sure it has an appropriate `as` value and it is preloaded intentionally.", source: https://m.youtube.com/watch?v=jNQXAC9IVRw&pp=0gcJCWcCo7VqN5tD (0)
+01-02 07:43:33.441 D/AndroidRuntime( 4358): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:33.492 D/AndroidRuntime( 4358): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:43:36.392 D/AndroidRuntime( 4358): Shutting down VM
+01-02 07:43:36.576 D/AndroidRuntime( 4373): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:36.648 D/AndroidRuntime( 4373): Calling main entry com.android.commands.input.Input
+01-02 07:43:36.718 D/AndroidRuntime( 4373): Shutting down VM
+01-02 07:43:36.752 I/ActivityManager( 1943): START u0 {cmp=com.zoomplay.app/.ShareActivity (has extras)} from uid 10067
+01-02 07:43:37.031 I/chatty  ( 3090): uid=10067(com.zoomplay.app) RenderThread identical 1 line
+01-02 07:43:37.070 I/ActivityManager( 1943): Displayed com.zoomplay.app/.ShareActivity: +264ms
+01-02 07:43:37.509 I/om.zoomplay.ap( 3090): NativeAlloc concurrent copying GC freed 13(32KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 4MB/8MB, paused 9.850ms total 33.093ms
+01-02 07:43:38.586 I/om.zoomplay.ap( 3090): NativeAlloc concurrent copying GC freed 15(31KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 4MB/8MB, paused 15us total 112.297ms
+01-02 07:43:39.916 D/AndroidRuntime( 4398): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:39.984 D/AndroidRuntime( 4398): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:43:40.763 W/Zoomplay( 3090): 	at com.zoomplay.app.Engine.info(Engine.kt:83)
+01-02 07:43:40.763 W/Zoomplay( 3090): 	at com.zoomplay.app.ShareActivity.analyse$lambda$14(ShareActivity.kt:100)
+01-02 07:43:40.763 W/Zoomplay( 3090): 	at com.zoomplay.app.ShareActivity.$r8$lambda$iJMJ9lSY8xde1VMMrp8DN6BmxtI(Unknown Source:0)
+01-02 07:43:40.763 W/Zoomplay( 3090): 	at com.zoomplay.app.ShareActivity$$ExternalSyntheticLambda4.run(D8$$SyntheticClass:0)
+01-02 07:43:41.221 I/AccessibilityNodeInfoDumper( 4398): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@54845; boundsInParent: Rect(0, 0 - 992, 0); boundsInScreen: Rect(44, 2101 - 1036, 2101); packageName: com.zoomplay.app; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+01-02 07:43:41.229 D/AndroidRuntime( 4398): Shutting down VM
+01-02 07:43:41.528 D/AndroidRuntime( 4422): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:41.534 I/om.zoomplay.ap( 3090): NativeAlloc concurrent copying GC freed 472(308KB) AllocSpace objects, 5(3MB) LOS objects, 49% free, 5MB/10MB, paused 34us total 105.203ms
+01-02 07:43:41.629 D/AndroidRuntime( 4422): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:43:41.723 I/chatty  ( 3090): uid=10067(com.zoomplay.app) RenderThread identical 1 line
+01-02 07:43:42.883 I/AccessibilityNodeInfoDumper( 4422): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5484e; boundsInParent: Rect(0, 0 - 992, 0); boundsInScreen: Rect(44, 1919 - 1036, 1919); packageName: com.zoomplay.app; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+01-02 07:43:42.893 D/AndroidRuntime( 4422): Shutting down VM
+01-02 07:43:44.771 D/AndroidRuntime( 4441): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:44.843 D/AndroidRuntime( 4441): Calling main entry com.android.commands.input.Input
+01-02 07:43:44.953 D/AndroidRuntime( 4441): Shutting down VM
+01-02 07:43:45.999 I/om.zoomplay.ap( 3090): NativeAlloc concurrent copying GC freed 13(32KB) AllocSpace objects, 0(0B) LOS objects, 50% free, 3MB/7MB, paused 6.639ms total 27.019ms
+01-02 07:43:46.781 W/ActivityManager( 1943): Launch timeout has expired, giving up wake lock!
+01-02 07:43:47.163 D/AndroidRuntime( 4453): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:47.245 D/AndroidRuntime( 4453): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:43:49.543 D/AndroidRuntime( 4453): Shutting down VM
+01-02 07:43:49.771 D/AndroidRuntime( 4468): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:49.834 D/AndroidRuntime( 4468): Calling main entry com.android.commands.input.Input
+01-02 07:43:49.912 D/AndroidRuntime( 4468): Shutting down VM
+01-02 07:43:50.349 I/chromium( 3090): [INFO:CONSOLE(0)] "[Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/-5662217793899894254' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.goog
+01-02 07:43:51.065 D/AndroidRuntime( 4478): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:51.178 D/AndroidRuntime( 4478): Calling main entry com.android.commands.input.Input
+01-02 07:43:51.340 D/AndroidRuntime( 4478): Shutting down VM
+01-02 07:43:51.509 D/AndroidRuntime( 4488): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:43:51.590 D/AndroidRuntime( 4488): Calling main entry com.android.commands.input.Input
+01-02 07:44:15.524 D/AndroidRuntime( 4488): Shutting down VM
+01-02 07:44:15.650 D/AndroidRuntime( 4499): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:15.737 D/AndroidRuntime( 4499): Calling main entry com.android.commands.input.Input
+01-02 07:44:21.907 D/AndroidRuntime( 4499): Shutting down VM
+01-02 07:44:22.038 D/AndroidRuntime( 4511): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:22.104 D/AndroidRuntime( 4511): Calling main entry com.android.commands.input.Input
+01-02 07:44:22.453 D/AndroidRuntime( 4511): Shutting down VM
+01-02 07:44:22.682 I/chromium( 3090): [INFO:CONSOLE(0)] "[Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/-5662217793899894254' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.goog
+01-02 07:44:22.799 I/chromium( 3090): [INFO:CONSOLE(77)] "Uncaught SyntaxError: Unexpected token .", source: https://www.dailymotion.com/video/x8m8jyn (77)
+01-02 07:44:22.799 I/chromium( 3090): [INFO:CONSOLE(83)] "<link rel=preload> must have a valid `as` value", source: https://www.dailymotion.com/video/x8m8jyn (83)
+01-02 07:44:22.830 I/chromium( 3090): [INFO:CONSOLE(37)] "Uncaught TypeError: Object.fromEntries is not a function", source: https://www.dailymotion.com/video/x8m8jyn (37)
+01-02 07:44:23.097 I/chromium( 3090): [INFO:CONSOLE(7)] "Uncaught SyntaxError: Unexpected token .", source: https://geo.dailymotion.com/player/xtv3w.js?GK_PV5_METADATA_PRELOAD=1 (7)
+01-02 07:44:23.212 I/chromium( 3090): [INFO:CONSOLE(1)] "Messaging without detection successfully executed.", source: https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js (1)
+01-02 07:44:23.213 I/chromium( 3090): [INFO:CONSOLE(1)] "interaction complete", source: https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js (1)
+01-02 07:44:36.741 D/AndroidRuntime( 4538): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:36.774 D/AndroidRuntime( 4538): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:44:37.799 D/AndroidRuntime( 4538): Shutting down VM
+01-02 07:44:37.890 D/AndroidRuntime( 4554): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:37.920 D/AndroidRuntime( 4554): Calling main entry com.android.commands.input.Input
+01-02 07:44:37.923 D/AndroidRuntime( 4554): Shutting down VM
+01-02 07:44:37.932 I/ActivityManager( 1943): START u0 {cmp=com.zoomplay.app/.ShareActivity (has extras)} from uid 10067
+01-02 07:44:38.112 I/ActivityManager( 1943): Displayed com.zoomplay.app/.ShareActivity: +151ms
+01-02 07:44:39.737 W/Zoomplay( 3090): 	at com.zoomplay.app.Engine.info(Engine.kt:83)
+01-02 07:44:39.737 W/Zoomplay( 3090): 	at com.zoomplay.app.ShareActivity.analyse$lambda$14(ShareActivity.kt:100)
+01-02 07:44:39.737 W/Zoomplay( 3090): 	at com.zoomplay.app.ShareActivity.$r8$lambda$iJMJ9lSY8xde1VMMrp8DN6BmxtI(Unknown Source:0)
+01-02 07:44:39.737 W/Zoomplay( 3090): 	at com.zoomplay.app.ShareActivity$$ExternalSyntheticLambda4.run(D8$$SyntheticClass:0)
+01-02 07:44:40.993 D/AndroidRuntime( 4581): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:41.024 D/AndroidRuntime( 4581): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:44:42.036 I/AccessibilityNodeInfoDumper( 4581): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@59736; boundsInParent: Rect(0, 0 - 992, 0); boundsInScreen: Rect(44, 1919 - 1036, 1919); packageName: com.zoomplay.app; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+01-02 07:44:42.044 D/AndroidRuntime( 4581): Shutting down VM
+01-02 07:44:42.149 D/AndroidRuntime( 4598): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:42.179 D/AndroidRuntime( 4598): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:44:43.190 I/AccessibilityNodeInfoDumper( 4598): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5973f; boundsInParent: Rect(0, 0 - 992, 0); boundsInScreen: Rect(44, 1919 - 1036, 1919); packageName: com.zoomplay.app; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+01-02 07:44:43.195 D/AndroidRuntime( 4598): Shutting down VM
+01-02 07:44:44.461 D/AndroidRuntime( 4617): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:44.489 D/AndroidRuntime( 4617): Calling main entry com.android.commands.input.Input
+01-02 07:44:44.494 D/AndroidRuntime( 4617): Shutting down VM
+01-02 07:44:46.580 D/AndroidRuntime( 4629): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:46.609 D/AndroidRuntime( 4629): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:44:47.635 D/AndroidRuntime( 4629): Shutting down VM
+01-02 07:44:47.726 D/AndroidRuntime( 4644): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:47.755 D/AndroidRuntime( 4644): Calling main entry com.android.commands.input.Input
+01-02 07:44:47.760 D/AndroidRuntime( 4644): Shutting down VM
+01-02 07:44:48.816 D/AndroidRuntime( 4654): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:48.845 D/AndroidRuntime( 4654): Calling main entry com.android.commands.input.Input
+01-02 07:44:48.853 D/AndroidRuntime( 4654): Shutting down VM
+01-02 07:44:48.932 D/AndroidRuntime( 4664): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:48.961 D/AndroidRuntime( 4664): Calling main entry com.android.commands.input.Input
+01-02 07:44:50.266 D/AndroidRuntime( 4664): Shutting down VM
+01-02 07:44:50.340 D/AndroidRuntime( 4674): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:50.369 D/AndroidRuntime( 4674): Calling main entry com.android.commands.input.Input
+01-02 07:44:52.271 D/AndroidRuntime( 4674): Shutting down VM
+01-02 07:44:52.354 D/AndroidRuntime( 4684): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:44:52.385 D/AndroidRuntime( 4684): Calling main entry com.android.commands.input.Input
+01-02 07:44:52.491 D/AndroidRuntime( 4684): Shutting down VM
+01-02 07:44:52.839 I/chromium( 3090): [INFO:CONSOLE(0)] "The Content-Security-Policy directive 'report-to' is implemented behind a flag which is currently disabled.
+01-02 07:44:52.839 I/chromium( 3090): ", source: https://www.tiktok.com/@leenabhushan/video/6748451240264420610 (0)
+01-02 07:44:52.839 I/chromium( 3090): [INFO:CONSOLE(0)] "The source list for Content Security Policy directive 'script-src' contains an invalid source: ''inline-speculation-rules''. It will be ignored.", source: https://www.tiktok.com/@leenabhushan/video/6748451240264420610 (0)
+01-02 07:44:52.839 I/chromium( 3090): [INFO:CONSOLE(0)] "The source list for Content Security Policy directive 'script-src' contains an invalid source: ''wasm-unsafe-eval''. It will be ignored.", source: https://www.tiktok.com/@leenabhushan/video/6748451240264420610 (0)
+01-02 07:44:53.213 I/chromium( 3090): [INFO:CONSOLE(2)] "Uncaught SyntaxError: Unexpected token ?", source: https://lf16-tiktok-web.tiktokcdn-us.com/obj/tiktok-web-tx/tiktok/webapp/main/react-18/webapp-sharing/static/js/preload.98fa74ed.js (2)
+01-02 07:44:53.213 I/chromium( 3090): [INFO:CONSOLE(1)] "Uncaught SyntaxError: Unexpected token .", source: https://lf16-tiktok-web.tiktokcdn-us.com/obj/tiktok-web-tx/tiktok/webapp/main/react-18/webapp-sharing/static/js/slardar.37618b0c.js (1)
+01-02 07:44:53.213 I/chromium( 3090): [INFO:CONSOLE(1)] "Uncaught SyntaxError: Unexpected token ?", source: https://lf16-tiktok-web.tiktokcdn-us.com/obj/tiktok-web-tx/tiktok/webapp/main/react-18/webapp-sharing/static/js/biz.shared.init.810ceb9d.js (1)
+01-02 07:44:53.260 I/chromium( 3090): [INFO:CONSOLE(1)] "Uncaught SyntaxError: Unexpected token ?", source: https://lf16-tiktok-web.tiktokcdn-us.com/obj/tiktok-web-tx/tiktok/webapp/main/react-18/webapp-sharing/static/js/biz.common.lib.62bc88fc.js (1)
+01-02 07:44:53.298 I/chromium( 3090): [INFO:CONSOLE(1)] "Uncaught SyntaxError: Unexpected token ?", source: https://lf16-tiktok-web.tiktokcdn-us.com/obj/tiktok-web-tx/tiktok/webapp/main/react-18/webapp-sharing/static/js/webapp-sharing.a6bb3409.js (1)
+01-02 07:44:53.298 I/chromium( 3090): [INFO:CONSOLE(2)] "Uncaught SyntaxError: Unexpected token .", source: https://lf16-tiktok-web.tiktokcdn-us.com/obj/tiktok-web-tx/tiktok_privacy_protection_framework/loader/2.0.0.325/index.js (2)
+01-02 07:44:53.298 I/chromium( 3090): [INFO:CONSOLE(2)] "Uncaught SyntaxError: Unexpected token .", source: https://lf16-tiktok-web.tiktokcdn-us.com/obj/tiktok-web-tx/tiktok_privacy_protection_framework/loader/2.0.0.325/index.js (2)
+01-02 07:45:07.120 D/AndroidRuntime( 4704): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:07.191 D/AndroidRuntime( 4704): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:45:08.486 D/AndroidRuntime( 4704): Shutting down VM
+01-02 07:45:08.662 D/AndroidRuntime( 4720): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:08.723 D/AndroidRuntime( 4720): Calling main entry com.android.commands.input.Input
+01-02 07:45:08.776 D/AndroidRuntime( 4720): Shutting down VM
+01-02 07:45:08.815 I/ActivityManager( 1943): START u0 {cmp=com.zoomplay.app/.ShareActivity (has extras)} from uid 10067
+01-02 07:45:09.125 I/ActivityManager( 1943): Displayed com.zoomplay.app/.ShareActivity: +244ms
+01-02 07:45:11.912 D/AndroidRuntime( 4746): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:11.984 D/AndroidRuntime( 4746): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:45:12.398 W/Zoomplay( 3090): 	at com.zoomplay.app.Engine.info(Engine.kt:83)
+01-02 07:45:12.398 W/Zoomplay( 3090): 	at com.zoomplay.app.ShareActivity.analyse$lambda$14(ShareActivity.kt:100)
+01-02 07:45:12.398 W/Zoomplay( 3090): 	at com.zoomplay.app.ShareActivity.$r8$lambda$iJMJ9lSY8xde1VMMrp8DN6BmxtI(Unknown Source:0)
+01-02 07:45:12.398 W/Zoomplay( 3090): 	at com.zoomplay.app.ShareActivity$$ExternalSyntheticLambda4.run(D8$$SyntheticClass:0)
+01-02 07:45:13.061 I/chatty  ( 3090): uid=10067(com.zoomplay.app) RenderThread identical 2 lines
+01-02 07:45:14.212 I/AccessibilityNodeInfoDumper( 4746): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5e631; boundsInParent: Rect(0, 0 - 992, 0); boundsInScreen: Rect(44, 1919 - 1036, 1919); packageName: com.zoomplay.app; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+01-02 07:45:14.222 D/AndroidRuntime( 4746): Shutting down VM
+01-02 07:45:14.478 D/AndroidRuntime( 4764): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:14.519 D/AndroidRuntime( 4764): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:45:15.715 I/AccessibilityNodeInfoDumper( 4764): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5e63a; boundsInParent: Rect(0, 0 - 992, 0); boundsInScreen: Rect(44, 1919 - 1036, 1919); packageName: com.zoomplay.app; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+01-02 07:45:15.718 D/AndroidRuntime( 4764): Shutting down VM
+01-02 07:45:17.456 D/AndroidRuntime( 4783): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:17.518 D/AndroidRuntime( 4783): Calling main entry com.android.commands.input.Input
+01-02 07:45:17.729 D/AndroidRuntime( 4783): Shutting down VM
+01-02 07:45:19.895 D/AndroidRuntime( 4795): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:19.960 D/AndroidRuntime( 4795): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:45:21.165 D/AndroidRuntime( 4795): Shutting down VM
+01-02 07:45:21.345 D/AndroidRuntime( 4811): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:21.421 D/AndroidRuntime( 4811): Calling main entry com.android.commands.input.Input
+01-02 07:45:21.441 D/AndroidRuntime( 4811): Shutting down VM
+01-02 07:45:22.618 D/AndroidRuntime( 4821): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:22.707 D/AndroidRuntime( 4821): Calling main entry com.android.commands.input.Input
+01-02 07:45:22.814 D/AndroidRuntime( 4821): Shutting down VM
+01-02 07:45:22.939 D/AndroidRuntime( 4831): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:23.022 D/AndroidRuntime( 4831): Calling main entry com.android.commands.input.Input
+01-02 07:45:42.918 I/om.zoomplay.ap( 3090): NativeAlloc concurrent copying GC freed 42(32KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3MB/7MB, paused 15us total 100.078ms
+01-02 07:45:46.822 D/AndroidRuntime( 4831): Shutting down VM
+01-02 07:45:46.978 D/AndroidRuntime( 4843): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:47.028 D/AndroidRuntime( 4843): Calling main entry com.android.commands.input.Input
+01-02 07:45:53.494 I/om.zoomplay.ap( 3090): NativeAlloc concurrent copying GC freed 101(32KB) AllocSpace objects, 0(0B) LOS objects, 50% free, 3MB/7MB, paused 6.627ms total 26.561ms
+01-02 07:45:56.871 D/AndroidRuntime( 4843): Shutting down VM
+01-02 07:45:56.985 D/AndroidRuntime( 4853): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:45:57.044 D/AndroidRuntime( 4853): Calling main entry com.android.commands.input.Input
+01-02 07:45:57.403 D/AndroidRuntime( 4853): Shutting down VM
+01-02 07:45:58.613 I/chromium( 3090): [INFO:CONSOLE(19)] "Preflight request for request with keepalive specified is currently not supported", source: https://m.facebook.com/unified/login_via/app/?next=https%3A%2F%2Fwww.facebook.com%2Fradiokicksfm%2Fvideos%2F3676516585958356%2F&wtsid=rdr_0qirhNmflsiQ9Qmin&refsrc=deprecated&lid=12rb6TOCeYuJbK40q&lva_id=f8e77bba-6f9e-435e-a3cd-20b9241d2594&bn=Y29tLmFuZHJvaWQuY2hyb21l&lvafg=0&lvaar=0&tade=Q7fLBQJC76LVU%2FAdWdgutWMtcVbnqDDtgPt1yZzoHUV%2F4HR4bPeK7BYUlZj8jL7K8mkgDTkqTGeeTKpQvfUiNoRRZVJHz7WpDRWSY2g31C1m8rKERuaphr8PWcsRD3ZIWMxGDYTWlg%3D%3D&lva_universal_aaid_exp=1 (19)
+01-02 07:45:58.816 I/chatty  ( 3090): uid=10067(com.zoomplay.app) identical 5 lines
+01-02 07:45:58.967 I/chromium( 3090): [INFO:CONSOLE(19)] "Preflight request for request with keepalive specified is currently not supported", source: https://m.facebook.com/unified/login_via/app/?next=https%3A%2F%2Fwww.facebook.com%2Fradiokicksfm%2Fvideos%2F3676516585958356%2F&wtsid=rdr_0qirhNmflsiQ9Qmin&refsrc=deprecated&lid=12rb6TOCeYuJbK40q&lva_id=f8e77bba-6f9e-435e-a3cd-20b9241d2594&bn=Y29tLmFuZHJvaWQuY2hyb21l&lvafg=0&lvaar=0&tade=Q7fLBQJC76LVU%2FAdWdgutWMtcVbnqDDtgPt1yZzoHUV%2F4HR4bPeK7BYUlZj8jL7K8mkgDTkqTGeeTKpQvfUiNoRRZVJHz7WpDRWSY2g31C1m8rKERuaphr8PWcsRD3ZIWMxGDYTWlg%3D%3D&lva_universal_aaid_exp=1 (19)
+01-02 07:45:59.140 E/chromium( 3090): [ERROR:context_group.cc(137)] ContextResult::kFatalFailure: WebGL1 blacklisted
+01-02 07:45:59.142 E/chromium( 3090): [ERROR:context_group.cc(137)] ContextResult::kFatalFailure: WebGL1 blacklisted
+01-02 07:45:59.321 I/chromium( 3090): [INFO:CONSOLE(281)] "Uncaught ReferenceError: globalThis is not defined", source: https://www.googletagmanager.com/gtag/js?id=AW-1032622309 (281)
+01-02 07:45:59.325 I/chromium( 3090): [INFO:CONSOLE(74)] "Uncaught TypeError: Cannot read property 'getElementsByTagName' of undefined", source: https://z-m-static.xx.fbcdn.net/rsrc.php/v4iczx4/ys/l/en_US-j/boBqieBF0FG.js (74)
+01-02 07:45:59.326 I/chromium( 3090): [INFO:CONSOLE(19)] "Preflight request for request with keepalive specified is currently not supported", source: https://m.facebook.com/unified/login_via/app/?next=https%3A%2F%2Fwww.facebook.com%2Fradiokicksfm%2Fvideos%2F3676516585958356%2F&wtsid=rdr_0qirhNmflsiQ9Qmin&refsrc=deprecated&lid=12rb6TOCeYuJbK40q&lva_id=f8e77bba-6f9e-435e-a3cd-20b9241d2594&bn=Y29tLmFuZHJvaWQuY2hyb21l&lvafg=0&lvaar=0&tade=Q7fLBQJC76LVU%2FAdWdgutWMtcVbnqDDtgPt1yZzoHUV%2F4HR4bPeK7BYUlZj8jL7K8mkgDTkqTGeeTKpQvfUiNoRRZVJHz7WpDRWSY2g31C1m8rKERuaphr8PWcsRD3ZIWMxGDYTWlg%3D%3D&lva_universal_aaid_exp=1 (19)
+01-02 07:46:11.625 D/AndroidRuntime( 4881): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:46:11.655 D/AndroidRuntime( 4881): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:46:12.678 D/AndroidRuntime( 4881): Shutting down VM
+01-02 07:46:12.780 D/AndroidRuntime( 4899): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:46:12.810 D/AndroidRuntime( 4899): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:46:13.834 D/AndroidRuntime( 4899): Shutting down VM
+01-02 07:46:13.928 D/AndroidRuntime( 4914): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:46:13.956 D/AndroidRuntime( 4914): Calling main entry com.android.commands.input.Input
+01-02 07:46:13.960 D/AndroidRuntime( 4914): Shutting down VM
+01-02 07:46:15.030 D/AndroidRuntime( 4926): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:46:15.060 D/AndroidRuntime( 4926): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:46:16.073 D/AndroidRuntime( 4926): Shutting down VM
+01-02 07:46:16.173 D/AndroidRuntime( 4943): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:46:16.203 D/AndroidRuntime( 4943): Calling main entry com.android.commands.input.Input
+01-02 07:46:16.206 D/AndroidRuntime( 4943): Shutting down VM
+01-02 07:46:16.276 I/chromium( 3090): [INFO:CONSOLE(19)] "Preflight request for request with keepalive specified is currently not supported", source: https://m.facebook.com/unified/login_via/app/?next=https%3A%2F%2Fwww.facebook.com%2Fradiokicksfm%2Fvideos%2F3676516585958356%2F&wtsid=rdr_0qirhNmflsiQ9Qmin&refsrc=deprecated&lid=12rb6TOCeYuJbK40q&lva_id=f8e77bba-6f9e-435e-a3cd-20b9241d2594&bn=Y29tLmFuZHJvaWQuY2hyb21l&lvafg=0&lvaar=0&tade=Q7fLBQJC76LVU%2FAdWdgutWMtcVbnqDDtgPt1yZzoHUV%2F4HR4bPeK7BYUlZj8jL7K8mkgDTkqTGeeTKpQvfUiNoRRZVJHz7WpDRWSY2g31C1m8rKERuaphr8PWcsRD3ZIWMxGDYTWlg%3D%3D&lva_universal_aaid_exp=1 (19)
+01-02 07:46:16.289 W/chromium( 3090): [WARNING:spdy_session.cc(2940)] Received WINDOW_UPDATE for invalid stream 15
+01-02 07:46:20.419 D/AndroidRuntime( 4961): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:46:20.449 D/AndroidRuntime( 4961): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:46:21.463 D/AndroidRuntime( 4961): Shutting down VM
+01-02 07:46:21.560 D/AndroidRuntime( 4976): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:46:21.590 D/AndroidRuntime( 4976): Calling main entry com.android.commands.input.Input
+01-02 07:46:21.594 D/AndroidRuntime( 4976): Shutting down VM
+01-02 07:46:21.738 D/MediaSessionService( 1943): Media button session is changed to com.zoomplay.app/androidx.media3.session.id. (userId=0)
+01-02 07:46:21.799 W/SurfaceFlinger( 1897): Attempting to set client state on removed layer: Surface(name=AppWindowToken{6d14efe token=Token{a1cfab9 ActivityRecord{1bf6480 u0 com.zoomplay.app/.BrowserActivity t6}}})/@0x73292d1 - animation-leash#0
+01-02 07:46:21.799 W/SurfaceFlinger( 1897): Attempting to set client state on removed layer: Surface(name=AppWindowToken{e579e2e token=Token{67b48a9 ActivityRecord{6ef7430 u0 com.zoomplay.app/.MainActivity t6}}})/@0x6a04960 - animation-leash#0
+01-02 07:46:21.799 W/SurfaceFlinger( 1897): Attempting to destroy on removed layer: Surface(name=AppWindowToken{6d14efe token=Token{a1cfab9 ActivityRecord{1bf6480 u0 com.zoomplay.app/.BrowserActivity t6}}})/@0x73292d1 - animation-leash#0
+01-02 07:46:21.799 W/SurfaceFlinger( 1897): Attempting to destroy on removed layer: Surface(name=AppWindowToken{e579e2e token=Token{67b48a9 ActivityRecord{6ef7430 u0 com.zoomplay.app/.MainActivity t6}}})/@0x6a04960 - animation-leash#0
+01-02 07:46:21.846 I/ActivityManager( 1943): Killing 3264:com.android.webview:sandboxed_process0/u0a67i0 (adj 0): isolated not needed
+01-02 07:46:21.879 I/chatty  ( 3090): uid=10067(com.zoomplay.app) Chrome_InProcGp identical 1 line
+01-02 07:46:25.803 D/AndroidRuntime( 4994): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:46:25.834 D/AndroidRuntime( 4994): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 07:46:26.854 D/AndroidRuntime( 4994): Shutting down VM
+01-02 07:46:26.946 D/AndroidRuntime( 5009): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 07:46:26.974 D/AndroidRuntime( 5009): Calling main entry com.android.commands.input.Input
+01-02 07:46:26.979 D/AndroidRuntime( 5009): Shutting down VM
