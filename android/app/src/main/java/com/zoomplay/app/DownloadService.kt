@@ -150,15 +150,17 @@ class DownloadService : Service() {
     }
 
     private fun fetch(job: Job, dir: File, progress: (Int) -> Unit): File {
-        val c = PageMedia.connect(job.direct)
+        val c = open(job)
         try {
             if (c.responseCode !in 200..299) throw IllegalStateException("HTTP " + c.responseCode)
-            val type = (c.contentType ?: "").substringBefore(';').trim()
-            val ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(type) ?: if (job.kind == Job.PHOTO) "jpg" else "mp4"
-            val name = job.title.replace(Regex("[\\\\/:*?\"<>|\\n\\r]"), " ").trim()
-                .replace(Regex("\\.(jpe?g|png|webp|gif|mp4|m4a)$", RegexOption.IGNORE_CASE), "")
-                .take(80).ifEmpty { "Media" }
-            val out = File(dir, "$name.$ext")
+            val type = (c.contentType ?: "").substringBefore(';').trim().lowercase()
+            // une page d'erreur à la place du fichier
+            if (type.startsWith("text/")) throw IllegalStateException("Le site n'a pas envoyé le fichier")
+            val kind = when (job.kind) { Job.AUDIO -> WebMedia.AUDIO; Job.PHOTO -> WebMedia.IMAGE; else -> WebMedia.VIDEO }
+            val ext = WebMedia.extension(job.direct, kind)
+                ?: MimeTypeMap.getSingleton().getExtensionFromMimeType(type)?.takeIf { it != "bin" }
+                ?: when (job.kind) { Job.PHOTO -> "jpg"; Job.AUDIO -> "mp3"; else -> "mp4" }
+            val out = File(dir, Engine.fileName(job.title) + "." + ext)
             val total = c.contentLengthLong
             var got = 0L
             c.inputStream.use { input ->
@@ -180,12 +182,32 @@ class DownloadService : Service() {
         }
     }
 
+    /** Comme un navigateur : page d'origine et cookies du site, recalculés à chaque redirection. */
+    private fun open(job: Job): java.net.HttpURLConnection {
+        if (job.referer.isEmpty()) return PageMedia.connect(job.direct)
+        var url = job.direct
+        for (hop in 0 until 8) {
+            val c = PageMedia.connect(url)
+            c.instanceFollowRedirects = false
+            c.setRequestProperty("Referer", job.referer)
+            if (job.ua.isNotEmpty()) c.setRequestProperty("User-Agent", job.ua)
+            android.webkit.CookieManager.getInstance().getCookie(url)?.let { c.setRequestProperty("Cookie", it) }
+            val next = if (c.responseCode in 300..399) c.getHeaderField("Location") else null
+            if (next == null) return c
+            c.disconnect()
+            url = java.net.URL(java.net.URL(url), next).toString()
+        }
+        throw IllegalStateException("Trop de redirections")
+    }
+
     /** Copie le fichier dans la bibliothèque du téléphone : Music, Movies ou Pictures / Zoomplay. */
     private fun publish(file: File, kind: Int): Uri {
         val ext = file.extension.lowercase()
         val fallback = when (kind) { Job.AUDIO -> "audio/mp4"; Job.PHOTO -> "image/jpeg"; else -> "video/mp4" }
         var mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: fallback
-        if (kind == Job.AUDIO && ext == "m4a") mime = "audio/mp4"
+        // le téléphone refuse de ranger un son sous un type vidéo, et inversement
+        val family = fallback.substringBefore('/') + "/"
+        if (!mime.startsWith(family)) mime = fallback
         val root = when (kind) { Job.AUDIO -> Environment.DIRECTORY_MUSIC; Job.PHOTO -> Environment.DIRECTORY_PICTURES; else -> Environment.DIRECTORY_MOVIES }
         val collection = when (kind) {
             Job.AUDIO -> MediaStore.Audio.Media.EXTERNAL_CONTENT_URI

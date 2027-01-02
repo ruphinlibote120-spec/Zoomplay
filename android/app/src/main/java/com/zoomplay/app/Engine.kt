@@ -70,23 +70,27 @@ object Engine {
         }
     }
 
-    private fun request(url: String) = YoutubeDLRequest(url).apply {
+    private fun request(url: String, referer: String = "", ua: String = "") = YoutubeDLRequest(url).apply {
+        if (referer.isNotEmpty()) addOption("--referer", referer)
+        if (ua.isNotEmpty()) addOption("--user-agent", ua)
         addOption("--no-playlist")
         addOption("--socket-timeout", 25)
         addOption("--retries", 3)
     }
 
-    fun info(ctx: Context, url: String): VideoInfo {
+    fun info(ctx: Context, url: String, referer: String = "", ua: String = ""): VideoInfo {
         init(ctx)
-        return YoutubeDL.getInstance().getInfo(request(url))
+        return YoutubeDL.getInstance().getInfo(request(url, referer, ua))
     }
 
     /** Télécharge dans [dir] et rend le fichier obtenu. */
     fun download(ctx: Context, job: Job, dir: File, onProgress: (Int) -> Unit): File {
         init(ctx)
-        val r = request(job.url)
+        val r = request(job.url, job.referer, job.ua)
         r.addOption("--no-mtime")
-        r.addOption("-o", dir.absolutePath + "/%(title).100B.%(ext)s")
+        // média repéré par le navigateur : son adresse ne dit rien, on garde le titre de la page
+        val name = if (job.referer.isEmpty()) "%(title).100B" else fileName(job.title).replace("%", "%%")
+        r.addOption("-o", dir.absolutePath + "/$name.%(ext)s")
         if (job.kind == Job.AUDIO) {
             r.addOption("-f", "ba/b")
             r.addOption("-x")
@@ -104,6 +108,11 @@ object Engine {
             ?.maxByOrNull { it.length() }
             ?: throw IllegalStateException("Aucun fichier reçu")
     }
+
+    /** Un titre utilisable comme nom de fichier. */
+    fun fileName(title: String): String = title.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), " ")
+        .replace(Regex("\\.(jpe?g|png|webp|gif|mp4|m4a|mp3)$", RegexOption.IGNORE_CASE), "")
+        .trim().trimStart('.').take(60).trim().ifEmpty { "Media" }
 
     fun cancel(id: String) {
         try { YoutubeDL.getInstance().destroyProcessById(id) } catch (e: Exception) {}

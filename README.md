@@ -7,6 +7,7 @@ Lecteur de musique mobile : il lit les fichiers audio de ton téléphone.
 Quatre onglets : Musique, Vidéos, Télécharger, Réglages.
 
 - **Vidéos** : bibliothèque, reprise, lecteur à gestes (luminosité, volume, ±10 s), vitesse, sous-titres, image dans l'image, verrouillage, audio seul
+- **Navigateur** : onglet Télécharger, « Naviguer et télécharger ». Le bouton s'allume quand une vidéo ou un son est repéré sur la page. Pas de contenus protégés (DRM)
 - **Télécharger** : dans YouTube, TikTok, Snapchat, Facebook…, « Partager » puis Zoomplay, choix de la qualité. Contenus publics seulement, pour un usage personnel. Le moteur (yt-dlp) se met à jour tout seul
 - **Mise à jour** : quand une nouvelle version est publiée, un bouton « Mettre à jour » apparaît en haut de l'appli et l'installe par-dessus (à partir de la version qui contient ce bouton)
 - **Lecture** : file d'attente à réordonner, paroles (dans le MP3, fichier .lrc/.txt ou collées), fondu entre les chansons, minuteur jusqu'à 12 h ou à la fin du titre ; en vidéo, sous-titres ajoutés (.srt, .vtt, .ass), avance par glissement, zoom à deux doigts, saut réglable, répétition, son qui continue en quittant

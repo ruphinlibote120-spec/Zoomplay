@@ -58,6 +58,28 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_PAGE = "page"
+        const val EXTRA_FROM_BROWSER = "fromBrowser"
+
+        /** À augmenter avec chaque version qui apporte des nouveautés à montrer. */
+        private const val NEWS = 1
+        private const val NEWS_TEXT = "• Un navigateur dans Zoomplay : onglet Télécharger, « Naviguer et télécharger ».\n\n" +
+            "• Raccourcis YouTube, Facebook, TikTok, Instagram, Snapchat et autres.\n\n" +
+            "• Le bouton en bas à droite s’allume quand une vidéo ou un son est repéré : choix de la qualité ou audio seul.\n\n" +
+            "• Les téléchargements se lisent dans Zoomplay : Vidéos et Musique.\n\n" +
+            "Les contenus protégés ne se téléchargent pas. YouTube interdit le téléchargement dans ses conditions et peut le bloquer à tout moment."
+    }
+
+    /** Vient du navigateur : « retour » y ramène. */
+    private var fromBrowser = false
+
+    private fun showNews() {
+        if (store.prefs.getInt("news", 0) >= NEWS) return
+        MaterialAlertDialogBuilder(this, R.style.ZoomDialog)
+            .setTitle("Nouveautés de Zoomplay")
+            .setMessage(NEWS_TEXT)
+            .setPositiveButton("Compris", null)
+            .setOnDismissListener { store.prefs.edit().putInt("news", NEWS).apply() }
+            .show()
     }
 
     private lateinit var store: Store
@@ -249,6 +271,7 @@ class MainActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (page == 2 && fromBrowser) { fromBrowser = false; BrowserActivity.open(this@MainActivity); return }
                 if (page == 1 && videos.back()) return
                 if (page != 0) showPage(0)
                 else if (group != null) { group = null; refresh() }
@@ -266,6 +289,8 @@ class MainActivity : AppCompatActivity() {
         updateMicUi()
         showPage(savedInstanceState?.getInt("page") ?: intent.getIntExtra(EXTRA_PAGE, 0))
         if (savedInstanceState == null) handleViewIntent(intent)
+        // pas par-dessus un fichier ouvert depuis une autre application
+        if (savedInstanceState == null && intent?.action != Intent.ACTION_VIEW) showNews()
     }
 
     override fun onStart() {
@@ -1258,6 +1283,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        fromBrowser = intent.getBooleanExtra(EXTRA_FROM_BROWSER, false)
         if (intent.hasExtra(EXTRA_PAGE)) showPage(intent.getIntExtra(EXTRA_PAGE, 0))
         handleViewIntent(intent)
     }

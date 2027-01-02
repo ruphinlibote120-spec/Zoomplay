@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -22,6 +23,7 @@ class ShareActivity : AppCompatActivity() {
     private class Option(val label: String, val sub: String, val kind: Int, val height: Int = 0, val direct: String = "")
 
     private var url = ""
+    private var web: WebMedia? = null
     private var mediaName = "Média"
     private var options: List<Option> = emptyList()
 
@@ -58,7 +60,27 @@ class ShareActivity : AppCompatActivity() {
             return
         }
         url = found
-        analyse(retry = false)
+        web = WebMedia.pending?.takeIf { it.url == found }
+        WebMedia.pending = null
+        val m = web
+        if (m == null || m.kind == WebMedia.STREAM) analyse(retry = false) else direct(m)
+    }
+
+    /** Fichier repéré par le navigateur : rien à analyser. */
+    private fun direct(m: WebMedia) {
+        mediaName = Engine.fileName(m.title.ifBlank { Uri.parse(m.url).lastPathSegment ?: "Média" })
+        text(R.id.sTitle, mediaName)
+        text(R.id.sSub, Links.platform(m.referer.ifEmpty { m.url }))
+        findViewById<View>(R.id.sWait).visibility = View.GONE
+        val ext = WebMedia.extension(m.url, m.kind)?.uppercase() ?: ""
+        val file = "Fichier d'origine $ext".trim()
+        options = when (m.kind) {
+            WebMedia.AUDIO -> listOf(Option("Son", "$file · Ira dans Musique", Job.AUDIO, 0, m.url))
+            WebMedia.IMAGE -> listOf(Option("Image", file, Job.PHOTO, 0, m.url))
+            else -> listOf(Option("Vidéo", file, Job.VIDEO, 0, m.url), Option("Audio seul", "Ira dans Musique", Job.AUDIO))
+        }
+        text(R.id.sStatus, "Choisissez")
+        show(options)
     }
 
     private fun analyse(retry: Boolean) {
@@ -69,20 +91,21 @@ class ShareActivity : AppCompatActivity() {
         else "Analyse du lien… La première fois, cela peut prendre une minute.")
         findViewById<View>(R.id.sWait).visibility = View.VISIBLE
         val asked = url
+        val m = web
         Thread {
             Engine.update(applicationContext, force = retry)
             var info: VideoInfo? = null
             var error: Throwable? = null
             try {
-                info = Engine.info(applicationContext, asked)
+                info = Engine.info(applicationContext, asked, m?.referer ?: "", m?.ua ?: "")
             } catch (e: Throwable) {
                 error = e
                 android.util.Log.w("Zoomplay", "analyse $asked", e)
             }
             var list = info?.let { fromInfo(it) } ?: emptyList()
-            var name = info?.title ?: "Média $site"
+            var name = m?.title?.ifBlank { null } ?: info?.title ?: "Média $site"
             var thumb = info?.thumbnail
-            if (list.isEmpty()) {
+            if (list.isEmpty() && m == null) {
                 val page = PageMedia.find(asked)
                 if (page != null && !(page.video == null && Links.isVideo(asked))) {
                     name = page.title
@@ -198,7 +221,8 @@ class ShareActivity : AppCompatActivity() {
         val g = findViewById<RadioGroup>(R.id.sOptions)
         val n = g.findViewById<View>(g.checkedRadioButtonId)?.tag as? Int ?: return
         val o = options.getOrNull(n) ?: return
-        DownloadService.start(this, Job(System.currentTimeMillis().toString(), url, mediaName, o.kind, o.height, o.direct))
+        DownloadService.start(this, Job(System.currentTimeMillis().toString(), url, mediaName, o.kind, o.height, o.direct,
+            referer = web?.referer ?: "", ua = web?.ua ?: ""))
         Toast.makeText(this, "Téléchargement lancé", Toast.LENGTH_SHORT).show()
         finish()
     }

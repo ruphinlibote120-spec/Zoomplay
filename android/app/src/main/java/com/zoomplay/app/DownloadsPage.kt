@@ -32,6 +32,8 @@ class DownloadsPage(private val act: MainActivity, root: View) {
         list.layoutManager = LinearLayoutManager(act)
         list.adapter = adapter
         list.itemAnimator = null
+        root.findViewById<View>(R.id.dBrowser).setOnClickListener { BrowserActivity.open(act) }
+        Sites.tiles(act, root.findViewById(R.id.dSites)) { BrowserActivity.open(act, it) }
         root.findViewById<View>(R.id.dPaste).setOnClickListener {
             var t = link.text.toString()
             if (Links.first(t) == null) {
@@ -87,6 +89,10 @@ class DownloadsPage(private val act: MainActivity, root: View) {
             Job.DONE -> openDone(j)
             Job.FAILED -> {
                 Jobs.remove(act, j.id)
+                // média repéré par le navigateur : on redonne sa page d'origine
+                WebMedia.pending = if (j.referer.isEmpty()) null else WebMedia(j.url, WebMedia.kindOf(j.url)
+                    ?: when (j.kind) { Job.AUDIO -> WebMedia.AUDIO; Job.PHOTO -> WebMedia.IMAGE; else -> WebMedia.VIDEO },
+                    j.referer, j.ua, j.title)
                 act.startActivity(Intent(act, ShareActivity::class.java).putExtra(Intent.EXTRA_TEXT, j.url))
             }
             else -> DownloadService.cancel(act, j.id)

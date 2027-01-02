@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/zBg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingTop="6dp" android:paddingBottom="4dp">
+            <ImageButton android:id="@+id/bClose" android:layout_width="44dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Fermer le navigateur" android:src="@drawable/ic_close" android:tint="?attr/zText" />
+            <EditText android:id="@+id/bAddress" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:autofillHints="none" android:background="@drawable/bg_search" android:hint="Chercher ou taper une adresse" android:imeOptions="actionGo" android:importantForAutofill="no" android:inputType="textUri" android:maxLines="1" android:paddingStart="14dp" android:paddingEnd="14dp" android:selectAllOnFocus="true" android:textColor="?attr/zText" android:textColorHint="?attr/zMuted" android:textSize="14sp" />
+            <ImageButton android:id="@+id/bReload" android:layout_width="40dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Recharger la page" android:src="@drawable/ic_refresh" android:tint="?attr/zText" />
+            <FrameLayout android:layout_width="44dp" android:layout_height="48dp">
+                <ImageButton android:id="@+id/bList" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Mes téléchargements" android:src="@drawable/ic_download" android:tint="?attr/zText" />
+                <TextView android:id="@+id/bQueue" android:layout_width="wrap_content" android:layout_height="16dp" android:layout_gravity="top|end" android:layout_marginTop="5dp" android:background="@drawable/bg_cta" android:gravity="center" android:minWidth="16dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:textColor="?attr/zAccentInk" android:textSize="10sp" android:textStyle="bold" android:visibility="gone" />
+            </FrameLayout>
+            <ImageButton android:id="@+id/bMore" android:layout_width="36dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Autres actions" android:src="@drawable/ic_more" android:tint="?attr/zText" />
+        </LinearLayout>
+
+        <ProgressBar android:id="@+id/bProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="3dp" android:max="100" android:progressTint="?attr/zAccent" android:visibility="gone" />
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <WebView android:id="@+id/bWeb" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <ScrollView android:id="@+id/bHome" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/zBg" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:padding="16dp">
+                    <ImageView android:layout_width="64dp" android:layout_height="64dp" android:layout_marginTop="12dp" android:layout_marginBottom="16dp" android:contentDescription="Zoomplay" android:src="@drawable/logo" />
+                    <LinearLayout android:id="@+id/bSites" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center" android:text="Ouvrez une vidéo ou un son : le bouton de téléchargement s’allume en bas.\nContenus publics, pour un usage personnel. Les contenus protégés ne se téléchargent pas." android:textColor="?attr/zMuted" android:textSize="12.5sp" />
+                </LinearLayout>
+            </ScrollView>
+
+            <FrameLayout android:id="@+id/bDownload" android:layout_width="60dp" android:layout_height="60dp" android:layout_gravity="bottom|end" android:layout_marginEnd="16dp" android:layout_marginBottom="72dp" android:background="@drawable/bg_pill" android:clickable="true" android:contentDescription="Télécharger" android:elevation="8dp" android:focusable="true" android:visibility="gone">
+                <ImageView android:id="@+id/bDownloadIcon" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:importantForAccessibility="no" android:src="@drawable/ic_download" />
+                <TextView android:id="@+id/bCount" android:layout_width="wrap_content" android:layout_height="20dp" android:layout_gravity="top|end" android:background="@drawable/bg_box" android:gravity="center" android:importantForAccessibility="no" android:minWidth="20dp" android:paddingStart="5dp" android:paddingEnd="5dp" android:textColor="?attr/zText" android:textSize="11sp" android:textStyle="bold" android:visibility="gone" />
+            </FrameLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <FrameLayout android:id="@+id/bFull" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#000000" android:visibility="gone" />
+</FrameLayout>

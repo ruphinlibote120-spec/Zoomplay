@@ -17,7 +17,10 @@ class Job(
     var status: Int = WAITING,
     var progress: Int = 0,
     var message: String = "",
-    var uri: String = ""
+    var uri: String = "",
+    /** Rempli pour un média repéré par le navigateur : page d'origine et identité du navigateur. */
+    val referer: String = "",
+    val ua: String = ""
 ) {
     companion object {
         const val VIDEO = 0
@@ -32,6 +35,7 @@ class Job(
     fun json(): JSONObject = JSONObject().put("id", id).put("url", url).put("title", title).put("kind", kind)
         .put("height", height).put("direct", direct).put("status", status).put("progress", progress)
         .put("message", message).put("uri", uri)
+        .put("referer", referer).put("ua", ua)
 }
 
 /** Liste des téléchargements, gardée même quand l'application se ferme. */
@@ -52,7 +56,7 @@ object Jobs {
                 val o = a.getJSONObject(i)
                 val j = Job(o.getString("id"), o.getString("url"), o.getString("title"), o.getInt("kind"),
                     o.optInt("height"), o.optString("direct"), o.optInt("status"), o.optInt("progress"),
-                    o.optString("message"), o.optString("uri"))
+                    o.optString("message"), o.optString("uri"), o.optString("referer"), o.optString("ua"))
                 // l'application a été fermée pendant ce téléchargement
                 if (j.status == Job.RUNNING || j.status == Job.WAITING) { j.status = Job.FAILED; j.message = "Interrompu" }
                 out.add(j)
