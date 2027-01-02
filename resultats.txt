@@ -1,0 +1,26 @@
+OK    fenêtre des nouveautés affichée
+      (processus 2273, à l'écran : com.zoomplay.app/.MainActivity, 07:42:20)
+OK    navigateur ouvert
+      (processus 2273, à l'écran : com.zoomplay.app/.BrowserActivity, 07:42:30)
+OK    vidéo et son détectés
+      (processus 2273, à l'écran : com.zoomplay.app/.BrowserActivity, 07:42:43)
+OK    vidéo téléchargée dans Vidéos
+      (processus 2273, à l'écran : com.zoomplay.app/.BrowserActivity, 07:43:04)
+OK    son téléchargé dans Musique
+      (processus 2273, à l'écran : com.zoomplay.app/.BrowserActivity, 07:43:21)
+OK    audio seul extrait d'une vidéo
+      (processus 2273, à l'écran : com.zoomplay.app/.BrowserActivity, 07:43:46)
+OK    flux détecté, sans les médias de la page d'avant
+      (processus 2273, à l'écran : com.zoomplay.app/.BrowserActivity, 07:43:57)
+OK    flux HLS téléchargé
+      (processus 2273, à l'écran : com.zoomplay.app/.BrowserActivity, 07:44:24)
+OK    liste des téléchargements ouverte
+      (processus 2273, à l'écran : com.zoomplay.app/.MainActivity, 07:44:33)
+OK    retour au navigateur
+      (processus 2273, à l'écran : com.zoomplay.app/.BrowserActivity, 07:44:38)
+NOTE  youtube : détecté, analyse refusée ou trop longue
+NOTE  dailymotion : détecté, analyse refusée ou trop longue
+NOTE  tiktok : détecté, analyse refusée ou trop longue
+NOTE  facebook : rien détecté
+OK    aucun plantage
+      (processus 2273, à l'écran : com.zoomplay.app/.BrowserActivity, 07:48:43)

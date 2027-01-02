@@ -1,0 +1,24 @@
+127.0.0.1 - - [02/Jan/2027 07:42:37] "GET /page1.html HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:42:37] "GET /film.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:42:38] "GET /chanson.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:42:39] code 404, message File not found
+127.0.0.1 - - [02/Jan/2027 07:42:39] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [02/Jan/2027 07:43:00] "GET /film.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:43:15] "GET /chanson.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:43:42] "GET /film.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:43:43] "GET /film.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:43:51] "GET /page2.html HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:43:52] "GET /hls/liste.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:43:53] "GET /hls/liste.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:43:53] "GET /hls/liste.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:43:54] "GET /hls/liste0.ts HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:43:54] "GET /hls/liste1.ts HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:44:02] "GET /hls/liste.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:44:03] "GET /hls/liste.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:44:03] "GET /hls/liste.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:44:15] "GET /hls/liste.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:44:16] "GET /hls/liste.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:44:16] "GET /hls/liste.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:44:17] "GET /hls/liste.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:44:17] "GET /hls/liste0.ts HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 07:44:18] "GET /hls/liste1.ts HTTP/1.1" 200 -
