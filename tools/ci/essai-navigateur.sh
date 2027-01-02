@@ -9,8 +9,9 @@ api=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 R=captures/resultats.txt
 : > $R
 ko=0
-ok() { echo "OK    $1" | tee -a $R; }
-non() { echo "ECHEC $1" | tee -a $R; ko=1; }
+etat() { echo "      (processus $(adb shell pidof $P | tr -d '\r'), à l'écran : $(adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -oE '[A-Za-z0-9._]+/[A-Za-z0-9._]+'), $(date +%T))" >> $R; }
+ok() { echo "OK    $1" | tee -a $R; etat; }
+non() { echo "ECHEC $1" | tee -a $R; ko=1; etat; shot "echec-$(wc -l < $R)" 0; }
 note() { echo "NOTE  $1" | tee -a $R; }
 shot() { sleep "${2:-2}"; adb exec-out screencap -p > "captures/$1.png"; }
 dump() {
@@ -60,6 +61,7 @@ go() {
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb install -r -g Zoomplay-essai.apk || { non "installation"; exit 1; }
 adb logcat -c || true
+adb logcat -G 16M || true
 
 adb shell am start -W -n $P/.MainActivity --ei page 2
 sleep 5
@@ -135,6 +137,7 @@ tap "Vidéos"; sleep 3; shot 22-videos-apres
 adb logcat -d -b crash > captures/plantages.txt
 grep -q "$P" captures/plantages.txt && non "aucun plantage" || ok "aucun plantage"
 adb logcat -d -s Zoomplay:V > captures/zoomplay-log.txt
+adb logcat -d -v time | grep -E "zoomplay|ActivityManager|ActivityTaskManager|lowmemory|lmkd|AndroidRuntime|DEBUG   |chromium" | tail -1500 > captures/systeme.txt
 files video > captures/fichiers-video.txt
 files audio > captures/fichiers-audio.txt
 exit $ko
