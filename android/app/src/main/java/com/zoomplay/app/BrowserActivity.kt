@@ -35,7 +35,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import org.json.JSONArray
+import org.json.JSONObject
 
 /** Navigateur de Zoomplay : on parcourt un site, le bouton s'allume quand une vidéo ou un son est repéré. */
 class BrowserActivity : AppCompatActivity() {
@@ -255,7 +255,12 @@ class BrowserActivity : AppCompatActivity() {
         }
 
         override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
-            if (url != "about:blank" && home.visibility != View.VISIBLE) setPage(url)
+            if (url != "about:blank" && home.visibility != View.VISIBLE) {
+                // nouveau document : rien de l'ancienne page ne doit rester
+                found.clear()
+                playing = ""
+                setPage(url)
+            }
         }
 
         // les sites comme YouTube changent de page sans tout recharger
@@ -314,11 +319,14 @@ class BrowserActivity : AppCompatActivity() {
             "(function(){var r=[];document.querySelectorAll('video,audio').forEach(function(m){" +
                 "var k=m.tagName==='AUDIO'?'audio':'video',on=!m.paused;var s=m.currentSrc||m.src;" +
                 "if(s)r.push([s,k,on]);else m.querySelectorAll('source').forEach(function(c){if(c.src)r.push([c.src,k,on])})});" +
-                "return r})()"
+                "return {page:location.href,media:r}})()"
         ) { json ->
             if (page != pageUrl || isDestroyed) return@evaluateJavascript
             try {
-                val a = JSONArray(json ?: "[]")
+                val answer = JSONObject(json ?: "{}")
+                // tant que la nouvelle page n'est pas là, ce sont les lecteurs de l'ancienne qui répondent
+                if (answer.optString("page").substringBefore('#') != page.substringBefore('#')) return@evaluateJavascript
+                val a = answer.optJSONArray("media") ?: return@evaluateJavascript
                 for (i in 0 until a.length()) {
                     val m = a.getJSONArray(i)
                     val url = m.getString(0)

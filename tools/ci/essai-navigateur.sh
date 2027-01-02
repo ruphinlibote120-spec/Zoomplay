@@ -88,7 +88,7 @@ wait_file audio 'essai.*\.m4a' 90 && ok "audio seul extrait d'une vidéo" || non
 
 # 2. flux HLS : passe par le moteur
 go "$BASE/page2.html"
-wait_for "Télécharger (" 8 && ok "flux détecté" || non "détection du flux"
+wait_for "Télécharger (1 trouvé)" 8 && ok "flux détecté, sans les médias de la page d'avant" || non "détection du flux"
 tap "Télécharger ("
 if wait_for "Choisissez la qualité" 45; then
   shot 07-flux-qualites; tap sGo
